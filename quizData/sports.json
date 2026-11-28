@@ -828,5 +828,207 @@
       "Louisville Colonels",
       "Indianapolis Jets"
     ]
+  },
+  "CHESS_CHAMPION_TERMS": [
+    [
+      "Wilhelm Steinitz",
+      "1886–1894"
+    ],
+    [
+      "Emanuel Lasker",
+      "1894–1921"
+    ],
+    [
+      "José Raúl Capablanca",
+      "1921–1927"
+    ],
+    [
+      "Alexander Alekhine",
+      "1927–1935"
+    ],
+    [
+      "Max Euwe",
+      "1935–1937"
+    ],
+    [
+      "Alexander Alekhine",
+      "1937–1946"
+    ],
+    [
+      "Mikhail Botvinnik",
+      "1948–1957"
+    ],
+    [
+      "Vasily Smyslov",
+      "1957–1958"
+    ],
+    [
+      "Mikhail Botvinnik",
+      "1958–1960"
+    ],
+    [
+      "Mikhail Tal",
+      "1960–1961"
+    ],
+    [
+      "Mikhail Botvinnik",
+      "1961–1963"
+    ],
+    [
+      "Tigran Petrosian",
+      "1963–1969"
+    ],
+    [
+      "Boris Spassky",
+      "1969–1972"
+    ],
+    [
+      "Bobby Fischer",
+      "1972–1975"
+    ],
+    [
+      "Anatoly Karpov",
+      "1975–1985"
+    ],
+    [
+      "Garry Kasparov",
+      "1985–2000"
+    ],
+    [
+      "Vladimir Kramnik",
+      "2000–2007"
+    ],
+    [
+      "Viswanathan Anand",
+      "2007–2013"
+    ],
+    [
+      "Magnus Carlsen",
+      "2013–2023"
+    ],
+    [
+      "Ding Liren",
+      "2023–2024"
+    ],
+    [
+      "Gukesh Dommaraju",
+      "2024–present"
+    ]
+  ],
+  "CHESS_CHAMPION_ALIASES": {
+    "steinitz": [
+      "Wilhelm Steinitz"
+    ],
+    "lasker": [
+      "Emanuel Lasker"
+    ],
+    "capablanca": [
+      "José Raúl Capablanca"
+    ],
+    "jose capablanca": [
+      "José Raúl Capablanca"
+    ],
+    "jose raul capablanca": [
+      "José Raúl Capablanca"
+    ],
+    "raul capablanca": [
+      "José Raúl Capablanca"
+    ],
+    "alekhine": [
+      "Alexander Alekhine"
+    ],
+    "alexandre alekhine": [
+      "Alexander Alekhine"
+    ],
+    "euwe": [
+      "Max Euwe"
+    ],
+    "machgielis euwe": [
+      "Max Euwe"
+    ],
+    "botvinnik": [
+      "Mikhail Botvinnik"
+    ],
+    "smyslov": [
+      "Vasily Smyslov"
+    ],
+    "vassily smyslov": [
+      "Vasily Smyslov"
+    ],
+    "tal": [
+      "Mikhail Tal"
+    ],
+    "misha tal": [
+      "Mikhail Tal"
+    ],
+    "petrosian": [
+      "Tigran Petrosian"
+    ],
+    "tigran petrosyan": [
+      "Tigran Petrosian"
+    ],
+    "petrosyan": [
+      "Tigran Petrosian"
+    ],
+    "spassky": [
+      "Boris Spassky"
+    ],
+    "fischer": [
+      "Bobby Fischer"
+    ],
+    "robert fischer": [
+      "Bobby Fischer"
+    ],
+    "robert james fischer": [
+      "Bobby Fischer"
+    ],
+    "karpov": [
+      "Anatoly Karpov"
+    ],
+    "kasparov": [
+      "Garry Kasparov"
+    ],
+    "gary kasparov": [
+      "Garry Kasparov"
+    ],
+    "garri kasparov": [
+      "Garry Kasparov"
+    ],
+    "kramnik": [
+      "Vladimir Kramnik"
+    ],
+    "anand": [
+      "Viswanathan Anand"
+    ],
+    "vishy anand": [
+      "Viswanathan Anand"
+    ],
+    "vishy": [
+      "Viswanathan Anand"
+    ],
+    "carlsen": [
+      "Magnus Carlsen"
+    ],
+    "magnus": [
+      "Magnus Carlsen"
+    ],
+    "ding": [
+      "Ding Liren"
+    ],
+    "liren": [
+      "Ding Liren"
+    ],
+    "gukesh": [
+      "Gukesh Dommaraju"
+    ],
+    "dommaraju": [
+      "Gukesh Dommaraju"
+    ],
+    "gukesh d": [
+      "Gukesh Dommaraju"
+    ],
+    "d gukesh": [
+      "Gukesh Dommaraju"
+    ]
   }
 }
