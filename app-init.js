@@ -57,6 +57,8 @@ const {
   NHL_TEAM_ALIASES,
   MLB_TEAMS,
   MLB_TEAM_ALIASES,
+  CHESS_CHAMPION_TERMS,
+  CHESS_CHAMPION_ALIASES,
   BIG4_TEAM_REGIONS,
   BIG4_BONUS_REGIONS,
   BIG4_REGION_NOTES,
@@ -399,6 +401,40 @@ const nflGame = new FreeRecallGame({
     &middot; Every NFL team counts once — 32 total<br>
     &middot; Nickname, city + nickname, or a common abbreviation are accepted — city alone doesn't count<br>
     &middot; When time expires, the full roll is revealed with your hits marked
+  `
+});
+
+/* ============================================================
+   SPORTS — CHESS WORLD CHAMPIONS
+   Reuses the PresidentsRecallGame engine (ordered list + years), like the
+   monarchs. Lineage of the undisputed/classical World Champion from
+   Steinitz (1886) to the present. Alekhine (two reigns) and Botvinnik
+   (three reigns) appear once per reign but only need to be guessed once.
+   Data lives in sports.json (CHESS_CHAMPION_TERMS / _ALIASES). When a new
+   champion is crowned, append a [name, "YEAR–present"] term, close the
+   previous term's years, and add aliases — nothing else to edit
+   (also update the term counts in the rules text and index.html card).
+   ============================================================ */
+const CHESS_CHAMPION_NAMES = [...new Set(CHESS_CHAMPION_TERMS.map(t => t[0]))];
+const CHESS_CHAMPION_LOOKUP = {};
+CHESS_CHAMPION_NAMES.forEach(name => { CHESS_CHAMPION_LOOKUP[normalize(name)] = [name]; });
+Object.keys(CHESS_CHAMPION_ALIASES).forEach(k => { CHESS_CHAMPION_LOOKUP[normalize(k)] = CHESS_CHAMPION_ALIASES[k]; });
+
+const chessChampionsGame = new PresidentsRecallGame({
+  id: 'chesschampions',
+  title: 'Chess World Champions',
+  terms: CHESS_CHAMPION_TERMS,
+  lookup: CHESS_CHAMPION_LOOKUP,
+  duration: 6*60,
+  peopleLabel: 'champions',
+  termLabel: 'reigns',
+  finalTitle: 'Full roster — every World Chess Champion from Steinitz to the present',
+  rulesHTML: `
+    &middot; Name all ${CHESS_CHAMPION_NAMES.length} World Chess Champions since Wilhelm Steinitz won the first title in 1886, in any order<br>
+    &middot; Alekhine and Botvinnik won the title back, so they appear more than once — guess them once to get credit for every reign<br>
+    &middot; Follows the traditional lineage of the title (Kasparov &rarr; Kramnik through the 1993&ndash;2006 split)<br>
+    &middot; Full name or last name is accepted<br>
+    &middot; When time expires, the full roster is revealed in chronological order with years held
   `
 });
 
