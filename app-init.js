@@ -57,9 +57,12 @@ const {
   NHL_TEAM_ALIASES,
   MLB_TEAMS,
   MLB_TEAM_ALIASES,
+  CHESS_CHAMPION_TERMS,
+  CHESS_CHAMPION_ALIASES,
   BIG4_TEAM_REGIONS,
   BIG4_BONUS_REGIONS,
   BIG4_REGION_NOTES,
+  REAL_TEAM_QUIZ,
   ELEMENTS,
   ELEMENT_NAMES,
   ELEMENT_HINTS,
@@ -70,9 +73,11 @@ const {
   LARGEST_MOONS,
   CACTI,
   LARGEST_ANIMALS_TRIVIA,
+  FASTEST_ANIMALS_QUIZ,
   CONNECTORS_QUIZZES,
   AIR_TRAVEL_QUIZ,
   AIRPORT_CODES_QUIZ,
+  FAMOUS_AIRPORTS_QUIZ,
   EXTREME_REGIONS,
   ANCIENT_AMERICAS_TRIVIA,
   ANCIENT_WONDERS
@@ -400,6 +405,40 @@ const nflGame = new FreeRecallGame({
 });
 
 /* ============================================================
+   SPORTS — CHESS WORLD CHAMPIONS
+   Reuses the PresidentsRecallGame engine (ordered list + years), like the
+   monarchs. Lineage of the undisputed/classical World Champion from
+   Steinitz (1886) to the present. Alekhine (two reigns) and Botvinnik
+   (three reigns) appear once per reign but only need to be guessed once.
+   Data lives in sports.json (CHESS_CHAMPION_TERMS / _ALIASES). When a new
+   champion is crowned, append a [name, "YEAR–present"] term, close the
+   previous term's years, and add aliases — nothing else to edit
+   (also update the term counts in the rules text and index.html card).
+   ============================================================ */
+const CHESS_CHAMPION_NAMES = [...new Set(CHESS_CHAMPION_TERMS.map(t => t[0]))];
+const CHESS_CHAMPION_LOOKUP = {};
+CHESS_CHAMPION_NAMES.forEach(name => { CHESS_CHAMPION_LOOKUP[normalize(name)] = [name]; });
+Object.keys(CHESS_CHAMPION_ALIASES).forEach(k => { CHESS_CHAMPION_LOOKUP[normalize(k)] = CHESS_CHAMPION_ALIASES[k]; });
+
+const chessChampionsGame = new PresidentsRecallGame({
+  id: 'chesschampions',
+  title: 'Chess World Champions',
+  terms: CHESS_CHAMPION_TERMS,
+  lookup: CHESS_CHAMPION_LOOKUP,
+  duration: 6*60,
+  peopleLabel: 'champions',
+  termLabel: 'reigns',
+  finalTitle: 'Full roster — every World Chess Champion from Steinitz to the present',
+  rulesHTML: `
+    &middot; Name all ${CHESS_CHAMPION_NAMES.length} World Chess Champions since Wilhelm Steinitz won the first title in 1886, in any order<br>
+    &middot; Alekhine and Botvinnik won the title back, so they appear more than once — guess them once to get credit for every reign<br>
+    &middot; Follows the traditional lineage of the title (Kasparov &rarr; Kramnik through the 1993&ndash;2006 split)<br>
+    &middot; Full name or last name is accepted<br>
+    &middot; When time expires, the full roster is revealed in chronological order with years held
+  `
+});
+
+/* ============================================================
    SPORTS — BIG 4 ON THE MAP (MINEFIELD)
    Click every US state / Canadian province with at least one NBA, NFL,
    MLB or NHL team; one wrong click ends the game. Team locations live in
@@ -418,6 +457,37 @@ const big4MapQuiz = new Big4MapQuiz({
     &middot; A team counts where it plays its home games (the New York Giants and Jets play in New Jersey)<br>
     &middot; Minefield: one wrong click ends the game immediately<br>
     &middot; Zoom with + / − (or pinch/scroll) and drag to pan; no clock, but you can give up to see what you missed
+  `
+});
+
+/* ============================================================
+   SPORTS — SPOT THE REAL TEAM (timed minefield)
+   Four team names per question: one real NBA/NFL/NHL/MLB team, three
+   invented ones. The real team is drawn at random from all teams in
+   NBA_TEAMS / NFL_TEAMS / NHL_TEAMS / MLB_TEAMS, so a new or relocated
+   team is picked up automatically. Fakes get harder every
+   `questionsPerLevel` questions (5 tiers — see FakeTeamFactory in
+   game-engines.js). All fake-name ingredients (nicknames, extra cities,
+   the blacklist of defunct/other-league teams) live in REAL_TEAM_QUIZ
+   in sports.json.
+   ============================================================ */
+const realTeamQuiz = new RealTeamQuiz({
+  id: 'realteam',
+  duration: 3*60,
+  questionsPerLevel: 5,
+  maxLevel: 5,
+  data: {
+    leagues: { NBA: NBA_TEAMS, NFL: NFL_TEAMS, NHL: NHL_TEAMS, MLB: MLB_TEAMS },
+    regions: BIG4_TEAM_REGIONS,
+    bonus: BIG4_BONUS_REGIONS,
+    ...REAL_TEAM_QUIZ
+  },
+  rulesHTML: `
+    &middot; Four team names appear — exactly one is a real NBA, NFL, NHL or MLB team, and the other three are fakes<br>
+    &middot; Click the real one (or press 1&ndash;4) — the real teams are drawn at random from all ${NBA_TEAMS.length + NFL_TEAMS.length + NHL_TEAMS.length + MLB_TEAMS.length} of them<br>
+    &middot; The fakes get harder every few questions: early ones are obvious, later ones are built from real cities and nicknames<br>
+    &middot; Minefield: one wrong pick ends the quiz immediately<br>
+    &middot; Otherwise the quiz ends when the clock runs out — answer as many as you can
   `
 });
 
@@ -914,6 +984,30 @@ const largestAnimalsQuiz = new TriviaQuiz({
 });
 
 /* ============================================================
+   SCIENCE — ANIMALS: FASTEST ANIMALS
+   Multiple-choice quiz: 10 random questions per round, drawn from
+   FASTEST_ANIMALS_QUIZ in science.json. Each question is a clue about
+   one record-setting animal and carries its own hand-written
+   distractors, like the Ancient Egypt quiz. To add a question, append
+   { label, prompt, answer, distractors: [3] } to that array.
+   ============================================================ */
+const fastestAnimalsQuiz = new MultipleChoiceQuiz({
+  id: 'fastestanimals',
+  pairs: FASTEST_ANIMALS_QUIZ,   // [{ label, prompt, answer, distractors: [3] }, ...]
+  questionCount: 10,
+  optionCount: 4,
+  duration: 10*60,
+  promptLabel: "fastest animals — which animal?",
+  finalRollLabel: 'Full roll — the 10 questions in this round',
+  rulesHTML: `
+    &middot; 10 questions, each a clue about one of the fastest animals on land, in the air or in the water<br>
+    &middot; Pick the matching animal from 4 options<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 10 or time runs out
+  `
+});
+
+/* ============================================================
    HISTORY — ANCIENT CIVILIZATIONS: 7 WONDERS OF THE ANCIENT WORLD
    Picture-prompted quiz: each item shows an illustration (image path
    from ANCIENT_WONDERS in history.json) and the player types the
@@ -1087,7 +1181,7 @@ const flightTimeQuiz = new MultipleChoiceQuiz({
     &middot; Two cities are shown, you must determine the flight time between them<br>
     &middot; Pick the closest flight time from 4 options<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 10 or time runs out
+    &middot; The round ends when you finish all 7 or time runs out
   `
 });
 
@@ -1106,6 +1200,24 @@ const airportCodesQuiz = new PromptQuiz({
     &middot; 7 airports, picked at random from a pool of ${AIRPORT_CODES_QUIZ.length}, appear one at a time<br>
     &middot; Type the 3-letter IATA airport code for each (the code on a luggage tag)<br>
     &middot; Use Skip if you're stuck; the round ends when you finish all 7 or time runs out
+  `
+});
+
+// Famous Airports: multiple choice, 10 random questions per round from a pool of
+// FAMOUS_AIRPORTS_QUIZ (general-knowledge.json) — records, landmarks and historic events.
+const famousAirportsQuiz = new MultipleChoiceQuiz({
+  id: 'famousairports',
+  pairs: FAMOUS_AIRPORTS_QUIZ,
+  questionCount: 10,
+  optionCount: 4,
+  duration: 8*60,
+  promptLabel: "famous airports — which airport?",
+  finalRollLabel: 'Full roll — the 10 questions in this round',
+  rulesHTML: `
+    &middot; 10 questions, picked at random from a pool of ${FAMOUS_AIRPORTS_QUIZ.length}, on airport records, quirks and historic events<br>
+    &middot; Pick the matching airport from 4 options<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 10 or time runs out
   `
 });
 

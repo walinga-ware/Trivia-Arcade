@@ -540,5 +540,495 @@
     "New Hampshire": "The \"New England\" Patriots play in Foxborough, Massachusetts.",
     "Vermont": "The \"New England\" Patriots play in Foxborough, Massachusetts.",
     "Maine": "The \"New England\" Patriots play in Foxborough, Massachusetts."
+  },
+  "REAL_TEAM_QUIZ": {
+    "multiWordNicknames": [
+      "Trail Blazers",
+      "Maple Leafs",
+      "Red Sox",
+      "White Sox",
+      "Blue Jays",
+      "Golden Knights",
+      "Blue Jackets",
+      "Red Wings"
+    ],
+    "cityAliases": {
+      "LA": "Los Angeles",
+      "Vegas": "Las Vegas"
+    },
+    "extraCities": [
+      "Austin",
+      "Louisville",
+      "Omaha",
+      "Albuquerque",
+      "Hartford",
+      "Raleigh",
+      "Salt Lake City",
+      "Honolulu",
+      "Anchorage",
+      "Richmond",
+      "Birmingham",
+      "Tulsa",
+      "Des Moines",
+      "Boise",
+      "Spokane",
+      "Fresno",
+      "Tucson",
+      "Quebec City",
+      "Halifax",
+      "Saskatoon",
+      "Regina",
+      "Victoria",
+      "Hamilton",
+      "Mexico City",
+      "Monterrey",
+      "Madison",
+      "Providence",
+      "Charleston",
+      "Knoxville",
+      "Little Rock",
+      "Lexington",
+      "Wichita",
+      "Rochester",
+      "Syracuse",
+      "Albany",
+      "Baton Rouge",
+      "Reno"
+    ],
+    "absurdNicknames": [
+      "Spreadsheets",
+      "Casseroles",
+      "Umbrellas",
+      "Pickles",
+      "Toasters",
+      "Doorknobs",
+      "Meatballs",
+      "Cabbages",
+      "Lampshades",
+      "Sandwiches",
+      "Staplers",
+      "Pancakes",
+      "Teapots",
+      "Mittens",
+      "Noodles",
+      "Accountants",
+      "Librarians",
+      "Mattresses",
+      "Potatoes",
+      "Waffles",
+      "Houseplants",
+      "Parking Meters",
+      "Traffic Cones",
+      "Garden Gnomes",
+      "Sock Puppets",
+      "Rubber Ducks",
+      "Dumplings",
+      "Crumpets",
+      "Paperclips",
+      "Tax Collectors",
+      "Oven Mitts",
+      "Ice Cubes",
+      "Pretzels",
+      "Ukuleles",
+      "Bagpipes",
+      "Soup Spoons",
+      "Dust Bunnies",
+      "Coat Hangers",
+      "Jellybeans",
+      "Cupcakes"
+    ],
+    "plausibleNicknames": [
+      "Stallions",
+      "Herons",
+      "Marauders",
+      "Lumberjacks",
+      "Ironmen",
+      "Thunderhawks",
+      "Sentinels",
+      "Rattlers",
+      "Voyageurs",
+      "Wranglers",
+      "Gladiators",
+      "Vipers",
+      "Hammerheads",
+      "Outlaws",
+      "Steamers",
+      "Pioneers",
+      "Mustangs",
+      "Scorpions",
+      "Barracudas",
+      "Condors",
+      "Wolverines",
+      "Cyclones",
+      "Bison",
+      "Armada",
+      "Nighthawks",
+      "Ospreys",
+      "Kodiaks",
+      "Firebirds",
+      "Ironclads",
+      "Admirals",
+      "Generals",
+      "Crushers",
+      "Skyhawks",
+      "Mountaineers",
+      "Prowlers",
+      "Wildcats",
+      "Cougars",
+      "Stingrays",
+      "Phantoms",
+      "Renegades",
+      "Vultures",
+      "Cobras",
+      "Jackals",
+      "Warhawks",
+      "Sabercats",
+      "Hellcats"
+    ],
+    "otherRealTeams": [
+      "Seattle SuperSonics",
+      "New Jersey Nets",
+      "Charlotte Bobcats",
+      "New Orleans Hornets",
+      "Vancouver Grizzlies",
+      "Washington Bullets",
+      "Kansas City Kings",
+      "San Diego Clippers",
+      "Buffalo Braves",
+      "Syracuse Nationals",
+      "Minneapolis Lakers",
+      "Baltimore Bullets",
+      "Cincinnati Royals",
+      "St. Louis Hawks",
+      "San Francisco Warriors",
+      "Philadelphia Warriors",
+      "New Orleans Jazz",
+      "Boston Patriots",
+      "Seattle Pilots",
+      "Montreal Expos",
+      "Brooklyn Dodgers",
+      "Boston Braves",
+      "Milwaukee Braves",
+      "Washington Senators",
+      "Florida Marlins",
+      "Tampa Bay Devil Rays",
+      "Anaheim Angels",
+      "California Angels",
+      "Los Angeles Angels of Anaheim",
+      "Cleveland Indians",
+      "Cleveland Naps",
+      "Oakland Athletics",
+      "Kansas City Athletics",
+      "Philadelphia Athletics",
+      "Sacramento Athletics",
+      "Las Vegas Athletics",
+      "West Sacramento Athletics",
+      "Phoenix Diamondbacks",
+      "Denver Rockies",
+      "New England Red Sox",
+      "Oakland Raiders",
+      "Los Angeles Raiders",
+      "San Diego Chargers",
+      "St. Louis Rams",
+      "Cleveland Rams",
+      "Houston Oilers",
+      "Tennessee Oilers",
+      "Baltimore Colts",
+      "Chicago Cardinals",
+      "Phoenix Cardinals",
+      "St. Louis Cardinals",
+      "Washington Redskins",
+      "Dallas Texans",
+      "New Jersey Giants",
+      "New Jersey Jets",
+      "New England Celtics",
+      "New England Bruins",
+      "Charlotte Panthers",
+      "Foxborough Patriots",
+      "Hartford Whalers",
+      "Quebec Nordiques",
+      "Minnesota North Stars",
+      "Atlanta Thrashers",
+      "Atlanta Flames",
+      "Phoenix Coyotes",
+      "Arizona Coyotes",
+      "Utah Hockey Club",
+      "Colorado Rockies",
+      "Denver Avalanche",
+      "Raleigh Hurricanes",
+      "Miami Panthers",
+      "Kansas City Scouts",
+      "Cleveland Barons",
+      "California Golden Seals",
+      "Oakland Seals",
+      "Hamilton Tigers",
+      "Montreal Maroons",
+      "Philadelphia Quakers",
+      "Brooklyn Americans",
+      "New York Americans",
+      "Salt Lake City Jazz",
+      "Salt Lake Jazz",
+      "Salt Lake City Mammoth",
+      "Atlanta United",
+      "Austin FC",
+      "Charlotte FC",
+      "Chicago Fire",
+      "FC Cincinnati",
+      "Colorado Rapids",
+      "Columbus Crew",
+      "FC Dallas",
+      "D.C. United",
+      "Houston Dynamo",
+      "Inter Miami",
+      "LA Galaxy",
+      "Los Angeles FC",
+      "Minnesota United",
+      "Nashville SC",
+      "New England Revolution",
+      "New York City FC",
+      "New York Red Bulls",
+      "Orlando City",
+      "Philadelphia Union",
+      "Portland Timbers",
+      "Real Salt Lake",
+      "San Diego FC",
+      "San Jose Earthquakes",
+      "Seattle Sounders",
+      "Sporting Kansas City",
+      "St. Louis City",
+      "Toronto FC",
+      "Vancouver Whitecaps",
+      "CF Montreal",
+      "Atlanta Dream",
+      "Chicago Sky",
+      "Connecticut Sun",
+      "Dallas Wings",
+      "Indiana Fever",
+      "Las Vegas Aces",
+      "Los Angeles Sparks",
+      "Minnesota Lynx",
+      "New York Liberty",
+      "Phoenix Mercury",
+      "Seattle Storm",
+      "Washington Mystics",
+      "Golden State Valkyries",
+      "Toronto Tempo",
+      "Portland Fire",
+      "BC Lions",
+      "Calgary Stampeders",
+      "Edmonton Elks",
+      "Saskatchewan Roughriders",
+      "Winnipeg Blue Bombers",
+      "Hamilton Tiger-Cats",
+      "Toronto Argonauts",
+      "Ottawa Redblacks",
+      "Montreal Alouettes",
+      "Rochester Royals",
+      "Providence Reds",
+      "Louisville Colonels",
+      "Indianapolis Jets"
+    ]
+  },
+  "CHESS_CHAMPION_TERMS": [
+    [
+      "Wilhelm Steinitz",
+      "1886–1894"
+    ],
+    [
+      "Emanuel Lasker",
+      "1894–1921"
+    ],
+    [
+      "José Raúl Capablanca",
+      "1921–1927"
+    ],
+    [
+      "Alexander Alekhine",
+      "1927–1935"
+    ],
+    [
+      "Max Euwe",
+      "1935–1937"
+    ],
+    [
+      "Alexander Alekhine",
+      "1937–1946"
+    ],
+    [
+      "Mikhail Botvinnik",
+      "1948–1957"
+    ],
+    [
+      "Vasily Smyslov",
+      "1957–1958"
+    ],
+    [
+      "Mikhail Botvinnik",
+      "1958–1960"
+    ],
+    [
+      "Mikhail Tal",
+      "1960–1961"
+    ],
+    [
+      "Mikhail Botvinnik",
+      "1961–1963"
+    ],
+    [
+      "Tigran Petrosian",
+      "1963–1969"
+    ],
+    [
+      "Boris Spassky",
+      "1969–1972"
+    ],
+    [
+      "Bobby Fischer",
+      "1972–1975"
+    ],
+    [
+      "Anatoly Karpov",
+      "1975–1985"
+    ],
+    [
+      "Garry Kasparov",
+      "1985–2000"
+    ],
+    [
+      "Vladimir Kramnik",
+      "2000–2007"
+    ],
+    [
+      "Viswanathan Anand",
+      "2007–2013"
+    ],
+    [
+      "Magnus Carlsen",
+      "2013–2023"
+    ],
+    [
+      "Ding Liren",
+      "2023–2024"
+    ],
+    [
+      "Gukesh Dommaraju",
+      "2024–present"
+    ]
+  ],
+  "CHESS_CHAMPION_ALIASES": {
+    "steinitz": [
+      "Wilhelm Steinitz"
+    ],
+    "lasker": [
+      "Emanuel Lasker"
+    ],
+    "capablanca": [
+      "José Raúl Capablanca"
+    ],
+    "jose capablanca": [
+      "José Raúl Capablanca"
+    ],
+    "jose raul capablanca": [
+      "José Raúl Capablanca"
+    ],
+    "raul capablanca": [
+      "José Raúl Capablanca"
+    ],
+    "alekhine": [
+      "Alexander Alekhine"
+    ],
+    "alexandre alekhine": [
+      "Alexander Alekhine"
+    ],
+    "euwe": [
+      "Max Euwe"
+    ],
+    "machgielis euwe": [
+      "Max Euwe"
+    ],
+    "botvinnik": [
+      "Mikhail Botvinnik"
+    ],
+    "smyslov": [
+      "Vasily Smyslov"
+    ],
+    "vassily smyslov": [
+      "Vasily Smyslov"
+    ],
+    "tal": [
+      "Mikhail Tal"
+    ],
+    "misha tal": [
+      "Mikhail Tal"
+    ],
+    "petrosian": [
+      "Tigran Petrosian"
+    ],
+    "tigran petrosyan": [
+      "Tigran Petrosian"
+    ],
+    "petrosyan": [
+      "Tigran Petrosian"
+    ],
+    "spassky": [
+      "Boris Spassky"
+    ],
+    "fischer": [
+      "Bobby Fischer"
+    ],
+    "robert fischer": [
+      "Bobby Fischer"
+    ],
+    "robert james fischer": [
+      "Bobby Fischer"
+    ],
+    "karpov": [
+      "Anatoly Karpov"
+    ],
+    "kasparov": [
+      "Garry Kasparov"
+    ],
+    "gary kasparov": [
+      "Garry Kasparov"
+    ],
+    "garri kasparov": [
+      "Garry Kasparov"
+    ],
+    "kramnik": [
+      "Vladimir Kramnik"
+    ],
+    "anand": [
+      "Viswanathan Anand"
+    ],
+    "vishy anand": [
+      "Viswanathan Anand"
+    ],
+    "vishy": [
+      "Viswanathan Anand"
+    ],
+    "carlsen": [
+      "Magnus Carlsen"
+    ],
+    "magnus": [
+      "Magnus Carlsen"
+    ],
+    "ding": [
+      "Ding Liren"
+    ],
+    "liren": [
+      "Ding Liren"
+    ],
+    "gukesh": [
+      "Gukesh Dommaraju"
+    ],
+    "dommaraju": [
+      "Gukesh Dommaraju"
+    ],
+    "gukesh d": [
+      "Gukesh Dommaraju"
+    ],
+    "d gukesh": [
+      "Gukesh Dommaraju"
+    ]
   }
 }
