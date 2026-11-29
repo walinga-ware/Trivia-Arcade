@@ -1030,5 +1030,287 @@
     "d gukesh": [
       "Gukesh Dommaraju"
     ]
-  }
+  },
+  "CHESS_RECORDS_QUIZ": [
+    {
+      "label": "Highest rating ever",
+      "prompt": "Who holds the record for the highest FIDE rating of all time, 2882, reached in 2014?",
+      "answer": "Magnus Carlsen",
+      "distractors": [
+        "Garry Kasparov",
+        "Fabiano Caruana",
+        "Bobby Fischer"
+      ]
+    },
+    {
+      "label": "Second-highest rating ever",
+      "prompt": "Who peaked at 2844 in 2014, the second-highest FIDE rating in history?",
+      "answer": "Fabiano Caruana",
+      "distractors": [
+        "Garry Kasparov",
+        "Levon Aronian",
+        "Viswanathan Anand"
+      ]
+    },
+    {
+      "label": "Previous rating record",
+      "prompt": "Whose peak rating of 2851, set in 1999, stood as the all-time record until Magnus Carlsen broke it?",
+      "answer": "Garry Kasparov",
+      "distractors": [
+        "Bobby Fischer",
+        "Anatoly Karpov",
+        "Viswanathan Anand"
+      ]
+    },
+    {
+      "label": "Youngest world champion",
+      "prompt": "Who became the youngest undisputed World Chess Champion in history, winning the title at age 18 in 2024?",
+      "answer": "Gukesh Dommaraju",
+      "distractors": [
+        "Garry Kasparov",
+        "Magnus Carlsen",
+        "Anatoly Karpov"
+      ]
+    },
+    {
+      "label": "Youngest grandmaster",
+      "prompt": "Who became the youngest grandmaster in chess history in 2021, at 12 years, 4 months and 25 days?",
+      "answer": "Abhimanyu Mishra",
+      "distractors": [
+        "Sergey Karjakin",
+        "Gukesh Dommaraju",
+        "Rameshbabu Praggnanandhaa"
+      ]
+    },
+    {
+      "label": "Longest reigning champion",
+      "prompt": "Which World Champion held the title for the longest time, about 27 years from 1894 to 1921?",
+      "answer": "Emanuel Lasker",
+      "distractors": [
+        "Alexander Alekhine",
+        "Mikhail Botvinnik",
+        "Garry Kasparov"
+      ]
+    },
+    {
+      "label": "Longest unbeaten streak",
+      "prompt": "Who holds the record for the longest unbeaten streak in elite classical chess, at 125 games?",
+      "answer": "Magnus Carlsen",
+      "distractors": [
+        "Ding Liren",
+        "Garry Kasparov",
+        "Anatoly Karpov"
+      ]
+    },
+    {
+      "label": "Match of the Century",
+      "prompt": "In which city was the famous 1972 World Championship match between Bobby Fischer and Boris Spassky played?",
+      "answer": "Reykjavik",
+      "distractors": [
+        "Moscow",
+        "Belgrade",
+        "Baguio City"
+      ]
+    },
+    {
+      "label": "Marathon match",
+      "prompt": "Which World Championship match was called off in 1985 after 48 games with no winner declared?",
+      "answer": "Karpov vs. Kasparov (1984–85)",
+      "distractors": [
+        "Fischer vs. Spassky (1972)",
+        "Capablanca vs. Alekhine (1927)",
+        "Kasparov vs. Karpov (1990)"
+      ]
+    },
+    {
+      "label": "Man vs. machine",
+      "prompt": "Which IBM computer defeated Garry Kasparov in a six-game match in 1997?",
+      "answer": "Deep Blue",
+      "distractors": [
+        "Deep Thought",
+        "Fritz",
+        "Hydra"
+      ]
+    },
+    {
+      "label": "AlphaZero's victim",
+      "prompt": "In 2017, DeepMind's AlphaZero taught itself chess in hours and then crushed which top engine?",
+      "answer": "Stockfish",
+      "distractors": [
+        "Komodo",
+        "Houdini",
+        "Rybka"
+      ]
+    },
+    {
+      "label": "Capablanca's first loss",
+      "prompt": "Which player ended José Raúl Capablanca's roughly eight-year unbeaten run at New York 1924?",
+      "answer": "Richard Réti",
+      "distractors": [
+        "Alexander Alekhine",
+        "Emanuel Lasker",
+        "Efim Bogoljubov"
+      ]
+    },
+    {
+      "label": "Longest official game",
+      "prompt": "How many moves did the longest official tournament game ever played last, ending in a draw in Belgrade in 1989?",
+      "answer": "269 moves",
+      "distractors": [
+        "174 moves",
+        "212 moves",
+        "321 moves"
+      ]
+    },
+    {
+      "label": "The Immortal Game",
+      "prompt": "Which player won the legendary 1851 \"Immortal Game\" in London by sacrificing a queen and both rooks?",
+      "answer": "Adolf Anderssen",
+      "distractors": [
+        "Paul Morphy",
+        "Wilhelm Steinitz",
+        "Howard Staunton"
+      ]
+    },
+    {
+      "label": "Fischer's perfect score",
+      "prompt": "Who scored a perfect 11–0 at the 1963–64 U.S. Championship?",
+      "answer": "Bobby Fischer",
+      "distractors": [
+        "Samuel Reshevsky",
+        "Larry Evans",
+        "Paul Morphy"
+      ]
+    },
+    {
+      "label": "Greatest woman player",
+      "prompt": "Who is the highest-rated woman in chess history, peaking at 2735 and reaching world No. 8?",
+      "answer": "Judit Polgár",
+      "distractors": [
+        "Hou Yifan",
+        "Susan Polgár",
+        "Maia Chiburdanidze"
+      ]
+    },
+    {
+      "label": "Fastest checkmate",
+      "prompt": "What is the fewest number of moves in which a checkmate can be delivered in chess (the \"Fool's Mate\")?",
+      "answer": "2 moves",
+      "distractors": [
+        "1 move",
+        "3 moves",
+        "4 moves"
+      ]
+    },
+    {
+      "label": "Carlsen's coronation",
+      "prompt": "In which city did Magnus Carlsen win the World Championship from Viswanathan Anand in 2013?",
+      "answer": "Chennai",
+      "distractors": [
+        "Mumbai",
+        "Sochi",
+        "Dubai"
+      ]
+    },
+    {
+      "label": "Newest champions",
+      "prompt": "Whom did Ding Liren defeat in a rapid tiebreak in 2023 to become World Champion?",
+      "answer": "Ian Nepomniachtchi",
+      "distractors": [
+        "Fabiano Caruana",
+        "Hikaru Nakamura",
+        "Alireza Firouzja"
+      ]
+    },
+    {
+      "label": "The first champion",
+      "prompt": "Whom did Wilhelm Steinitz defeat in 1886 in the first official World Chess Championship match?",
+      "answer": "Johannes Zukertort",
+      "distractors": [
+        "Adolf Anderssen",
+        "Emanuel Lasker",
+        "Paul Morphy"
+      ]
+    },
+    {
+      "label": "Tournament titan",
+      "prompt": "Which World Champion won more than 160 first prizes in tournaments, more than any other top player?",
+      "answer": "Anatoly Karpov",
+      "distractors": [
+        "Garry Kasparov",
+        "Bobby Fischer",
+        "Mikhail Botvinnik"
+      ]
+    },
+    {
+      "label": "The rating system",
+      "prompt": "Which Hungarian-American physicist devised the rating system adopted by FIDE in 1970?",
+      "answer": "Arpad Elo",
+      "distractors": [
+        "Bobby Fischer",
+        "Mikhail Botvinnik",
+        "Max Euwe"
+      ]
+    },
+    {
+      "label": "All draws in London",
+      "prompt": "Which World Championship match saw all 12 classical games drawn before a rapid tiebreak decided it, in 2018?",
+      "answer": "Carlsen vs. Caruana (London, 2018)",
+      "distractors": [
+        "Carlsen vs. Karjakin (New York, 2016)",
+        "Carlsen vs. Anand (Sochi, 2014)",
+        "Kramnik vs. Kasparov (London, 2000)"
+      ]
+    },
+    {
+      "label": "Youngest women's champion",
+      "prompt": "Who became the youngest Women's World Chess Champion in 2010, at just 16 years old?",
+      "answer": "Hou Yifan",
+      "distractors": [
+        "Xie Jun",
+        "Ju Wenjun",
+        "Judit Polgár"
+      ]
+    },
+    {
+      "label": "Kasparov dethroned",
+      "prompt": "Who ended Garry Kasparov's reign at the 2000 World Championship in London without losing a single game?",
+      "answer": "Vladimir Kramnik",
+      "distractors": [
+        "Viswanathan Anand",
+        "Veselin Topalov",
+        "Alexei Shirov"
+      ]
+    },
+    {
+      "label": "A night at the opera",
+      "prompt": "In which city did Paul Morphy play his famous 1858 \"Opera Game\" in a theater box?",
+      "answer": "Paris",
+      "distractors": [
+        "Vienna",
+        "Milan",
+        "New Orleans"
+      ]
+    },
+    {
+      "label": "The human chess machine",
+      "prompt": "Which World Champion earned the nickname \"the human chess machine\" for his flawless, effortless style?",
+      "answer": "José Raúl Capablanca",
+      "distractors": [
+        "Alexander Alekhine",
+        "Emanuel Lasker",
+        "Mikhail Botvinnik"
+      ]
+    },
+    {
+      "label": "Title by default",
+      "prompt": "Who became World Champion in 1975 without playing a match when Bobby Fischer refused to defend his title?",
+      "answer": "Anatoly Karpov",
+      "distractors": [
+        "Boris Spassky",
+        "Viktor Korchnoi",
+        "Tigran Petrosian"
+      ]
+    }
+  ]
 }
