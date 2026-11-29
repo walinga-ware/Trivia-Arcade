@@ -59,6 +59,7 @@ const {
   MLB_TEAM_ALIASES,
   CHESS_CHAMPION_TERMS,
   CHESS_CHAMPION_ALIASES,
+  CHESS_RECORDS_QUIZ,
   BIG4_TEAM_REGIONS,
   BIG4_BONUS_REGIONS,
   BIG4_REGION_NOTES,
@@ -435,6 +436,24 @@ const chessChampionsGame = new PresidentsRecallGame({
     &middot; Follows the traditional lineage of the title (Kasparov &rarr; Kramnik through the 1993&ndash;2006 split)<br>
     &middot; Full name or last name is accepted<br>
     &middot; When time expires, the full roster is revealed in chronological order with years held
+  `
+});
+
+// Chess Records: multiple choice, 10 random questions per round from a pool of
+// CHESS_RECORDS_QUIZ (sports.json) — ratings, youngest/longest/first, and classic matches.
+const chessRecordsQuiz = new MultipleChoiceQuiz({
+  id: 'chessrecords',
+  pairs: CHESS_RECORDS_QUIZ,
+  questionCount: 10,
+  optionCount: 4,
+  duration: 8*60,
+  promptLabel: "chess records — which answer?",
+  finalRollLabel: 'Full roll — the 10 questions in this round',
+  rulesHTML: `
+    &middot; 10 questions, picked at random from a pool of ${CHESS_RECORDS_QUIZ.length}, on top-level chess records, milestones and famous matches<br>
+    &middot; Pick the correct answer from 4 options<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 10 or time runs out
   `
 });
 
