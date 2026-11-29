@@ -1114,7 +1114,7 @@
     },
     {
       "label": "Marathon match",
-      "prompt": "Which World Championship match was called off in 1985 after 48 games with no winner declared?",
+      "prompt": "Which World Championship match was called off after 48 games with no winner declared?",
       "answer": "Karpov vs. Kasparov (1984–85)",
       "distractors": [
         "Fischer vs. Spassky (1972)",
