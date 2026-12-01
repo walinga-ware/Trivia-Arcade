@@ -1312,5 +1312,113 @@
         "Tigran Petrosian"
       ]
     }
-  ]
+  ],
+  "FAMOUS_CHESS_GAMES": [
+  {
+    "name": "Qb8+",
+    "image": "images/chess/opera-game.svg",
+    "game": "Opera Game — Morphy vs. Duke of Brunswick & Count Isouard, Paris 1858",
+    "aliases": [
+      "Qb8",
+      "Qb8 check",
+      "Qb8+!!",
+      "Queen b8",
+      "Queen to b8"
+    ]
+  },
+  {
+    "name": "Bd6",
+    "image": "images/chess/immortal-game.svg",
+    "game": "Immortal Game (18th move) — Anderssen vs. Kieseritzky, London 1851",
+    "aliases": [
+      "Bd6!",
+      "Bd6!!",
+      "Bishop d6",
+      "Bishop to d6"
+    ]
+  },
+  {
+    "name": "Qf6+",
+    "image": "images/chess/immortal-game-2.svg",
+    "game": "Immortal Game (22nd move) — Anderssen vs. Kieseritzky, London 1851",
+    "aliases": [
+      "Qf6",
+      "Qf6+!!",
+      "Queen f6",
+      "Queen to f6"
+    ]
+  },
+  {
+    "name": "Rad1",
+    "image": "images/chess/evergreen-game.svg",
+    "game": "Evergreen Game — Anderssen vs. Dufresne, Berlin 1852",
+    "aliases": [
+      "Ra-d1",
+      "Rad1!",
+      "Rad1!!",
+      "Rook a-d1",
+      "Rook to d1"
+    ]
+  },
+  {
+    "name": "Bxh7+",
+    "image": "images/chess/lasker-bauer.svg",
+    "game": "Lasker's Double Bishop Sacrifice — Lasker vs. Bauer, Amsterdam 1889",
+    "aliases": [
+      "Bh7",
+      "Bishop takes h7",
+      "Bishop takes h7 check",
+      "Bxh7",
+      "Bxh7!"
+    ]
+  },
+  {
+    "name": "Na4",
+    "image": "images/chess/game-of-the-century-1.svg",
+    "game": "The Game of the Century (11th move) — D. Byrne vs. Bobby Fischer, New York 1956",
+    "aliases": [
+      "Knight a4",
+      "Knight to a4",
+      "Na4!!",
+      "Nb6-a4",
+      "Nba4"
+    ]
+  },
+  {
+    "name": "Be6",
+    "image": "images/chess/game-of-the-century-2.svg",
+    "game": "The Game of the Century (17th move) — D. Byrne vs. Bobby Fischer, New York 1956",
+    "aliases": [
+      "Be6!!",
+      "Bg4-e6",
+      "Bishop e6",
+      "Bishop to e6"
+    ]
+  },
+  {
+    "name": "Rxd4",
+    "image": "images/chess/kasparov-topalov.svg",
+    "game": "Kasparov's Immortal — Kasparov vs. Topalov, Wijk aan Zee 1999",
+    "aliases": [
+      "R1xd4",
+      "Rd1xd4",
+      "Rd4",
+      "Rook takes d4",
+      "Rxd4!",
+      "Rxd4!!"
+    ]
+  },
+  {
+    "name": "Nxe6",
+    "image": "images/chess/deep-blue.svg",
+    "game": "Deep Blue vs. Kasparov, Game 6 — Deep Blue vs. Kasparov, New York 1997",
+    "aliases": [
+      "Knight takes e6",
+      "Ne6",
+      "Ng5xe6",
+      "Ng5xe6!",
+      "Nxe6!"
+    ]
+  }
+]
 }

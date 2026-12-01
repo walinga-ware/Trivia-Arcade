@@ -60,6 +60,7 @@ const {
   CHESS_CHAMPION_TERMS,
   CHESS_CHAMPION_ALIASES,
   CHESS_RECORDS_QUIZ,
+  FAMOUS_CHESS_GAMES,
   BIG4_TEAM_REGIONS,
   BIG4_BONUS_REGIONS,
   BIG4_REGION_NOTES,
@@ -454,6 +455,36 @@ const chessRecordsQuiz = new MultipleChoiceQuiz({
     &middot; Pick the correct answer from 4 options<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 10 or time runs out
+  `
+});
+
+/* ============================================================
+   SPORTS — CHESS: FAMOUS GAMES
+   Picture-prompted quiz: each item shows an SVG board diagram of a famous
+   position (caption: players, venue/year, side to move) and the player
+   types the move that was actually played, in standard algebraic notation.
+   Data lives in sports.json (FAMOUS_CHESS_GAMES). To add a position,
+   append { name, image, game, aliases } there — name is the SAN move
+   (e.g. "Qb8+"), image is the board SVG, game is a descriptive label, and
+   aliases are other accepted spellings (no check symbol, "Queen b8", ...).
+   Also update the item count on the index.html card.
+   ============================================================ */
+const famousChessGamesQuiz = new PromptQuiz({
+  id: 'famouschessgames',
+  pairs: FAMOUS_CHESS_GAMES.map(g => ({
+    prompt: g.image,
+    answer: g.name,
+    aliases: g.aliases || []
+  })),
+  duration: 8*60,
+  mode: 'image',
+  promptLabel: "which move was played?",
+  finalRollLabel: `Full roll — all ${FAMOUS_CHESS_GAMES.length} famous positions`,
+  rulesHTML: `
+    &middot; A board from a famous game appears one at a time in random order — ${FAMOUS_CHESS_GAMES.length} total<br>
+    &middot; The caption names the game and which side is to move; type the move that was actually played<br>
+    &middot; Use standard algebraic notation (e.g. Nf3, Qxd4, O-O) — check symbols (+, #) and !/? marks are optional<br>
+    &middot; Use Skip if you're stuck; the round ends when time runs out
   `
 });
 
