@@ -50,15 +50,29 @@
   .card-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:16px; margin-top:8px; }
   .category{ margin-top:48px; }
   .category:first-of-type{ margin-top:8px; }
-  .category-title{
-    font-family:'IBM Plex Sans', sans-serif; font-weight:700; font-size:clamp(15px,3vw,18px);
-    color:var(--brass); text-transform:uppercase; letter-spacing:1.5px;
+  .category-head{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
     margin:0 0 4px; padding-bottom:10px; border-bottom:2px solid var(--brass);
   }
+  .category-title{
+    font-family:'IBM Plex Sans', sans-serif; font-weight:700; font-size:clamp(15px,3vw,18px);
+    color:var(--brass); text-transform:uppercase; letter-spacing:1.5px; margin:0;
+  }
+  .expand-all-btn{
+    flex-shrink:0; display:inline-flex; align-items:center; justify-content:center;
+    width:32px; height:28px; padding:0; border-radius:4px;
+    border:1px solid var(--line); color:var(--paper-dim); background:transparent;
+  }
+  .expand-all-btn svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .expand-all-btn .ico-collapse{ display:none; }
+  .expand-all-btn.is-open .ico-expand{ display:none; }
+  .expand-all-btn.is-open .ico-collapse{ display:block; }
+  .expand-all-btn:hover:not(:disabled){ background:var(--brass); border-color:var(--brass); color:var(--ink); }
   .category .section:first-of-type{ margin-top:22px; }
   @media (max-width: 640px){
     .category{ margin-top:34px; }
-    .category-title{ padding-bottom:8px; }
+    .category-head{ padding-bottom:8px; }
+    .expand-all-btn{ width:40px; height:36px; }
   }
   .section{ margin-top:36px; }
   .section-summary{
@@ -360,7 +374,7 @@
 
     <!-- ============ GEOGRAPHY ============ -->
     <div class="category">
-    <h2 class="category-title">Geography</h2>
+    <div class="category-head"><h2 class="category-title">Geography</h2><button type="button" class="expand-all-btn" aria-label="Expand all sections" title="Expand all"><svg class="ico-expand" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg><svg class="ico-collapse" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5L12.5 10"/></svg></button></div>
 
     <!-- ============ WORLD ============ -->
     <details class="section">
@@ -541,7 +555,7 @@
 
     <!-- ============ HISTORY ============ -->
     <div class="category">
-    <h2 class="category-title">History</h2>
+    <div class="category-head"><h2 class="category-title">History</h2><button type="button" class="expand-all-btn" aria-label="Expand all sections" title="Expand all"><svg class="ico-expand" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg><svg class="ico-collapse" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5L12.5 10"/></svg></button></div>
 
     <!-- ============ WORLD LEADERS ============ -->
     <details class="section">
@@ -615,7 +629,7 @@
 
     <!-- ============ SPORTS ============ -->
     <div class="category">
-    <h2 class="category-title">Sports</h2>
+    <div class="category-head"><h2 class="category-title">Sports</h2><button type="button" class="expand-all-btn" aria-label="Expand all sections" title="Expand all"><svg class="ico-expand" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg><svg class="ico-collapse" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5L12.5 10"/></svg></button></div>
 
     <!-- ============ PRO LEAGUE TEAMS ============ -->
     <details class="section">
@@ -689,7 +703,7 @@
 
     <!-- ============ SCIENCE ============ -->
     <div class="category">
-    <h2 class="category-title">Science &amp; Nature</h2>
+    <div class="category-head"><h2 class="category-title">Science &amp; Nature</h2><button type="button" class="expand-all-btn" aria-label="Expand all sections" title="Expand all"><svg class="ico-expand" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg><svg class="ico-collapse" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5L12.5 10"/></svg></button></div>
 
     <!-- ============ PERIODIC TABLE ============ -->
     <details class="section">
@@ -772,7 +786,7 @@
 
     <!-- ============ GENERAL KNOWLEDGE ============ -->
     <div class="category">
-    <h2 class="category-title">General Knowledge</h2>
+    <div class="category-head"><h2 class="category-title">General Knowledge</h2><button type="button" class="expand-all-btn" aria-label="Expand all sections" title="Expand all"><svg class="ico-expand" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg><svg class="ico-collapse" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5L12.5 10"/></svg></button></div>
 
     <!-- ============ AIR TRAVEL ============ -->
     <details class="section">
@@ -961,6 +975,34 @@ document.addEventListener('click', e => {
   if (!btn) return;
   const t = playTarget(btn);
   if (t) setQuizTitle(t.id, t.title, t.mode);
+}, true);
+
+/* ============================================================
+   Expand all / collapse all, one button per category header
+   ============================================================ */
+function syncExpandBtn(cat) {
+  const btn = cat.querySelector('.expand-all-btn');
+  if (!btn) return;
+  const secs = [...cat.querySelectorAll('details.section')];
+  const allOpen = secs.length > 0 && secs.every(d => d.open);
+  btn.classList.toggle('is-open', allOpen);
+  const label = allOpen ? 'Collapse all sections' : 'Expand all sections';
+  btn.setAttribute('aria-label', label);
+  btn.title = allOpen ? 'Collapse all' : 'Expand all';
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.expand-all-btn');
+  if (!btn) return;
+  const cat = btn.closest('.category');
+  const secs = [...cat.querySelectorAll('details.section')];
+  const open = !secs.every(d => d.open);
+  secs.forEach(d => { d.open = open; });
+  syncExpandBtn(cat);
+});
+// keep the icon in step when a section is opened/closed by hand ("toggle" doesn't bubble, so capture it)
+document.addEventListener('toggle', e => {
+  const cat = e.target.closest && e.target.closest('.category');
+  if (cat) syncExpandBtn(cat);
 }, true);
 
 let lastRandomQuiz = null;
