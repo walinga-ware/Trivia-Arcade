@@ -337,11 +337,35 @@
   }
   .random-quiz-sub{ font-size:12.5px; color:var(--paper-dim); line-height:1.5; margin:0; }
   .random-quiz button{ white-space:nowrap; flex-shrink:0; }
+  .random-quiz-actions{ display:flex; gap:10px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end; }
   .random-quiz .dice{ display:inline-block; margin-right:6px; }
   @media (max-width: 640px){
     .random-quiz{ flex-direction:column; align-items:stretch; gap:14px; padding:18px 16px; margin-bottom:28px; text-align:center; }
+    .random-quiz-actions{ flex-direction:column; flex-wrap:nowrap; gap:10px; }
     .random-quiz button{ width:100%; min-height:52px; font-size:16px; }
     .random-quiz-text{ display:none; }
+  }
+
+  /* ---- Daily Blitz (5-minute daily quiz) ---- */
+  .daily-banner{
+    border:1px solid var(--brass); border-radius:6px; padding:12px 16px; margin-bottom:18px;
+    background:rgba(201,154,82,0.10); color:var(--paper); font-size:13px; line-height:1.6;
+  }
+  .daily-banner strong{ color:var(--brass); font-family:'IBM Plex Sans', sans-serif; letter-spacing:.3px; }
+  .daily-clock{
+    position:sticky; top:0; z-index:5;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background:var(--ink-2); border:1px solid var(--brass); border-radius:4px;
+    padding:10px 16px; margin-bottom:16px; font-size:13px; color:var(--brass);
+  }
+  .daily-clock-time{
+    font-family:'IBM Plex Sans', sans-serif; font-size:24px; font-weight:600;
+    color:var(--paper); font-variant-numeric:tabular-nums;
+  }
+  .daily-clock.low .daily-clock-time{ color:var(--rust); }
+  .daily-note{
+    border:1px solid var(--brass); border-radius:6px; padding:10px 16px; margin-bottom:16px;
+    background:rgba(201,154,82,0.10); color:var(--paper); font-size:14px;
   }
 
   /* ---- quiz name shown above the rules ---- */
@@ -367,9 +391,12 @@
     <aside class="random-quiz">
       <div class="random-quiz-text">
         <h2 class="random-quiz-title"><span class="dice" aria-hidden="true">🔀</span>Shuffle</h2>
-        <p class="random-quiz-sub">Can't decide? We'll pick one for you.</p>
+        <p class="random-quiz-sub">Can't decide? We'll pick one for you &mdash; or take on today's Daily Blitz: one quiz a day, the same all day, with 5 minutes on the clock.</p>
       </div>
-      <button type="button" class="btn-primary" id="random-quiz-btn">Random quiz</button>
+      <div class="random-quiz-actions">
+        <button type="button" id="daily-quiz-btn" title="Today's quiz, 5 minutes on the clock &mdash; the same quiz all day">&#9889; Daily Blitz</button>
+        <button type="button" class="btn-primary" id="random-quiz-btn">Random quiz</button>
+      </div>
     </aside>
 
     <!-- ============ GEOGRAPHY ============ -->
@@ -974,7 +1001,10 @@ document.addEventListener('click', e => {
   const btn = e.target.closest('button[onclick*="showScreen("]');
   if (!btn) return;
   const t = playTarget(btn);
-  if (t) setQuizTitle(t.id, t.title, t.mode);
+  if (t) {
+    DailyBlitz.setMode(t.id, false);   // a normal launch always plays the normal quiz
+    setQuizTitle(t.id, t.title, t.mode);
+  }
 }, true);
 
 /* ============================================================
@@ -1005,6 +1035,199 @@ document.addEventListener('toggle', e => {
   if (cat) syncExpandBtn(cat);
 }, true);
 
+/* ============================================================
+   Daily Blitz
+   One quiz is picked per calendar day (the pick depends only on the local
+   date, so every click that day opens the same quiz). It is played as a
+   5-minute "as many as you can" round:
+     - timed quizzes longer than 5 min: clock cut to 5:00, and any
+       "N random items per round" limit is lifted so there's always more to answer
+     - quizzes already 5 min or less: played exactly as normal
+     - untimed quizzes (trivia, map quizzes): a 5:00 clock is added that
+       ends the round when it hits zero
+     - minefield quizzes (strict order / one miss ends it) are not in the pool
+   Switching back to a normal launch restores the quiz's original settings.
+   ============================================================ */
+const DailyBlitz = (() => {
+  const SECONDS = 300;
+
+  const eligible = inst => !!inst
+    && !(typeof MinefieldQuiz !== 'undefined' && inst instanceof MinefieldQuiz)
+    && !(typeof Big4MapQuiz !== 'undefined' && inst instanceof Big4MapQuiz);
+
+  function hash(str){                       // FNV-1a, 32-bit
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return h >>> 0;
+  }
+  function rng(seed){                       // mulberry32: small seeded PRNG
+    return () => {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffleSeeded(arr, seed){
+    const a = arr.slice(), r = rng(seed);
+    for (let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(r() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Today's quiz among `ids`. The pick depends only on the local calendar date
+  // and the set of quizzes, so it's the same all day. Days are dealt out in
+  // shuffled cycles of n days: every quiz turns up once per cycle, in an order
+  // that is fixed by the cycle number, and the same quiz never lands two days in a row.
+  function todaysId(ids){
+    const sorted = [...new Set(ids)].sort();       // stable regardless of page order
+    const n = sorted.length;
+    const now = new Date();
+    const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    if (n <= 2) return sorted[day % n];
+    const orderOf = k => shuffleSeeded(sorted, hash('daily-blitz:' + k));
+    const cycle = Math.floor(day / n), pos = day % n;
+    const order = orderOf(cycle);
+    // If this cycle would open with the quiz that closed the last one, swap its first two days.
+    if (order[0] === orderOf(cycle - 1)[n - 1]) [order[0], order[1]] = [order[1], order[0]];
+    return order[pos];
+  }
+
+  const gameShown = inst => {
+    const g = document.getElementById(inst.id + '-game');
+    return !!g && getComputedStyle(g).display !== 'none';
+  };
+  const resultsShown = inst => {
+    const r = document.getElementById(inst.id + '-results');
+    return !!r && getComputedStyle(r).display !== 'none';
+  };
+
+  function addBanner(inst, html){
+    const intro = document.getElementById(inst.id + '-intro');
+    if (!intro) return;
+    const b = document.createElement('div');
+    b.className = 'daily-banner';
+    b.innerHTML = html;
+    intro.insertBefore(b, intro.firstChild);
+  }
+
+  // 5:00 clock for engines that have none of their own.
+  function addClock(inst){
+    const game = document.getElementById(inst.id + '-game');
+    const results = document.getElementById(inst.id + '-results');
+    if (!game) return () => {};
+    const clock = document.createElement('div');
+    clock.className = 'daily-clock';
+    clock.innerHTML = '<span>&#9889; Daily Blitz &middot; time remaining</span><span class="daily-clock-time"></span>';
+    game.insertBefore(clock, game.firstChild);
+    const face = clock.querySelector('.daily-clock-time');
+
+    let left = SECONDS, timer = null, timedOut = false;
+    const paint = () => { face.textContent = fmtTime(left); clock.classList.toggle('low', left <= 60); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const clearNote = () => results && results.querySelectorAll('.daily-note').forEach(n => n.remove());
+    paint();
+
+    const proto = { start: inst.start, end: inst.end, reset: inst.reset };
+    inst.start = function(...a){
+      stop(); clearNote(); timedOut = false; left = SECONDS; paint();
+      const r = proto.start.apply(this, a);
+      timer = setInterval(() => {
+        left--; paint();
+        if (left <= 0){ stop(); timedOut = true; this.end(); }
+      }, 1000);
+      return r;
+    };
+    inst.end = function(...a){
+      stop();
+      const r = proto.end.apply(this, a);
+      if (timedOut && results){
+        results.insertAdjacentHTML('afterbegin', '<div class="daily-note">&#9201; Time\u2019s up! Here\u2019s how your five minutes went.</div>');
+      }
+      return r;
+    };
+    inst.reset = function(...a){
+      stop(); clearNote(); timedOut = false; left = SECONDS; paint();
+      return proto.reset.apply(this, a);
+    };
+    return () => {                           // cleanup
+      stop(); clearNote(); clock.remove();
+      delete inst.start; delete inst.end; delete inst.reset;
+    };
+  }
+
+  function apply(inst){
+    // Remember only the settings this engine actually has, so restore() can put them back.
+    inst.__dailyOrig = {};
+    ['duration', 'sampleSize', 'questionCount', 'N'].forEach(k => {
+      if (k in inst) inst.__dailyOrig[k] = inst[k];
+    });
+    let msg;
+    if (typeof inst.duration === 'number'){
+      if (inst.duration > SECONDS){
+        inst.duration = SECONDS;
+        inst.timeLeft = SECONDS;
+        if (inst.sampleSize) inst.sampleSize = null;        // PromptQuiz: ask every item
+        if (inst.questionCount) inst.questionCount = null;  // MultipleChoiceQuiz: ask every question
+        if (typeof inst.updateTimerDisplay === 'function') inst.updateTimerDisplay();
+        msg = `<strong>&#9889; Daily Blitz</strong> &mdash; today you get <b>5 minutes</b>. Answer as many as you can. This replaces any other time limit or "random items per round" limit in the rules below.`;
+      } else {
+        msg = `<strong>&#9889; Daily Blitz</strong> &mdash; this quiz already runs on a clock of 5 minutes or less, so it plays exactly as described below.`;
+      }
+    } else {
+      if (inst.sampleSize) inst.sampleSize = 1e9;           // StateMap sample: use the whole pool
+      if (inst.places && typeof inst.N === 'number') inst.N = inst.places.length;  // FindEventQuiz
+      inst.__dailyCleanup = addClock(inst);
+      msg = `<strong>&#9889; Daily Blitz</strong> &mdash; today this quiz has a <b>5 minute</b> clock. Answer as many as you can before time runs out. Ignore any "no clock" or item-count wording below.`;
+    }
+    addBanner(inst, msg);
+    inst.__daily = true;
+  }
+
+  function restore(inst){
+    const o = inst.__dailyOrig;
+    if (o){
+      Object.assign(inst, o);
+      if (typeof o.duration === 'number'){
+        inst.timeLeft = o.duration;
+        if (typeof inst.updateTimerDisplay === 'function') inst.updateTimerDisplay();
+      }
+    }
+    if (inst.__dailyCleanup){ inst.__dailyCleanup(); inst.__dailyCleanup = null; }
+    const intro = document.getElementById(inst.id + '-intro');
+    if (intro) intro.querySelectorAll('.daily-banner').forEach(b => b.remove());
+    inst.__daily = false;
+  }
+
+  // Put a quiz into (or out of) Daily Blitz mode. If it's already in the
+  // requested mode this does nothing, so normal play is untouched.
+  function setMode(id, daily){
+    const inst = QUIZ_REGISTRY[id];
+    if (!inst || !!inst.__daily === !!daily) return inst;
+    // Different mode from what's on screen: abandon any round in progress / old results.
+    const live = gameShown(inst);
+    if (live){ try { inst.end(); } catch (e) { /* stop its timers */ } }
+    if (live || resultsShown(inst)){ try { inst.reset(); } catch (e) { console.error(e); } }
+    daily ? apply(inst) : restore(inst);
+    return inst;
+  }
+
+  function launch(targets){
+    const pool = (targets || []).filter(t => eligible(QUIZ_REGISTRY[t.id]));
+    if (!pool.length) return;
+    const id = todaysId(pool.map(t => t.id));
+    const pick = pool.find(t => t.id === id);
+    const inst = setMode(id, true);
+    const mins = minutesLabel(typeof inst.duration === 'number' ? Math.min(inst.duration, SECONDS) : SECONDS);
+    setQuizTitle(id, pick.title, `\u26A1 Daily Blitz \u00B7 ${mins}`);
+    showScreen(id);
+  }
+
+  return { setMode, launch, todaysId };
+})();
+
 let lastRandomQuiz = null;
 document.addEventListener('DOMContentLoaded', () => {
   const rndBtn = document.getElementById('random-quiz-btn');
@@ -1018,8 +1241,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const pool = targets.length > 1 ? targets.filter(t => t.id !== lastRandomQuiz) : targets;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     lastRandomQuiz = pick.id;
+    DailyBlitz.setMode(pick.id, false);
     setQuizTitle(pick.id, pick.title);
     showScreen(pick.id);
+  });
+
+  const dailyBtn = document.getElementById('daily-quiz-btn');
+  if (dailyBtn) dailyBtn.addEventListener('click', () => {
+    const targets = [...document.querySelectorAll('#screen-home .card .btn-primary[onclick*="showScreen("]')]
+      .map(playTarget)
+      .filter(t => t && !t.mode);
+    DailyBlitz.launch(targets);
   });
 });
 

@@ -14,6 +14,12 @@ function initScreen(id){
   `);
 }
 
+// Every quiz engine registers itself here (by screen id) so features that sit
+// outside the engines — e.g. the home page's Daily Blitz — can find a quiz's
+// instance and adjust it.
+const QUIZ_REGISTRY = {};
+function registerQuiz(inst){ QUIZ_REGISTRY[inst.id] = inst; }
+
 /* ============================================================
    Shared helpers
    ============================================================ */
@@ -156,6 +162,7 @@ class FreeRecallGame{
     this.running = false;
 
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML = freeRecallHTML(this.id, this.title);
     document.getElementById(`${this.id}-rules`).innerHTML = `
       &middot; ${minutesLabel(this.duration)} on the clock, starting when you hit begin<br>
@@ -389,6 +396,7 @@ class HintedFreeRecallGame{
     this.currentHintItem = null;
 
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML = hintedFreeRecallHTML(this.id, this.title);
     document.getElementById(`${this.id}-rules`).innerHTML = `
       &middot; ${minutesLabel(this.duration)} on the clock, starting when you hit begin<br>
@@ -566,6 +574,7 @@ class PresidentsRecallGame{
     this.running = false;
 
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML = freeRecallHTML(this.id, this.title);
     document.getElementById(`${this.id}-rules`).innerHTML = `
       &middot; ${minutesLabel(this.duration)} on the clock, starting when you hit begin<br>
@@ -784,6 +793,7 @@ class PromptQuiz{
     this.running = false;
 
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML = quizHTML(this.id, this.promptLabel, this.mode, this.maxLength);
     document.getElementById(`${this.id}-rules`).innerHTML = `
       &middot; ${minutesLabel(this.duration)} on the clock, starting when you hit begin<br>
@@ -1023,6 +1033,7 @@ class MultipleChoiceQuiz{
     this.running = false;
 
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML = multipleChoiceHTML(this.id, this.promptLabel);
     document.getElementById(`${this.id}-rules`).innerHTML = `
       &middot; ${minutesLabel(this.duration)} on the clock, starting when you hit begin<br>
@@ -1217,6 +1228,7 @@ class StateMapQuiz{
     this.lookup=opts.lookup||null; this.loader=opts.loader||null; this.mapNames=null; this.path=null;
     this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false; this.mapReady=false;
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML=stateMapHTML(this.id,{...this.cfg,count:this.N});
     this.el=key=>document.getElementById(`${this.id}-${key}`);
     this.el('startBtn').addEventListener('click',()=>this.start());
@@ -1485,6 +1497,7 @@ class FindStateQuiz{
     this.lookup=opts.lookup||null; this.loader=opts.loader||null; this.hardMode=!!opts.hardMode;
     this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false; this.mapReady=false;
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML=findStateHTML(this.id, this.hardMode);
     this.el=key=>document.getElementById(`${this.id}-${key}`);
     this.el('startBtn').addEventListener('click',()=>this.start());
@@ -1670,6 +1683,7 @@ class FindCityQuiz{
     this.W=975; this.H=400; this.k=1;
     this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false; this.mapReady=false;
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML=findCityHTML(this.id, this.N);
     this.el=key=>document.getElementById(`${this.id}-${key}`);
     this.el('startBtn').addEventListener('click',()=>this.start());
@@ -1841,6 +1855,7 @@ class FindEventQuiz{
     this.W=975; this.H=700; this.k=1;
     this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false; this.mapReady=false;
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML=findEventHTML(this.id, this.N);
     this.el=key=>document.getElementById(`${this.id}-${key}`);
     this.el('startBtn').addEventListener('click',()=>this.start());
@@ -2022,6 +2037,7 @@ class FindWaterfallQuiz{
     this.W=975; this.H=480; this.k=1;
     this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false; this.mapReady=false;
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML=findWaterfallHTML(this.id, this.N);
     this.el=key=>document.getElementById(`${this.id}-${key}`);
     this.el('startBtn').addEventListener('click',()=>this.start());
@@ -2280,6 +2296,7 @@ class FindCountryQuiz{
     this.N=this.countries.length; this.W=975; this.H=440; this.k=1;
     this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false; this.mapReady=false;
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML=findCountryHTML(this.id, this.N);
     this.el=key=>document.getElementById(`${this.id}-${key}`);
     this.el('startBtn').addEventListener('click',()=>this.start());
@@ -2513,6 +2530,7 @@ class TriviaQuiz{
     this.answered = false;
 
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML = triviaHTML(this.id);
     document.getElementById(`${this.id}-rules`).innerHTML = this.rulesHTML;
 
@@ -2779,6 +2797,7 @@ class MinefieldQuiz{
     this.running = false;
 
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML = minefieldHTML(this.id, {
       itemNoun: this.itemNoun,
       itemNounPlural: this.itemNounPlural,
@@ -2966,6 +2985,7 @@ class Big4MapQuiz{
     this.running = false; this.mapReady = false;
 
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML = big4MapHTML(this.id, this.N);
     this.el = key => document.getElementById(`${this.id}-${key}`);
     if (opts.rulesHTML) this.el('rules').innerHTML = opts.rulesHTML;
@@ -3371,6 +3391,7 @@ class RealTeamQuiz{
     this.current = null;
 
     initScreen(this.id);
+    registerQuiz(this);
     document.getElementById(`${this.id}-mount`).innerHTML = realTeamQuizHTML(this.id);
     this.el = key => document.getElementById(`${this.id}-${key}`);
     this.el('rules').innerHTML = `
