@@ -250,6 +250,7 @@
   .state-map .state.wrong{ fill:var(--rust); }
   .state-map.clickable:not(.answered) .state{ cursor:pointer; }
   .state-map.clickable:not(.answered) .state:hover{ fill:rgba(201,154,82,0.5); }
+  .state-map .axis-label{ fill:var(--paper-dim); font-family:'IBM Plex Mono', monospace; font-size:12px; pointer-events:none; }
   .state-map .target-ring{ fill:none; stroke:var(--brass); stroke-width:2px; pointer-events:none; }
   .map-question{ text-align:center; margin:10px 0 16px; }
   .map-question .label{ font-size:11px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
@@ -734,7 +735,7 @@
 
     <!-- ============ PERIODIC TABLE ============ -->
     <details class="section">
-      <summary class="section-summary"><span><span class="chevron">▸</span>Periodic Table ⚛️</span><span class="quiz-count">3 quizzes</span></summary>
+      <summary class="section-summary"><span><span class="chevron">▸</span>Periodic Table ⚛️</span><span class="quiz-count">4 quizzes</span></summary>
     <div class="card-grid">
       <div class="card">
         <div class="tag">Free recall &middot; 118 items</div>
@@ -753,6 +754,12 @@
         <h3>Guess the Element</h3>
         <div class="meta" id="elementguess-meta"></div>
         <button class="btn-primary" onclick="showScreen('elementguess')">Play</button>
+      </div>
+      <div class="card">
+        <div class="tag">Map quiz &middot; 118 items</div>
+        <h3>Mendeleev's Gaps</h3>
+        <div class="meta">name each element from its spot on the table</div>
+        <button class="btn-primary" onclick="showScreen('tablemap')">Play</button>
       </div>
     </div>
     </details>
