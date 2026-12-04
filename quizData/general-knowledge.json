@@ -95,8 +95,8 @@
       "answer": "2h 40m",
       "distractors": [
         "1h 55m",
-        "2h 55m",
-        "3h 25m"
+        "3h 00m",
+        "3h 30m"
       ]
     },
     {
@@ -112,7 +112,7 @@
       "prompt": " Singapore → Bangkok, Thailand",
       "answer": "2h 30m",
       "distractors": [
-        "2h 45m",
+        "2h 00m",
         "3h 00m",
         "3h 15m"
       ]
@@ -121,9 +121,9 @@
       "prompt": " Tokyo, Japan → Seoul, South Korea",
       "answer": "2h 30m",
       "distractors": [
-        "2h 15m",
-        "2h 45m",
-        "3h 00m"
+        "2h 00m",
+        "2h 55m",
+        "3h 15m"
       ]
     },
     {
@@ -141,7 +141,7 @@
       "distractors": [
         "2h 10m",
         "2h 25m",
-        "2h 55m"
+        "2h 50m"
       ]
     },
     {
@@ -149,16 +149,16 @@
       "answer": "2h 10m",
       "distractors": [
         "1h 25m",
-        "2h 25m",
-        "2h 55m"
+        "2h 35m",
+        "3h 00m"
       ]
     },
     {
       "prompt": " São Paulo, Brazil → Buenos Aires, Argentina",
       "answer": "3h 00m",
       "distractors": [
-        "2h 30m",
-        "2h 45m",
+        "2h 25m",
+        "2h 40m",
         "4h 00m"
       ]
     },
@@ -175,9 +175,9 @@
       "prompt": " Istanbul, Türkiye → Cairo, Egypt",
       "answer": "2h 15m",
       "distractors": [
-        "2h 30m",
         "2h 45m",
-        "3h 00m"
+        "3h 00m",
+        "3h 30m"
       ]
     },
     {
