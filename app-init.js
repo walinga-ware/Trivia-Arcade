@@ -912,6 +912,60 @@ const elementGuessQuiz = new MultipleChoiceQuiz({
   `
 });
 
+// Mendeleev's Gaps — a periodic-table grid with one element's cell highlighted at a time.
+// Reuses StateMapQuiz: the loader builds one rectangular "feature" per element (18-column
+// layout, lanthanides/actinides in the detached rows below) and a tiny path generator.
+// Cells carry no symbols or numbers — position in the table is the clue — but group and
+// period numbers are drawn around the edge to help players orient.
+function buildTableCells(){
+  // returns [{z, row, col}] for all 118 elements
+  const out = [];
+  const add = (z, row, col) => out.push({ z, row, col });
+  const fill = (z0, z1, row, col0) => { for (let z = z0; z <= z1; z++) add(z, row, col0 + (z - z0)); };
+  add(1,1,1); add(2,1,18);
+  fill(3,4,2,1);   fill(5,10,2,13);
+  fill(11,12,3,1); fill(13,18,3,13);
+  fill(19,36,4,1);
+  fill(37,54,5,1);
+  fill(55,56,6,1); fill(72,86,6,4);
+  fill(87,88,7,1); fill(104,118,7,4);
+  fill(57,71,9,3); // lanthanides La–Lu
+  fill(89,103,10,3); // actinides Ac–Lr
+  return out;
+}
+const tableMapQuiz = new StateMapQuiz({
+  id:'tablemap',
+  states:ELEMENT_FULL_NAMES,
+  lookup:ELEMENT_LOOKUP,
+  cfg:{
+    noun:'element', nounPlural:'elements', regionLabel:'the periodic table', allLabel:'All 118 elements',
+    viewBox:'0 0 1010 590',
+    highlightNote:'A single element is highlighted on the periodic table — name it',
+    questionLabel:'which element is highlighted?',
+    ariaLabel:'Periodic table with one highlighted element'
+  },
+  loader: async () => {
+    const S = 54, X0 = 26, Y0 = 26, GAP = 0.5; // cell size, left/top margin, gap before f-block rows
+    const yOf = row => Y0 + (row - 1 + (row >= 9 ? GAP : 0)) * S;
+    const xOf = col => X0 + (col - 1) * S;
+    const features = buildTableCells().map(({ z, row, col }) => ({
+      type:'Feature', properties:{ name:ELEMENT_FULL_NAMES[z - 1] }, cell:{ x:xOf(col), y:yOf(row) }
+    }));
+    const path = f => { const { x, y } = f.cell; return `M${x},${y}h${S}v${S}h${-S}z`; };
+    path.bounds = f => [[f.cell.x, f.cell.y], [f.cell.x + S, f.cell.y + S]];
+    // Axis labels: groups 1-18 across the top, periods 1-7 down the left, f-block row markers.
+    const svg = d3.select(document.getElementById('tablemap-map'));
+    svg.selectAll('.axis-label').remove();
+    const lab = (txt, x, y) => svg.append('text').attr('class','axis-label').attr('x',x).attr('y',y)
+      .attr('text-anchor','middle').attr('dominant-baseline','middle').text(txt);
+    for (let g = 1; g <= 18; g++) lab(g, xOf(g) + S / 2, Y0 - 12);
+    for (let p = 1; p <= 7; p++) lab(p, X0 - 13, yOf(p) + S / 2);
+    lab('La–Lu', xOf(3) - 6, yOf(9) + S / 2).attr('text-anchor','end');
+    lab('Ac–Lr', xOf(3) - 6, yOf(10) + S / 2).attr('text-anchor','end');
+    return { features, path };
+  }
+});
+
 /* ============================================================
    SCIENCE — OUTER SPACE
    ============================================================ */
