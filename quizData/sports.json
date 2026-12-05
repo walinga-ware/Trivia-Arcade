@@ -1422,5 +1422,130 @@
       "Nxe6!"
     ]
   }
+],
+  "FAMOUS_CHESS_GAMES_2": [
+  {
+    "name": "Nxe5",
+    "image": "images/chess/legals-mate-1.svg",
+    "game": "Légal's Mate (5th move) — Légal vs. Saint Brie, Paris 1750",
+    "aliases": [
+      "Nxe5!",
+      "Nxe5!!",
+      "Nf3xe5",
+      "Nf3-e5",
+      "Knight takes e5",
+      "Ne5"
+    ]
+  },
+  {
+    "name": "Nd5#",
+    "image": "images/chess/legals-mate-2.svg",
+    "game": "Légal's Mate (7th move) — Légal vs. Saint Brie, Paris 1750",
+    "aliases": [
+      "Nd5",
+      "Nd5 mate",
+      "Nd5 checkmate",
+      "Nc3-d5",
+      "Knight d5",
+      "Knight to d5",
+      "Knight to d5 mate"
+    ]
+  },
+  {
+    "name": "Qxh7+",
+    "image": "images/chess/lasker-thomas-1.svg",
+    "game": "Lasker's Queen Sacrifice (11th move) — E. Lasker vs. Thomas, London 1912",
+    "aliases": [
+      "Qxh7",
+      "Qxh7 check",
+      "Qxh7+!!",
+      "Qxh7+!",
+      "Qh5xh7",
+      "Qh5-h7",
+      "Queen takes h7",
+      "Queen takes h7 check",
+      "Qh7"
+    ]
+  },
+  {
+    "name": "Kd2#",
+    "image": "images/chess/lasker-thomas-2.svg",
+    "game": "Lasker's Queen Sacrifice (18th move) — E. Lasker vs. Thomas, London 1912",
+    "aliases": [
+      "Kd2",
+      "Kd2 mate",
+      "Kd2 checkmate",
+      "Ke1-d2",
+      "King d2",
+      "King to d2",
+      "King to d2 mate"
+    ]
+  },
+  {
+    "name": "Qd8+",
+    "image": "images/chess/reti-tartakower-1.svg",
+    "game": "Réti's Queen Sacrifice (9th move) — Réti vs. Tartakower, Vienna 1910",
+    "aliases": [
+      "Qd8",
+      "Qd8 check",
+      "Qd8+!!",
+      "Qd8+!",
+      "Qd3-d8",
+      "Queen d8",
+      "Queen to d8"
+    ]
+  },
+  {
+    "name": "Bg5+",
+    "image": "images/chess/reti-tartakower-2.svg",
+    "game": "Réti's Queen Sacrifice (10th move) — Réti vs. Tartakower, Vienna 1910",
+    "aliases": [
+      "Bg5",
+      "Bg5 check",
+      "Bg5+!!",
+      "Bg5+!",
+      "Bg5++",
+      "Bd2-g5",
+      "Bishop g5",
+      "Bishop to g5"
+    ]
+  },
+  {
+    "name": "Rxc3",
+    "image": "images/chess/rotlewi-rubinstein-1.svg",
+    "game": "Rubinstein's Immortal (2nd move) — Rotlewi vs. Rubinstein, Łódź 1907",
+    "aliases": [
+      "Rxc3!",
+      "Rxc3!!",
+      "Rc8xc3",
+      "Rc8-c3",
+      "Rook takes c3",
+      "Rc3"
+    ]
+  },
+  {
+    "name": "Rd2",
+    "image": "images/chess/rotlewi-rubinstein-2.svg",
+    "game": "Rubinstein's Immortal (3rd move) — Rotlewi vs. Rubinstein, Łódź 1907",
+    "aliases": [
+      "Rd2!",
+      "Rd2!!",
+      "Rd8-d2",
+      "Rook d2",
+      "Rook to d2"
+    ]
+  },
+  {
+    "name": "Qe3",
+    "image": "images/chess/karpov-kasparov.svg",
+    "game": "World Championship, Game 24 (36th move) — Karpov vs. Kasparov, Moscow 1985",
+    "aliases": [
+      "Qe3!",
+      "Qe3!!",
+      "Qd4-e3",
+      "Queen e3",
+      "Queen to e3"
+    ]
+  }
 ]
 }
