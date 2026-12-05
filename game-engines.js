@@ -1442,13 +1442,17 @@ class CountryOutlineQuiz extends StateMapQuiz{
    Reuses the same us-atlas boundaries as the "On the Map" quiz.
    ============================================================ */
 
-function findStateHTML(id, hardMode=false){
+function findStateHTML(id, hardMode=false, cfg={}){
+  const N=cfg.count||50, noun=cfg.noun||'state', nounPl=cfg.nounPlural||'states';
+  const viewBox=cfg.viewBox||'0 0 975 610';
+  const aria=cfg.ariaLabel||'Map of the United States — click the named state';
+  const rules=cfg.rulesHTML;
   return `
     <div id="${id}-intro">
       <div class="plate" style="margin-bottom:18px;">
         <div class="label">rules</div>
         <div style="font-size:14px; line-height:1.7; color:var(--paper);">
-          ${hardMode ? `
+          ${rules ? rules : hardMode ? `
           Hard Mode<br>
           &middot; 50 states appear one at a time in random order<br>
           &middot; You're given a state's name — click it on the map<br>
@@ -1468,24 +1472,24 @@ function findStateHTML(id, hardMode=false){
     <div class="game map-quiz" id="${id}-game" style="display:none;">
       <div class="top-row">
         <div class="plate"><div class="label">score</div><div class="value" id="${id}-scoreValue">0</div></div>
-        <div class="plate"><div class="label">progress</div><div class="value" id="${id}-progressValue">0 / 50</div></div>
+        <div class="plate"><div class="label">progress</div><div class="value" id="${id}-progressValue">0 / ${N}</div></div>
       </div>
       <div class="map-question">
-        <div class="label">click this state on the map</div>
+        <div class="label">click this ${noun} on the ${cfg.regionNoun||'map'}</div>
         <h3 id="${id}-promptValue"></h3>
       </div>
       <div class="state-map-wrap">
-        <svg class="state-map clickable" id="${id}-map" viewBox="0 0 975 610" role="img" aria-label="Map of the United States — click the named state"></svg>
+        <svg class="state-map clickable" id="${id}-map" viewBox="${viewBox}" role="img" aria-label="${aria}"></svg>
       </div>
       <div class="map-progress" id="${id}-progressText"></div>
       <div class="map-feedback" id="${id}-feedback"></div>
-      <div class="map-next-row"><button id="${id}-nextBtn" style="display:none;">Next state &rarr;</button></div>
+      <div class="map-next-row"><button id="${id}-nextBtn" style="display:none;">Next ${noun} &rarr;</button></div>
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
       <button id="${id}-resetBtn" class="play-again-top">Play again</button>
       <div class="final-score" id="${id}-finalScoreLine"></div>
-      <div class="section-title"><span>All 50 states</span><span>Your hits in green</span></div>
+      <div class="section-title"><span>All ${N} ${nounPl}</span><span>Your hits in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
     </div>
   `;
@@ -1498,7 +1502,7 @@ class FindStateQuiz{
     this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false; this.mapReady=false;
     initScreen(this.id);
     registerQuiz(this);
-    document.getElementById(`${this.id}-mount`).innerHTML=findStateHTML(this.id, this.hardMode);
+    document.getElementById(`${this.id}-mount`).innerHTML=findStateHTML(this.id, this.hardMode, {...this.cfg, count:this.N});
     this.el=key=>document.getElementById(`${this.id}-${key}`);
     this.el('startBtn').addEventListener('click',()=>this.start());
     this.el('nextBtn').addEventListener('click',()=>this.next());
@@ -1509,10 +1513,13 @@ class FindStateQuiz{
 
   async loadMap(){
     try{
-      const us=await d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json');
-      const features=topojson.feature(us,us.objects.states).features;
-      const projection=d3.geoAlbersUsa().scale(1300).translate([487.5,305]);
-      const path=d3.geoPath(projection);
+      let features, path;
+      if(this.loader){ ({features,path}=await this.loader()); }
+      else{
+        const us=await d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json');
+        features=topojson.feature(us,us.objects.states).features;
+        path=d3.geoPath(d3.geoAlbersUsa().scale(1300).translate([487.5,305]));
+      }
       d3.select(this.el('map')).classed('hard-mode',this.hardMode).selectAll('path').data(features).join('path')
         .attr('class','state').attr('d',path).attr('data-name',d=>d.properties.name)
         .on('click',(event,d)=>this.handleClick(d.properties.name));
@@ -1535,8 +1542,8 @@ class FindStateQuiz{
   showQuestion(){
     this.answered=false;
     this.el('map').classList.remove('answered');
-    this.el('progressValue').textContent=`${this.idx} / 50`;
-    this.el('progressText').textContent=`State ${this.idx+1} of 50`;
+    this.el('progressValue').textContent=`${this.idx} / ${this.N}`;
+    this.el('progressText').textContent=`${this.noun.charAt(0).toUpperCase()+this.noun.slice(1)} ${this.idx+1} of ${this.N}`;
     this.el('promptValue').textContent=this.queue[this.idx];
     this.el('feedback').textContent=''; this.el('feedback').className='map-feedback';
     this.el('nextBtn').style.display='none';
@@ -1560,7 +1567,7 @@ class FindStateQuiz{
     this.answers.push({state:target,yourClick:name,isCorrect});
     this.el('scoreValue').textContent=this.score;
     this.el('map').classList.add('answered');
-    this.el('feedback').textContent=isCorrect ? `Correct — that's ${target}.` : `Not quite — you clicked ${name}. ${target} is highlighted above.`;
+    this.el('feedback').textContent=isCorrect ? `Correct — that's ${target}.` : `Not quite — you clicked ${name}. ${target} is highlighted ${this.cfg.revealNote||'above'}.`;
     this.el('feedback').className=`map-feedback ${isCorrect?'good':'bad'}`;
     d3.select(this.el('map')).selectAll('.state')
       .classed('wrong',d=>d.properties.name===name && !isCorrect)
@@ -1580,7 +1587,7 @@ class FindStateQuiz{
       this.el('feedback').className='map-feedback good';
       return;
     }
-    this.el('nextBtn').textContent=this.idx===49 ? 'See results →' : 'Next state →';
+    this.el('nextBtn').textContent=this.idx===this.N-1 ? 'See results →' : `Next ${this.noun} →`;
     this.el('nextBtn').style.display='inline-block'; this.el('nextBtn').focus();
   }
 
@@ -1595,8 +1602,8 @@ class FindStateQuiz{
   end(){
     this.el('game').style.display='none'; this.el('results').style.display='block';
     this.el('finalScoreLine').textContent=this.hardMode
-      ? `Hard mode: ${this.score} of 50 states (${Math.round(this.score/50*100)}%).`
-      : `You found ${this.score} of 50 states (${Math.round(this.score/50*100)}%).`;
+      ? `Hard mode: ${this.score} of ${this.N} ${this.nounPl} (${Math.round(this.score/this.N*100)}%).`
+      : `You found ${this.score} of ${this.N} ${this.nounPl} (${Math.round(this.score/this.N*100)}%).`;
     const byState=new Map(this.answers.map(a=>[a.state,a]));
     this.el('finalGrid').innerHTML=this.states.slice().sort((a,b)=>a.localeCompare(b)).map(state=>{
       const a=byState.get(state), hit=a?.isCorrect;

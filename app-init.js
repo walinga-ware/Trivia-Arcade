@@ -933,6 +933,28 @@ function buildTableCells(){
   fill(89,103,10,3); // actinides Ac–Lr
   return out;
 }
+function makeTableLoader(mapId){
+  return async () => {
+    const S = 54, X0 = 26, Y0 = 26, GAP = 0.5; // cell size, left/top margin, gap before f-block rows
+    const yOf = row => Y0 + (row - 1 + (row >= 9 ? GAP : 0)) * S;
+    const xOf = col => X0 + (col - 1) * S;
+    const features = buildTableCells().map(({ z, row, col }) => ({
+      type:'Feature', properties:{ name:ELEMENT_FULL_NAMES[z - 1] }, cell:{ x:xOf(col), y:yOf(row) }
+    }));
+    const path = f => { const { x, y } = f.cell; return `M${x},${y}h${S}v${S}h${-S}z`; };
+    path.bounds = f => [[f.cell.x, f.cell.y], [f.cell.x + S, f.cell.y + S]];
+    // Axis labels: groups 1-18 across the top, periods 1-7 down the left, f-block row markers.
+    const svg = d3.select(document.getElementById(mapId + '-map'));
+    svg.selectAll('.axis-label').remove();
+    const lab = (txt, x, y) => svg.append('text').attr('class','axis-label').attr('x',x).attr('y',y)
+      .attr('text-anchor','middle').attr('dominant-baseline','middle').text(txt);
+    for (let g = 1; g <= 18; g++) lab(g, xOf(g) + S / 2, Y0 - 12);
+    for (let p = 1; p <= 7; p++) lab(p, X0 - 13, yOf(p) + S / 2);
+    lab('La–Lu', xOf(3) - 6, yOf(9) + S / 2).attr('text-anchor','end');
+    lab('Ac–Lr', xOf(3) - 6, yOf(10) + S / 2).attr('text-anchor','end');
+    return { features, path };
+  };
+}
 const tableMapQuiz = new StateMapQuiz({
   id:'tablemap',
   states:ELEMENT_FULL_NAMES,
@@ -944,25 +966,27 @@ const tableMapQuiz = new StateMapQuiz({
     questionLabel:'which element is highlighted?',
     ariaLabel:'Periodic table with one highlighted element'
   },
-  loader: async () => {
-    const S = 54, X0 = 26, Y0 = 26, GAP = 0.5; // cell size, left/top margin, gap before f-block rows
-    const yOf = row => Y0 + (row - 1 + (row >= 9 ? GAP : 0)) * S;
-    const xOf = col => X0 + (col - 1) * S;
-    const features = buildTableCells().map(({ z, row, col }) => ({
-      type:'Feature', properties:{ name:ELEMENT_FULL_NAMES[z - 1] }, cell:{ x:xOf(col), y:yOf(row) }
-    }));
-    const path = f => { const { x, y } = f.cell; return `M${x},${y}h${S}v${S}h${-S}z`; };
-    path.bounds = f => [[f.cell.x, f.cell.y], [f.cell.x + S, f.cell.y + S]];
-    // Axis labels: groups 1-18 across the top, periods 1-7 down the left, f-block row markers.
-    const svg = d3.select(document.getElementById('tablemap-map'));
-    svg.selectAll('.axis-label').remove();
-    const lab = (txt, x, y) => svg.append('text').attr('class','axis-label').attr('x',x).attr('y',y)
-      .attr('text-anchor','middle').attr('dominant-baseline','middle').text(txt);
-    for (let g = 1; g <= 18; g++) lab(g, xOf(g) + S / 2, Y0 - 12);
-    for (let p = 1; p <= 7; p++) lab(p, X0 - 13, yOf(p) + S / 2);
-    lab('La–Lu', xOf(3) - 6, yOf(9) + S / 2).attr('text-anchor','end');
-    lab('Ac–Lr', xOf(3) - 6, yOf(10) + S / 2).attr('text-anchor','end');
-    return { features, path };
+  loader: makeTableLoader('tablemap')
+});
+
+// Find the Element — the reverse of "On the Table": given an element's name,
+// click its cell on the (blank) periodic table. Reuses FindStateQuiz with the same grid.
+const findElementQuiz = new FindStateQuiz({
+  id:'findelement',
+  states:ELEMENT_FULL_NAMES,
+  loader: makeTableLoader('findelement'),
+  cfg:{
+    noun:'element', nounPlural:'elements', regionNoun:'periodic table',
+    viewBox:'0 0 1010 590',
+    ariaLabel:'Periodic table — click the cell for the named element',
+    revealNote:'on the table',
+    rulesHTML:`
+      &middot; ${ELEMENT_FULL_NAMES.length} elements appear one at a time in random order<br>
+      &middot; You're given an element's name — click its cell on the periodic table<br>
+      &middot; Group (1–18) and period (1–7) numbers are shown around the edge to help you navigate<br>
+      &middot; One click per element; the correct cell is revealed either way<br>
+      &middot; No clock — take your time and see how many you can get
+    `
   }
 });
 
