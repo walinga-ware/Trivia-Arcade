@@ -21,6 +21,127 @@ const QUIZ_REGISTRY = {};
 function registerQuiz(inst){ QUIZ_REGISTRY[inst.id] = inst; }
 
 /* ============================================================
+   Share button (results screen)
+   Sits next to "Play again" once a quiz is finished. Clicking it copies a
+   short, paste-anywhere summary of the result to the clipboard:
+
+       <quiz name>
+       <emoji> <score>/<total> (<pct>%)
+       <link to the arcade>
+
+   Each engine only has to provide getShareResult() -> { score, total }
+   (see wireShare below); everything else lives here.
+   ============================================================ */
+const SHARE_URL = 'https://walinga-ware.github.io/Trivia-Arcade/';
+
+const SHARE_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+  + '<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/>'
+  + '<path d="M8.3 10.7l7.4-4.2M8.3 13.3l7.4 4.2"/></svg>';
+const SHARE_DONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const SHARE_FAIL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+// The "Play again" + share row that every engine's results screen starts with.
+function resultsActionsHTML(id){
+  return `<div class="results-actions">
+        <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+        <button id="${id}-shareBtn" class="share-btn" type="button" aria-label="Share result" title="Share (copies your result)">${SHARE_ICON_SVG}</button>
+      </div>`;
+}
+
+// Whole-number percentage as shown to the player. Anything short of a perfect
+// score is capped at 99 so "100%" always means flawless.
+function sharePercent(score, total){
+  if (!(total > 0) || !(score > 0)) return 0;
+  if (score >= total) return 100;
+  return Math.min(99, Math.round((score / total) * 100));
+}
+
+// <50% ❌ · 50–79% ✅ · 80–99% 🔥 · 100% 💯🎉
+function shareEmoji(pct){
+  if (pct >= 100) return '\u{1F4AF}\u{1F389}';
+  if (pct >= 80)  return '\u{1F525}';
+  if (pct >= 50)  return '\u2705';
+  return '\u274C';
+}
+
+// result: { score, total }  — or, for open-ended quizzes with no fixed total,
+// { score, total: null, ratio, scoreText } where `ratio` (0–1) only picks the emoji.
+function buildShareText(title, result){
+  const { score, total } = result;
+  let pct, scoreText;
+  if (total == null){
+    pct = sharePercent(Math.round((result.ratio || 0) * 1000), 1000);
+    scoreText = result.scoreText || String(score);
+  } else {
+    pct = sharePercent(score, total);
+    scoreText = `${score}/${total} (${pct}%)`;
+  }
+  return `${title}\n${shareEmoji(pct)} ${scoreText}\n${SHARE_URL}`;
+}
+
+// The quiz's display name: the title stamped on its screen (which also covers
+// Daily Blitz / Shuffle launches), else its home-page card, else the site name.
+function quizShareName(id){
+  const screen = document.getElementById('screen-' + id);
+  const t = screen && screen.querySelector('.quiz-screen-title');
+  if (t && t.textContent.trim()) return t.textContent.trim();
+  const needle = `showScreen('${id}')`;
+  for (const btn of document.querySelectorAll('#screen-home .card .btn-primary')){
+    if ((btn.getAttribute('onclick') || '').includes(needle)){
+      const h3 = btn.closest('.card').querySelector('h3');
+      if (h3 && h3.textContent.trim()) return h3.textContent.trim();
+    }
+  }
+  return 'Walinga Trivia Arcade';
+}
+
+async function copyTextToClipboard(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* permission denied etc. — try the legacy route below */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed; top:0; left:0; opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Hook up an engine's share button. The engine must define getShareResult().
+function wireShare(inst){
+  const btn = inst.el('shareBtn');
+  if (!btn) return;
+  let resetTimer = null;
+  btn.addEventListener('click', async () => {
+    const text = buildShareText(quizShareName(inst.id), inst.getShareResult());
+    const ok = await copyTextToClipboard(text);
+    btn.innerHTML = ok ? SHARE_DONE_SVG : SHARE_FAIL_SVG;
+    btn.classList.toggle('is-copied', ok);
+    btn.classList.toggle('is-failed', !ok);
+    btn.setAttribute('aria-label', ok ? 'Result copied to clipboard' : "Couldn't copy result");
+    btn.title = ok ? 'Copied!' : "Couldn't copy";
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      btn.innerHTML = SHARE_ICON_SVG;
+      btn.classList.remove('is-copied', 'is-failed');
+      btn.setAttribute('aria-label', 'Share result');
+      btn.title = 'Share (copies your result)';
+    }, 1800);
+  });
+}
+
+/* ============================================================
    Shared helpers
    ============================================================ */
 function normalize(str){
@@ -120,7 +241,7 @@ function freeRecallHTML(id, title){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="section-title"><span id="${id}-finalTitle"></span><span>Your hits in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
@@ -176,6 +297,7 @@ class FreeRecallGame{
     this.el('startBtn').addEventListener('click', () => this.start());
     this.el('giveupBtn').addEventListener('click', () => this.end());
     this.el('resetBtn').addEventListener('click', () => this.reset());
+    wireShare(this);
     this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.submit(); });
     this.el('guess').addEventListener('input', () => {
       if (!this.running) return;
@@ -276,6 +398,8 @@ class FreeRecallGame{
       : `<div class="empty-note">Nothing yet — start typing.</div>`;
   }
 
+  getShareResult(){ return { score: this.guessed.size, total: this.items.length }; }
+
   end(){
     if (!this.running) return;
     this.running = false;
@@ -369,7 +493,7 @@ function hintedFreeRecallHTML(id, title){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="section-title"><span id="${id}-finalTitle"></span><span>Your hits in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
@@ -411,6 +535,7 @@ class HintedFreeRecallGame{
     this.el('startBtn').addEventListener('click', () => this.start());
     this.el('endBtn').addEventListener('click', () => this.end());
     this.el('resetBtn').addEventListener('click', () => this.reset());
+    wireShare(this);
     this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.submit(); });
     this.el('guess').addEventListener('input', () => {
       if (!this.running) return;
@@ -512,6 +637,8 @@ class HintedFreeRecallGame{
       : `<div class="empty-note">Nothing yet — start typing.</div>`;
   }
 
+  getShareResult(){ return { score: this.guessed.size, total: this.items.length }; }
+
   end(){
     if (!this.running) return;
     this.running = false;
@@ -588,6 +715,7 @@ class PresidentsRecallGame{
     this.el('startBtn').addEventListener('click', () => this.start());
     this.el('giveupBtn').addEventListener('click', () => this.end());
     this.el('resetBtn').addEventListener('click', () => this.reset());
+    wireShare(this);
     this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.submit(); });
     this.el('guess').addEventListener('input', () => {
       if (!this.running) return;
@@ -670,6 +798,8 @@ class PresidentsRecallGame{
       ? hitTerms.map(([name, years]) => `<div>${name} <span style="color:var(--paper-dim);">(${years})</span></div>`).join('')
       : `<div class="empty-note">Nothing yet — start typing.</div>`;
   }
+
+  getShareResult(){ return { score: this.guessed.size, total: this.names.length }; }
 
   end(){
     if (!this.running) return;
@@ -762,7 +892,7 @@ function quizHTML(id, promptLabel, mode, maxLength=2){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="section-title"><span id="${id}-finalRollLabel"></span><span>Your hits in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
@@ -808,6 +938,7 @@ class PromptQuiz{
     this.el('endBtn').addEventListener('click', () => this.end());
     this.el('skipBtn').addEventListener('click', () => this.skip());
     this.el('resetBtn').addEventListener('click', () => this.reset());
+    wireShare(this);
     this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.checkAnswer(true); });
     this.el('guess').addEventListener('input', () => {
       if (!this.running) return;
@@ -900,6 +1031,8 @@ class PromptQuiz{
     this.queue.push(idx);
     this.showPrompt();
   }
+
+  getShareResult(){ return { score: this.score, total: this.roundIdx.length }; }
 
   end(){
     if (!this.running) return;
@@ -999,7 +1132,7 @@ function multipleChoiceHTML(id, promptLabel){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="section-title"><span id="${id}-finalRollLabel"></span><span>Correct on first try in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
@@ -1047,6 +1180,7 @@ class MultipleChoiceQuiz{
     this.el('startBtn').addEventListener('click', () => this.start());
     this.el('endBtn').addEventListener('click', () => this.end());
     this.el('resetBtn').addEventListener('click', () => this.reset());
+    wireShare(this);
     this.updateTimerDisplay();
   }
 
@@ -1131,6 +1265,8 @@ class MultipleChoiceQuiz{
     }
   }
 
+  getShareResult(){ return { score: this.score, total: this.roundIdx.length }; }
+
   end(){
     if (!this.running) return;
     this.running = false;
@@ -1213,7 +1349,7 @@ function stateMapHTML(id, cfg={}){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="section-title"><span>${allLabel}</span><span>Your hits in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
@@ -1235,6 +1371,7 @@ class StateMapQuiz{
     this.el('submitBtn').addEventListener('click',()=>this.submit());
     this.el('nextBtn').addEventListener('click',()=>this.next());
     this.el('resetBtn').addEventListener('click',()=>this.reset());
+    wireShare(this);
     this.el('guess').addEventListener('keydown',e=>{ if(e.key==='Enter') this.answered ? this.next() : this.submit(); });
     this.loadMap();
   }
@@ -1319,6 +1456,8 @@ class StateMapQuiz{
   }
 
   next(){ if(!this.answered) return; this.idx++; if(this.idx>=this.queue.length){ this.end(); return; } this.showQuestion(); }
+
+  getShareResult(){ return { score: this.score, total: this.N }; }
 
   end(){
     this.el('game').style.display='none'; this.el('results').style.display='block';
@@ -1487,7 +1626,7 @@ function findStateHTML(id, hardMode=false, cfg={}){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="section-title"><span>All ${N} ${nounPl}</span><span>Your hits in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
@@ -1507,6 +1646,7 @@ class FindStateQuiz{
     this.el('startBtn').addEventListener('click',()=>this.start());
     this.el('nextBtn').addEventListener('click',()=>this.next());
     this.el('resetBtn').addEventListener('click',()=>this.reset());
+    wireShare(this);
     document.addEventListener('keydown',e=>{ if(e.key==='Enter' && this.answered && this.el('game').style.display!=='none') this.next(); });
     this.loadMap();
   }
@@ -1599,6 +1739,8 @@ class FindStateQuiz{
     this.showQuestion();
   }
 
+  getShareResult(){ return { score: this.score, total: this.N }; }
+
   end(){
     this.el('game').style.display='none'; this.el('results').style.display='block';
     this.el('finalScoreLine').textContent=this.hardMode
@@ -1674,7 +1816,7 @@ function findCityHTML(id, N){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="section-title"><span>All ${N} cities</span><span>Your hits in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
@@ -1696,6 +1838,7 @@ class FindCityQuiz{
     this.el('startBtn').addEventListener('click',()=>this.start());
     this.el('nextBtn').addEventListener('click',()=>this.next());
     this.el('resetBtn').addEventListener('click',()=>this.reset());
+    wireShare(this);
     document.addEventListener('keydown',e=>{
       const screen=document.getElementById(`screen-${this.id}`);
       if(e.key==='Enter' && this.answered && screen && screen.classList.contains('active') && this.el('game').style.display!=='none') this.next();
@@ -1813,6 +1956,8 @@ class FindCityQuiz{
     this.showQuestion();
   }
 
+  getShareResult(){ return { score: this.score, total: this.N }; }
+
   end(){
     this.el('game').style.display='none'; this.el('results').style.display='block';
     this.el('finalScoreLine').textContent=`You found ${this.score} of ${this.N} cities (${Math.round(this.score/this.N*100)}%).`;
@@ -1868,6 +2013,7 @@ class FindEventQuiz{
     this.el('startBtn').addEventListener('click',()=>this.start());
     this.el('nextBtn').addEventListener('click',()=>this.next());
     this.el('resetBtn').addEventListener('click',()=>this.reset());
+    wireShare(this);
     document.addEventListener('keydown',e=>{
       const screen=document.getElementById(`screen-${this.id}`);
       if(e.key==='Enter' && this.answered && screen && screen.classList.contains('active') && this.el('game').style.display!=='none') this.next();
@@ -1997,6 +2143,8 @@ class FindEventQuiz{
     this.showQuestion();
   }
 
+  getShareResult(){ return { score: this.score, total: this.N }; }
+
   end(){
     this.el('game').style.display='none'; this.el('results').style.display='block';
     this.el('finalScoreLine').textContent=`You located ${this.score} of ${this.N} events (${Math.round(this.score/this.N*100)}%).`;
@@ -2050,6 +2198,7 @@ class FindWaterfallQuiz{
     this.el('startBtn').addEventListener('click',()=>this.start());
     this.el('nextBtn').addEventListener('click',()=>this.next());
     this.el('resetBtn').addEventListener('click',()=>this.reset());
+    wireShare(this);
     document.addEventListener('keydown',e=>{
       const screen=document.getElementById(`screen-${this.id}`);
       if(e.key==='Enter' && this.answered && screen && screen.classList.contains('active') && this.el('game').style.display!=='none') this.next();
@@ -2196,6 +2345,8 @@ class FindWaterfallQuiz{
     this.showQuestion();
   }
 
+  getShareResult(){ return { score: this.score, total: this.N }; }
+
   end(){
     this.el('game').style.display='none'; this.el('results').style.display='block';
     this.el('finalScoreLine').textContent=`You found ${this.score} of ${this.N} waterfalls (${Math.round(this.score/this.N*100)}%).`;
@@ -2283,7 +2434,7 @@ function findCountryHTML(id, N){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="section-title"><span>All ${N} countries</span><span>Your hits in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
@@ -2309,6 +2460,7 @@ class FindCountryQuiz{
     this.el('startBtn').addEventListener('click',()=>this.start());
     this.el('nextBtn').addEventListener('click',()=>this.next());
     this.el('resetBtn').addEventListener('click',()=>this.reset());
+    wireShare(this);
     document.addEventListener('keydown',e=>{
       const screen=document.getElementById(`screen-${this.id}`);
       if(e.key==='Enter' && this.answered && screen && screen.classList.contains('active') && this.el('game').style.display!=='none') this.next();
@@ -2469,6 +2621,8 @@ class FindCountryQuiz{
     this.showQuestion();
   }
 
+  getShareResult(){ return { score: this.score, total: this.N }; }
+
   end(){
     this.el('game').style.display='none'; this.el('results').style.display='block';
     this.el('finalScoreLine').textContent=`You found ${this.score} of ${this.N} countries (${Math.round(this.score/this.N*100)}%).`;
@@ -2518,7 +2672,7 @@ function triviaHTML(id){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div id="${id}-review"></div>
     </div>
@@ -2546,6 +2700,7 @@ class TriviaQuiz{
     this.el('submitBtn').addEventListener('click', () => this.submit());
     this.el('nextBtn').addEventListener('click', () => this.next());
     this.el('resetBtn').addEventListener('click', () => this.reset());
+    wireShare(this);
     this.el('guess').addEventListener('keydown', e => {
       if (e.key === 'Enter') { this.answered ? this.next() : this.submit(); }
     });
@@ -2601,6 +2756,8 @@ class TriviaQuiz{
     if (this.idx >= this.questions.length){ this.end(); return; }
     this.showQuestion();
   }
+
+  getShareResult(){ return { score: this.score, total: this.questions.length }; }
 
   end(){
     this.el('game').style.display = 'none';
@@ -2778,7 +2935,7 @@ function minefieldHTML(id, opts){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="section-title"><span>Full ranking — all ${total} ${itemNounPlural} by ${metricLabel}</span><span>Your hits in green</span></div>
       <div id="${id}-finalGrid" class="final-grid"></div>
@@ -2819,6 +2976,7 @@ class MinefieldQuiz{
     this.el('submitBtn').addEventListener('click', () => this.submit());
     this.el('giveupBtn').addEventListener('click', () => this.giveUp());
     this.el('resetBtn').addEventListener('click', () => this.reset());
+    wireShare(this);
     this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.submit(); });
   }
 
@@ -2879,6 +3037,8 @@ class MinefieldQuiz{
     if (!this.running) return;
     this.end('gaveup');
   }
+
+  getShareResult(){ return { score: this.guessedSoFar.length, total: this.items.length }; }
 
   end(reason, details){
     if (!this.running) return;
@@ -2965,7 +3125,7 @@ function big4MapHTML(id, total){
     </div>
 
     <div class="results big4-results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="big4-wrong-note" id="${id}-wrongNote" style="display:none;"></div>
       <div class="section-title"><span>Every state &amp; province with a big 4 team</span><span>Your hits in green</span></div>
@@ -2999,6 +3159,7 @@ class Big4MapQuiz{
     this.el('startBtn').addEventListener('click', () => this.start());
     this.el('giveupBtn').addEventListener('click', () => this.end('gaveup'));
     this.el('resetBtn').addEventListener('click', () => this.reset());
+    wireShare(this);
     this.loadMap();
   }
 
@@ -3113,6 +3274,8 @@ class Big4MapQuiz{
     }
     this.end('wrong', name);                      // mine!
   }
+
+  getShareResult(){ return { score: this.found.size, total: this.N }; }
 
   end(reason, clicked){
     if (!this.running) return;
@@ -3363,7 +3526,7 @@ function realTeamQuizHTML(id){
     </div>
 
     <div class="results" id="${id}-results" style="display:none;">
-      <button id="${id}-resetBtn" class="play-again-top">Play again</button>
+      ${resultsActionsHTML(id)}
       <div class="final-score" id="${id}-finalScoreLine"></div>
       <div class="rt-reason" id="${id}-reason"></div>
       <div id="${id}-lastQ" style="display:none;">
@@ -3411,7 +3574,7 @@ class RealTeamQuiz{
     this.el('startBtn').addEventListener('click', () => this.start());
     this.el('endBtn').addEventListener('click', () => this.end('quit'));
     this.el('resetBtn').addEventListener('click', () => this.reset());
-
+    wireShare(this);
     // Keys 1-4 pick the matching option (only while this quiz is on screen and running).
     document.addEventListener('keydown', e => {
       if (!this.running || this.locked || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -3501,6 +3664,19 @@ class RealTeamQuiz{
     setTimeout(() => { if (this.running) this.showQuestion(); }, 450);
   }
 
+  getShareResult(){
+    // Open-ended: there is no fixed total, so the emoji is judged against a
+    // full run of the difficulty ladder (every level's worth of questions).
+    const fullRun = this.perLevel * this.maxLevel;
+    const n = this.score;
+    return {
+      score: n,
+      total: null,
+      ratio: Math.min(1, n / fullRun),
+      scoreText: `${n} real team${n === 1 ? '' : 's'} spotted \u00B7 level ${this.level}/${this.maxLevel}`
+    };
+  }
+
   end(reason, pickedOpt){
     if (!this.running) return;
     this.running = false;
@@ -3569,6 +3745,9 @@ if (typeof module !== 'undefined' && module.exports) {
     fmtPopCA,
     fmtElev,
     fmtLen,
+    sharePercent,
+    shareEmoji,
+    buildShareText,
     FreeRecallGame,
     HintedFreeRecallGame,
     PresidentsRecallGame,
