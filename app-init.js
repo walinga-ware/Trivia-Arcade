@@ -1327,6 +1327,28 @@ const worldOutlineQuiz = new CountryOutlineQuiz({
   }
 });
 
+const usNationalParks = QUIZ_DATA.US_NATIONAL_PARKS_QUIZ;
+
+new MultipleChoiceQuiz({
+  id: 'usnationalparks',
+  pairs: usNationalParks.map(q => ({
+    prompt: q.prompt,
+    answer: q.answer
+  })),
+  distractorPool: usNationalParks.map(q => q.answer),
+  optionCount: 4,
+  questionCount: 12,
+  duration: 8 * 60,
+  promptLabel: 'which national park is described?',
+  finalRollLabel: `Full roll — all ${usNationalParks.length} national parks`,
+  rulesHTML: `
+    &middot; A clue about a US national park appears — 12 questions per round, drawn from a larger pool<br>
+    &middot; Pick the matching national park from 4 options — all four are real national parks<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 10 or time runs out
+  `
+});
+
 const flightTimeQuiz = new MultipleChoiceQuiz({
   id: 'airtravel',
   pairs: AIR_TRAVEL_QUIZ,

@@ -589,6 +589,19 @@
       </div>
     </div>
     </details>
+
+    <!-- ============ US NATIONAL PARKS ============ -->
+    <details class="section">
+      <summary class="section-summary"><span><span class="chevron">▸</span>US National Parks 🏞️</span><span class="quiz-count">1 quiz</span></summary>
+      <div class="card-grid">
+        <div class="card">
+          <div class="tag">Multiple choice · 12 random questions</div>
+          <h3>US National Parks</h3>
+          <div class="meta" id="usnationalparks-meta">identify parks from their landscapes and landmarks</div>
+          <button class="btn-primary" onclick="showScreen('usnationalparks')">Play</button>
+        </div>
+      </div>
+    </details>
     </div>
     <!-- ============ /GEOGRAPHY ============ -->
 
@@ -1300,10 +1313,11 @@ Promise.all([
   fetch('quizData/sports.json').then(r => r.json()),
   fetch('quizData/science.json').then(r => r.json()),
   fetch('quizData/connectors.json').then(r => r.json()),
-  fetch('quizData/general-knowledge.json').then(r => r.json())
+  fetch('quizData/general-knowledge.json').then(r => r.json()),
+  fetch('quizData/us-national-parks.json').then(r => r.json())
 ])
-  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge]) => {
-    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge };
+  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge, nationalParks]) => {
+    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks };
     const s = document.createElement('script');
     s.src = 'app-init.js';
     document.body.appendChild(s);
