@@ -164,13 +164,24 @@
   .final-score{ font-family:'IBM Plex Sans', sans-serif; font-size:20px; color:var(--brass); margin-bottom:4px; }
   .final-score span{ color:var(--paper-dim); font-size:14px; font-family:'IBM Plex Mono', monospace; }
 
-  .play-again-top{ display:block; margin:0 0 18px; }
+  /* "Play again" + share icon, side by side at the top of every results screen */
+  .results-actions{ display:flex; gap:10px; margin:0 0 18px; }
+  .play-again-top{ display:block; margin:0; }
+  .share-btn{ display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; padding:12px 16px; }
+  .share-btn svg{
+    width:20px; height:20px; fill:none; stroke:currentColor;
+    stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .share-btn.is-copied, .share-btn.is-copied:hover:not(:disabled){ background:var(--sage); border-color:var(--sage); color:var(--ink); }
+  .share-btn.is-failed, .share-btn.is-failed:hover:not(:disabled){ background:var(--rust); border-color:var(--rust); color:var(--paper); }
   @media (max-width: 640px){
+    /* the whole row sticks, so the share icon stays beside the full-width Play again */
+    .results-actions{ position:sticky; top:10px; z-index:5; }
     .play-again-top{
-      width:100%; padding:16px 22px; font-size:16px;
-      position:sticky; top:10px; z-index:5;
+      flex:1; padding:16px 22px; font-size:16px;
       box-shadow:0 4px 14px rgba(0,0,0,0.35);
     }
+    .share-btn{ padding:16px 20px; box-shadow:0 4px 14px rgba(0,0,0,0.35); }
   }
 
   /* ---- quiz-specific ---- */
