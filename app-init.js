@@ -432,9 +432,9 @@ const chessChampionsGame = new PresidentsRecallGame({
   termLabel: 'reigns',
   finalTitle: 'Full roster — every World Chess Champion from Steinitz to the present',
   rulesHTML: `
-    &middot; Name all ${CHESS_CHAMPION_NAMES.length} World Chess Champions since Wilhelm Steinitz won the first title in 1886, in any order<br>
-    &middot; Alekhine and Botvinnik won the title back, so they appear more than once — guess them once to get credit for every reign<br>
-    &middot; Follows the traditional lineage of the title (Kasparov &rarr; Kramnik through the 1993&ndash;2006 split)<br>
+    &middot; Name all ${CHESS_CHAMPION_NAMES.length} World Chess Champions since the title was first awarded in 1886, in any order<br>
+    &middot; Some world champions won the title back, so they appear more than once — guess them once to get credit for every reign<br>
+    &middot; Follows the traditional lineage of the title (through the 1993&ndash;2006 split)<br>
     &middot; Full name or last name is accepted<br>
     &middot; When time expires, the full roster is revealed in chronological order with years held
   `
