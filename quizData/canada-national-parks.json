@@ -1,0 +1,180 @@
+{
+  "CANADIAN_NATIONAL_PARKS_QUIZ": [
+    {
+      "prompt": "Which Alberta park, Canada's first national park (established 1885), is known for Lake Louise, Moraine Lake, and a mountain-resort town in the Rockies?",
+      "answer": "Banff National Park"
+    },
+    {
+      "prompt": "Which Alberta park is the largest in the Canadian Rockies and is home to Maligne Lake, Spirit Island, and a vast Dark Sky Preserve?",
+      "answer": "Jasper National Park"
+    },
+    {
+      "prompt": "Which British Columbia park is known for Takakkaw Falls, Emerald Lake, and the Spiral Tunnels of the Canadian Pacific Railway?",
+      "answer": "Yoho National Park"
+    },
+    {
+      "prompt": "Which British Columbia park contains Radium Hot Springs, Marble Canyon, and the ochre-stained Paint Pots?",
+      "answer": "Kootenay National Park"
+    },
+    {
+      "prompt": "Which British Columbia park in the Selkirk Mountains centers on Rogers Pass and is famous for heavy snowfall and avalanche control?",
+      "answer": "Glacier National Park"
+    },
+    {
+      "prompt": "Which British Columbia park is known for the Meadows in the Sky Parkway and a boardwalk through giant old-growth cedars in an inland temperate rainforest?",
+      "answer": "Mount Revelstoke National Park"
+    },
+    {
+      "prompt": "Which Alberta park, where the mountains meet the prairies, joins a Montana park to form an International Peace Park and features the Prince of Wales Hotel?",
+      "answer": "Waterton Lakes National Park"
+    },
+    {
+      "prompt": "Which fenced park east of Edmonton protects herds of plains and wood bison in the Beaver Hills?",
+      "answer": "Elk Island National Park"
+    },
+    {
+      "prompt": "Which park straddling Alberta and the Northwest Territories is the largest in Canada and the last natural nesting ground of the whooping crane?",
+      "answer": "Wood Buffalo National Park"
+    },
+    {
+      "prompt": "Which Saskatchewan park surrounds Waskesiu Lake and includes the cabin of conservationist Grey Owl?",
+      "answer": "Prince Albert National Park"
+    },
+    {
+      "prompt": "Which southern Saskatchewan park protects native prairie along the Frenchman River and is home to black-tailed prairie dogs?",
+      "answer": "Grasslands National Park"
+    },
+    {
+      "prompt": "Which Manitoba park, with the resort townsite of Wasagaming on Clear Lake, rises along the Manitoba Escarpment and is home to a bison enclosure?",
+      "answer": "Riding Mountain National Park"
+    },
+    {
+      "prompt": "Which Manitoba park on the Hudson Bay lowlands is one of the world's largest polar bear maternity denning areas?",
+      "answer": "Wapusk National Park"
+    },
+    {
+      "prompt": "Which Ontario park protects a rugged, wild stretch of Lake Superior coastline and has a Coastal Hiking Trail starting at Hattie Cove?",
+      "answer": "Pukaskwa National Park"
+    },
+    {
+      "prompt": "Which Ontario park at the tip of a Niagara Escarpment peninsula is known for The Grotto and the turquoise water of Georgian Bay?",
+      "answer": "Bruce Peninsula National Park"
+    },
+    {
+      "prompt": "Which Ontario park protects dozens of rocky, pine-covered islands, including Beausoleil Island, in Lake Huron's eastern bay?",
+      "answer": "Georgian Bay Islands National Park"
+    },
+    {
+      "prompt": "Which Ontario park juts into Lake Erie, marks the southernmost point of mainland Canada, and is a famous stop for migrating birds and monarch butterflies?",
+      "answer": "Point Pelee National Park"
+    },
+    {
+      "prompt": "Which Ontario park, spread across islands and mainland sites along the St. Lawrence River, lies within the Frontenac Arch?",
+      "answer": "Thousand Islands National Park"
+    },
+    {
+      "prompt": "Which Quebec park in the Laurentian foothills is known for its many lakes, canoe-camping, moose, and loons?",
+      "answer": "La Mauricie National Park"
+    },
+    {
+      "prompt": "Which Quebec park at the tip of the Gaspé Peninsula features towering sea cliffs, Cap-Gaspé, and whale watching?",
+      "answer": "Forillon National Park"
+    },
+    {
+      "prompt": "Which Quebec park reserve in the Gulf of St. Lawrence protects a string of islands with eroded limestone monoliths and nesting puffins?",
+      "answer": "Mingan Archipelago National Park Reserve"
+    },
+    {
+      "prompt": "Which New Brunswick park on the Northumberland Strait protects lagoons, salt marshes, long sand dunes, and a large colony of grey seals?",
+      "answer": "Kouchibouguac National Park"
+    },
+    {
+      "prompt": "Which New Brunswick park borders a bay with the highest tides in the world?",
+      "answer": "Fundy National Park"
+    },
+    {
+      "prompt": "Which park on Canada's smallest province protects red sandstone cliffs, sand dunes, and the setting of Anne of Green Gables?",
+      "answer": "Prince Edward Island National Park"
+    },
+    {
+      "prompt": "Which Nova Scotia park is traversed by the scenic Cabot Trail and includes the Skyline Trail overlooking the Gulf of St. Lawrence?",
+      "answer": "Cape Breton Highlands National Park"
+    },
+    {
+      "prompt": "Which inland Nova Scotia park is known for canoeing, a Dark Sky Preserve, and Mi'kmaw petroglyphs?",
+      "answer": "Kejimkujik National Park"
+    },
+    {
+      "prompt": "Which Newfoundland park on Bonavista Bay centers on Newman Sound and is a great place to spot icebergs and moose?",
+      "answer": "Terra Nova National Park"
+    },
+    {
+      "prompt": "Which Newfoundland park, a UNESCO World Heritage Site, features the orange Tablelands of exposed mantle rock and the fjord-like Western Brook Pond?",
+      "answer": "Gros Morne National Park"
+    },
+    {
+      "prompt": "Which park on the northern tip of Labrador protects Mount Caubvick, polar bears, and its namesake mountain range, and is co-managed with Inuit?",
+      "answer": "Torngat Mountains National Park"
+    },
+    {
+      "prompt": "Which northern Yukon park was Canada's first created through a land claim agreement, and protects the Firth River and the calving grounds of the Porcupine caribou herd?",
+      "answer": "Ivvavik National Park"
+    },
+    {
+      "prompt": "Which Yukon park protects the Old Crow Flats, a vast wetland of lakes and ponds that is vital to migratory waterfowl?",
+      "answer": "Vuntut National Park"
+    },
+    {
+      "prompt": "Which Yukon park is home to Mount Logan, Canada's highest peak, and the largest non-polar icefield in the world?",
+      "answer": "Kluane National Park and Reserve"
+    },
+    {
+      "prompt": "Which Northwest Territories park reserve protects Virginia Falls, nearly twice as high as Niagara Falls, on a remote river canyon?",
+      "answer": "Nahanni National Park Reserve"
+    },
+    {
+      "prompt": "Which Northwest Territories park on Banks Island has the Thomsen River, one of the northernmost navigable rivers in North America, and many muskoxen?",
+      "answer": "Aulavik National Park"
+    },
+    {
+      "prompt": "Which Northwest Territories park, whose name means 'young caribou' in Inuvialuktun, protects the Hornaday River and calving grounds of the Bluenose caribou?",
+      "answer": "Tuktut Nogait National Park"
+    },
+    {
+      "prompt": "Which Nunavut park on Baffin Island, whose name means 'land that never melts', includes Akshayuk Pass, Mount Thor, and the Penny Ice Cap?",
+      "answer": "Auyuittuq National Park"
+    },
+    {
+      "prompt": "Which Nunavut park on Ellesmere Island is one of the most northerly protected areas on Earth and contains Lake Hazen and Barbeau Peak?",
+      "answer": "Quttinirpaaq National Park"
+    },
+    {
+      "prompt": "Which Nunavut park on and around Bylot Island is known for its huge snow goose colony and for narwhals in its waters?",
+      "answer": "Sirmilik National Park"
+    },
+    {
+      "prompt": "Which Nunavut park surrounds Wager Bay on Hudson Bay, a huge inlet whose rugged shores are popular with polar bears?",
+      "answer": "Ukkusiksalik National Park"
+    },
+    {
+      "prompt": "Which Nunavut park on Bathurst Island protects Peary caribou and has a name meaning 'place where the sun does not rise'?",
+      "answer": "Qausuittuq National Park"
+    },
+    {
+      "prompt": "Which Northwest Territories park reserve, created in 2019 with the Łutselk'e Dene First Nation, protects the East Arm of Great Slave Lake and is known as 'Land of the Ancestors'?",
+      "answer": "Thaidene Nëné National Park Reserve"
+    },
+    {
+      "prompt": "Which British Columbia park reserve protects the archipelago of Haida Gwaii and includes the UNESCO-listed village site of SGang Gwaay?",
+      "answer": "Gwaii Haanas National Park Reserve"
+    },
+    {
+      "prompt": "Which British Columbia park reserve on Vancouver Island encompasses Long Beach, the Broken Group Islands, and the West Coast Trail?",
+      "answer": "Pacific Rim National Park Reserve"
+    },
+    {
+      "prompt": "Which British Columbia park reserve protects scattered islands and Garry oak habitat in the Salish Sea between Vancouver and Victoria?",
+      "answer": "Gulf Islands National Park Reserve"
+    }
+  ]
+}

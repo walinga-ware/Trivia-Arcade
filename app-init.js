@@ -1349,6 +1349,28 @@ new MultipleChoiceQuiz({
   `
 });
 
+const canadianNationalParks = QUIZ_DATA.CANADIAN_NATIONAL_PARKS_QUIZ;
+
+new MultipleChoiceQuiz({
+  id: 'canadiannationalparks',
+  pairs: canadianNationalParks.map(q => ({
+    prompt: q.prompt,
+    answer: q.answer
+  })),
+  distractorPool: canadianNationalParks.map(q => q.answer),
+  optionCount: 4,
+  questionCount: 12,
+  duration: 8 * 60,
+  promptLabel: 'which national park is described?',
+  finalRollLabel: `Full roll — all ${canadianNationalParks.length} national parks`,
+  rulesHTML: `
+    &middot; A clue about a Canadian national park appears — 12 questions per round, drawn from a larger pool<br>
+    &middot; Pick the matching park from 4 options — all four are real national parks or national park reserves<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 12 or time runs out
+  `
+});
+
 const flightTimeQuiz = new MultipleChoiceQuiz({
   id: 'airtravel',
   pairs: AIR_TRAVEL_QUIZ,
