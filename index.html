@@ -544,6 +544,19 @@
     </div>
     </details>
 
+    <!-- ============ CANADIAN NATIONAL PARKS ============ -->
+    <details class="section">
+      <summary class="section-summary"><span><span class="chevron">▸</span>Canadian National Parks 🏞️</span><span class="quiz-count">1 quiz</span></summary>
+      <div class="card-grid">
+        <div class="card">
+          <div class="tag">Multiple choice · 12 random questions</div>
+          <h3>Canadian National Parks</h3>
+          <div class="meta" id="canadiannationalparks-meta">identify parks from their landscapes and landmarks</div>
+          <button class="btn-primary" onclick="showScreen('canadiannationalparks')">Play</button>
+        </div>
+      </div>
+    </details>
+
     <!-- ============ US (GENERAL) ============ -->
     <details class="section">
       <summary class="section-summary"><span><span class="chevron">▸</span>US (General) 🇺🇸</span><span class="quiz-count">6 quizzes</span></summary>
@@ -1314,10 +1327,11 @@ Promise.all([
   fetch('quizData/science.json').then(r => r.json()),
   fetch('quizData/connectors.json').then(r => r.json()),
   fetch('quizData/general-knowledge.json').then(r => r.json()),
-  fetch('quizData/us-national-parks.json').then(r => r.json())
+  fetch('quizData/us-national-parks.json').then(r => r.json()),
+  fetch('quizData/canada-national-parks.json').then(r => r.json())
 ])
-  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge, nationalParks]) => {
-    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks };
+  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge, nationalParks, canadaNationalParks]) => {
+    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks, ...canadaNationalParks };
     const s = document.createElement('script');
     s.src = 'app-init.js';
     document.body.appendChild(s);
