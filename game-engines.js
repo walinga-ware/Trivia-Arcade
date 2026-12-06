@@ -29,6 +29,9 @@ function registerQuiz(inst){ QUIZ_REGISTRY[inst.id] = inst; }
        <emoji> <score>/<total> (<pct>%)
        <link to the arcade>
 
+   Daily Blitz results swap the emoji line for "Completed N in 5min" and are
+   labelled as Daily Blitz. Star emojis are stripped from quiz titles.
+
    Each engine only has to provide getShareResult() -> { score, total }
    (see wireShare below); everything else lives here.
    ============================================================ */
@@ -66,8 +69,13 @@ function shareEmoji(pct){
 
 // result: { score, total }  — or, for open-ended quizzes with no fixed total,
 // { score, total: null, ratio, scoreText } where `ratio` (0–1) only picks the emoji.
-function buildShareText(title, result){
+function buildShareText(title, result, opts){
   const { score, total } = result;
+  title = stripStars(title);
+  if (opts && opts.daily){
+    // Daily Blitz: no result emoji, just how many were completed on the 5-minute clock.
+    return `\u26A1 Daily Blitz: ${title}\nCompleted ${score} in 5min\n${SHARE_URL}`;
+  }
   let pct, scoreText;
   if (total == null){
     pct = sharePercent(Math.round((result.ratio || 0) * 1000), 1000);
@@ -77,6 +85,14 @@ function buildShareText(title, result){
     scoreText = `${score}/${total} (${pct}%)`;
   }
   return `${title}\n${shareEmoji(pct)} ${scoreText}\n${SHARE_URL}`;
+}
+
+// Some quiz titles carry a star emoji; it doesn't belong in the copied text.
+function stripStars(title){
+  return String(title)
+    .replace(/[\u2B50\u2605\u2606\u{1F31F}]\uFE0F?/gu, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 // The quiz's display name: the title stamped on its screen (which also covers
@@ -124,7 +140,7 @@ function wireShare(inst){
   if (!btn) return;
   let resetTimer = null;
   btn.addEventListener('click', async () => {
-    const text = buildShareText(quizShareName(inst.id), inst.getShareResult());
+    const text = buildShareText(quizShareName(inst.id), inst.getShareResult(), { daily: !!inst.__daily });
     const ok = await copyTextToClipboard(text);
     btn.innerHTML = ok ? SHARE_DONE_SVG : SHARE_FAIL_SVG;
     btn.classList.toggle('is-copied', ok);
