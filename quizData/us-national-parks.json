@@ -1,0 +1,260 @@
+{
+  "US_NATIONAL_PARKS_QUIZ": [
+    {
+      "prompt": "Which park protects much of Mount Desert Island, with rocky Atlantic coastline and the summit of Cadillac Mountain?",
+      "answer": "Acadia National Park"
+    },
+    {
+      "prompt": "Which Utah park is famous for Delicate Arch and hundreds of natural sandstone arches?",
+      "answer": "Arches National Park"
+    },
+    {
+      "prompt": "Which South Dakota park is known for sharply eroded buttes, layered rock formations, and bison?",
+      "answer": "Badlands National Park"
+    },
+    {
+      "prompt": "Which Texas park follows a sweeping bend in the Rio Grande along the Mexican border?",
+      "answer": "Big Bend National Park"
+    },
+    {
+      "prompt": "Which Florida park protects a large stretch of coral reefs, mangrove shoreline, and shallow turquoise water?",
+      "answer": "Biscayne National Park"
+    },
+    {
+      "prompt": "Which Colorado park protects a remarkably deep, narrow gorge carved by the Gunnison River?",
+      "answer": "Black Canyon of the Gunnison National Park"
+    },
+    {
+      "prompt": "Which Utah park is filled with orange-pink amphitheaters of slender rock spires called hoodoos?",
+      "answer": "Bryce Canyon National Park"
+    },
+    {
+      "prompt": "Which Utah park features the Island in the Sky mesa and vast canyons carved by the Colorado and Green rivers?",
+      "answer": "Canyonlands National Park"
+    },
+    {
+      "prompt": "Which Utah park follows a long wrinkle in Earth's crust known as the Waterpocket Fold?",
+      "answer": "Capitol Reef National Park"
+    },
+    {
+      "prompt": "Which New Mexico park is famous for an enormous limestone cave chamber and evening bat flights?",
+      "answer": "Carlsbad Caverns National Park"
+    },
+    {
+      "prompt": "Which California park protects a chain of islands off the coast, sometimes called the 'Galápagos of North America'?",
+      "answer": "Channel Islands National Park"
+    },
+    {
+      "prompt": "Which Arizona park is known for a maze of towering rhyolite rock pinnacles nicknamed a 'Wonderland of Rocks'?",
+      "answer": "Chiricahua National Park"
+    },
+    {
+      "prompt": "Which South Carolina park protects an old-growth bottomland hardwood forest with some of the tallest trees in the eastern United States?",
+      "answer": "Congaree National Park"
+    },
+    {
+      "prompt": "Which Oregon park surrounds a deep-blue lake formed in the collapsed caldera of Mount Mazama?",
+      "answer": "Crater Lake National Park"
+    },
+    {
+      "prompt": "Which Ohio park follows a winding river between Cleveland and Akron and is known for Brandywine Falls?",
+      "answer": "Cuyahoga Valley National Park"
+    },
+    {
+      "prompt": "Which park spanning California and Nevada contains Badwater Basin, the lowest point in North America?",
+      "answer": "Death Valley National Park"
+    },
+    {
+      "prompt": "Which Alaska park is named for North America's tallest mountain?",
+      "answer": "Denali National Park"
+    },
+    {
+      "prompt": "Which Florida park, reachable mainly by boat or seaplane, includes the massive coastal fortress Fort Jefferson?",
+      "answer": "Dry Tortugas National Park"
+    },
+    {
+      "prompt": "Which Florida park protects a vast subtropical wetland often described as a 'river of grass'?",
+      "answer": "Everglades National Park"
+    },
+    {
+      "prompt": "Which Alaska park lies entirely north of the Arctic Circle and has no roads or established trails?",
+      "answer": "Gates of the Arctic National Park"
+    },
+    {
+      "prompt": "Which Missouri park centers on the stainless-steel monument overlooking the Mississippi River in St. Louis?",
+      "answer": "Gateway Arch National Park"
+    },
+    {
+      "prompt": "Which Alaska park is famous for tidewater glaciers that calve icebergs into a fjord?",
+      "answer": "Glacier Bay National Park"
+    },
+    {
+      "prompt": "Which Montana park is known for Going-to-the-Sun Road and rugged peaks along the Canadian border?",
+      "answer": "Glacier National Park"
+    },
+    {
+      "prompt": "Which Arizona park protects the immense, colorful gorge carved by the Colorado River?",
+      "answer": "Grand Canyon National Park"
+    },
+    {
+      "prompt": "Which Wyoming park features a dramatic range of jagged peaks rising abruptly above Jackson Hole?",
+      "answer": "Grand Teton National Park"
+    },
+    {
+      "prompt": "Which Nevada park protects ancient bristlecone pines and the Lehman Caves?",
+      "answer": "Great Basin National Park"
+    },
+    {
+      "prompt": "Which Colorado park has the tallest sand dunes in North America, set beneath the Sangre de Cristo Mountains?",
+      "answer": "Great Sand Dunes National Park"
+    },
+    {
+      "prompt": "Which park straddling North Carolina and Tennessee is famous for misty blue ridges and exceptionally rich biodiversity?",
+      "answer": "Great Smoky Mountains National Park"
+    },
+    {
+      "prompt": "Which Texas park contains Guadalupe Peak, the highest point in the state?",
+      "answer": "Guadalupe Mountains National Park"
+    },
+    {
+      "prompt": "Which Hawaii park protects a huge volcanic crater on the island of Maui?",
+      "answer": "Haleakalā National Park"
+    },
+    {
+      "prompt": "Which Hawaii park protects the active volcanoes Kīlauea and Mauna Loa on the Big Island?",
+      "answer": "Hawai'i Volcanoes National Park"
+    },
+    {
+      "prompt": "Which Arkansas park preserves historic bathhouses and naturally heated mineral springs?",
+      "answer": "Hot Springs National Park"
+    },
+    {
+      "prompt": "Which park on the southern shore of Lake Michigan protects beaches, dunes, and diverse plant habitats?",
+      "answer": "Indiana Dunes National Park"
+    },
+    {
+      "prompt": "Which Michigan park is a remote Lake Superior island wilderness known for moose and wolves?",
+      "answer": "Isle Royale National Park"
+    },
+    {
+      "prompt": "Which California park is named for its distinctive spiky yucca trees and is where the Mojave and Colorado deserts meet?",
+      "answer": "Joshua Tree National Park"
+    },
+    {
+      "prompt": "Which Alaska park is famous for brown bears fishing for salmon at Brooks Falls?",
+      "answer": "Katmai National Park"
+    },
+    {
+      "prompt": "Which Alaska park protects the Harding Icefield and fjords carved by glaciers?",
+      "answer": "Kenai Fjords National Park"
+    },
+    {
+      "prompt": "Which California park contains a deep glacial valley and part of the Sierra Nevada's giant-sequoia country?",
+      "answer": "Kings Canyon National Park"
+    },
+    {
+      "prompt": "Which Alaska park is known for the Great Kobuk Sand Dunes and migrating caribou?",
+      "answer": "Kobuk Valley National Park"
+    },
+    {
+      "prompt": "Which Alaska park is known for turquoise lakes, volcanoes, and bear viewing at places such as Silver Salmon Creek?",
+      "answer": "Lake Clark National Park"
+    },
+    {
+      "prompt": "Which California park features steaming fumaroles, bubbling mud pots, and a volcano that erupted in the early 20th century?",
+      "answer": "Lassen Volcanic National Park"
+    },
+    {
+      "prompt": "Which Kentucky park protects the world's longest-known cave system?",
+      "answer": "Mammoth Cave National Park"
+    },
+    {
+      "prompt": "Which Colorado park preserves remarkable Ancestral Pueblo cliff dwellings, including Cliff Palace?",
+      "answer": "Mesa Verde National Park"
+    },
+    {
+      "prompt": "Which Washington park is dominated by a massive glaciated volcano visible from Seattle on clear days?",
+      "answer": "Mount Rainier National Park"
+    },
+    {
+      "prompt": "Which national park protects tropical rainforests, coral reefs, and Samoan cultural landscapes in the South Pacific?",
+      "answer": "National Park of American Samoa"
+    },
+    {
+      "prompt": "Which West Virginia park is known for a dramatic river gorge and a landmark steel arch bridge?",
+      "answer": "New River Gorge National Park and Preserve"
+    },
+    {
+      "prompt": "Which Washington park is nicknamed the 'American Alps' for its rugged, glacier-covered peaks?",
+      "answer": "North Cascades National Park"
+    },
+    {
+      "prompt": "Which Washington park combines a rugged Pacific coast, temperate rainforest, and glacier-capped mountains?",
+      "answer": "Olympic National Park"
+    },
+    {
+      "prompt": "Which Arizona park is known for colorful badlands and fossilized logs from the Triassic Period?",
+      "answer": "Petrified Forest National Park"
+    },
+    {
+      "prompt": "Which California park protects volcanic rock spires and is a release site for endangered California condors?",
+      "answer": "Pinnacles National Park"
+    },
+    {
+      "prompt": "Which California park protects some of the tallest trees on Earth, including ancient coast redwoods?",
+      "answer": "Redwood National Park"
+    },
+    {
+      "prompt": "Which Colorado park is known for Trail Ridge Road, alpine tundra, and high mountain lakes?",
+      "answer": "Rocky Mountain National Park"
+    },
+    {
+      "prompt": "Which Arizona park protects forests of the giant cactus that has become an icon of the American Southwest?",
+      "answer": "Saguaro National Park"
+    },
+    {
+      "prompt": "Which California park is home to the General Sherman Tree, one of the largest trees on Earth by volume?",
+      "answer": "Sequoia National Park"
+    },
+    {
+      "prompt": "Which Virginia park follows the Blue Ridge Mountains and is crossed by the scenic Skyline Drive?",
+      "answer": "Shenandoah National Park"
+    },
+    {
+      "prompt": "Which North Dakota park preserves colorful badlands where bison and wild horses roam?",
+      "answer": "Theodore Roosevelt National Park"
+    },
+    {
+      "prompt": "Which Caribbean park on St. John protects tropical beaches, coral reefs, and historic sugar plantation ruins?",
+      "answer": "Virgin Islands National Park"
+    },
+    {
+      "prompt": "Which Minnesota park is a maze of interconnected lakes and islands near the Canadian border?",
+      "answer": "Voyageurs National Park"
+    },
+    {
+      "prompt": "Which New Mexico park protects a vast field of brilliant-white gypsum dunes?",
+      "answer": "White Sands National Park"
+    },
+    {
+      "prompt": "Which South Dakota park protects one of the world's longest caves, famous for its boxwork formations?",
+      "answer": "Wind Cave National Park"
+    },
+    {
+      "prompt": "Which Alaska park is the largest national park in the United States and contains the towering Wrangell Mountains?",
+      "answer": "Wrangell-St. Elias National Park"
+    },
+    {
+      "prompt": "Which park spanning Wyoming, Montana, and Idaho is famous for Old Faithful and colorful geothermal pools?",
+      "answer": "Yellowstone National Park"
+    },
+    {
+      "prompt": "Which California park is famous for El Capitan, Half Dome, towering waterfalls, and its namesake valley?",
+      "answer": "Yosemite National Park"
+    },
+    {
+      "prompt": "Which Utah park is known for the Narrows and the steep red cliffs of Zion Canyon?",
+      "answer": "Zion National Park"
+    }
+  ]
+}
