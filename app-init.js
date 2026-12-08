@@ -1367,7 +1367,7 @@ new MultipleChoiceQuiz({
     &middot; A clue about a US national park appears — 12 questions per round, drawn from a larger pool<br>
     &middot; Pick the matching national park from 4 options — all four are real national parks<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 10 or time runs out
+    &middot; The round ends when you finish all 12 or time runs out
   `
 });
 
@@ -1388,6 +1388,28 @@ new MultipleChoiceQuiz({
   rulesHTML: `
     &middot; A clue about a Canadian national park appears — 12 questions per round, drawn from a larger pool<br>
     &middot; Pick the matching park from 4 options — all four are real national parks or national park reserves<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 12 or time runs out
+  `
+});
+
+const kenyanNationalParks = QUIZ_DATA.KENYAN_NATIONAL_PARKS_QUIZ;
+
+new MultipleChoiceQuiz({
+  id: 'kenyannationalparks',
+  pairs: kenyanNationalParks.map(q => ({
+    prompt: q.prompt,
+    answer: q.answer
+  })),
+  distractorPool: kenyanNationalParks.map(q => q.answer),
+  optionCount: 4,
+  questionCount: 12,
+  duration: 8 * 60,
+  promptLabel: 'which national park is described?',
+  finalRollLabel: `Full roll — all ${kenyanNationalParks.length} national parks and reserves`,
+  rulesHTML: `
+    &middot; A clue about a Kenyan national park appears — 12 questions per round, drawn from a larger pool<br>
+    &middot; Pick the matching park from 4 options — all four are real national parks, marine parks, or national reserves<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 12 or time runs out
   `

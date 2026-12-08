@@ -1,0 +1,552 @@
+{
+  "US_NATIONAL_PARKS_QUIZ": [
+    {
+      "prompt": "Which park protects much of Mount Desert Island, with rocky Atlantic coastline and the summit of Cadillac Mountain?",
+      "answer": "Acadia National Park"
+    },
+    {
+      "prompt": "Which Utah park is famous for Delicate Arch and hundreds of natural sandstone arches?",
+      "answer": "Arches National Park"
+    },
+    {
+      "prompt": "Which South Dakota park is known for sharply eroded buttes, layered rock formations, and bison?",
+      "answer": "Badlands National Park"
+    },
+    {
+      "prompt": "Which Texas park follows a sweeping bend in the Rio Grande along the Mexican border?",
+      "answer": "Big Bend National Park"
+    },
+    {
+      "prompt": "Which Florida park protects a large stretch of coral reefs, mangrove shoreline, and shallow turquoise water?",
+      "answer": "Biscayne National Park"
+    },
+    {
+      "prompt": "Which Colorado park protects a remarkably deep, narrow gorge carved by the Gunnison River?",
+      "answer": "Black Canyon of the Gunnison National Park"
+    },
+    {
+      "prompt": "Which Utah park is filled with orange-pink amphitheaters of slender rock spires called hoodoos?",
+      "answer": "Bryce Canyon National Park"
+    },
+    {
+      "prompt": "Which Utah park features the Island in the Sky mesa and vast canyons carved by the Colorado and Green rivers?",
+      "answer": "Canyonlands National Park"
+    },
+    {
+      "prompt": "Which Utah park follows a long wrinkle in Earth's crust known as the Waterpocket Fold?",
+      "answer": "Capitol Reef National Park"
+    },
+    {
+      "prompt": "Which New Mexico park is famous for an enormous limestone cave chamber and evening bat flights?",
+      "answer": "Carlsbad Caverns National Park"
+    },
+    {
+      "prompt": "Which California park protects a chain of islands off the coast, sometimes called the 'Galápagos of North America'?",
+      "answer": "Channel Islands National Park"
+    },
+    {
+      "prompt": "Which Arizona park is known for a maze of towering rhyolite rock pinnacles nicknamed a 'Wonderland of Rocks'?",
+      "answer": "Chiricahua National Park"
+    },
+    {
+      "prompt": "Which South Carolina park protects an old-growth bottomland hardwood forest with some of the tallest trees in the eastern United States?",
+      "answer": "Congaree National Park"
+    },
+    {
+      "prompt": "Which Oregon park surrounds a deep-blue lake formed in the collapsed caldera of Mount Mazama?",
+      "answer": "Crater Lake National Park"
+    },
+    {
+      "prompt": "Which Ohio park follows a winding river between Cleveland and Akron and is known for Brandywine Falls?",
+      "answer": "Cuyahoga Valley National Park"
+    },
+    {
+      "prompt": "Which park spanning California and Nevada contains Badwater Basin, the lowest point in North America?",
+      "answer": "Death Valley National Park"
+    },
+    {
+      "prompt": "Which Alaska park is named for North America's tallest mountain?",
+      "answer": "Denali National Park"
+    },
+    {
+      "prompt": "Which Florida park, reachable mainly by boat or seaplane, includes the massive coastal fortress Fort Jefferson?",
+      "answer": "Dry Tortugas National Park"
+    },
+    {
+      "prompt": "Which Florida park protects a vast subtropical wetland often described as a 'river of grass'?",
+      "answer": "Everglades National Park"
+    },
+    {
+      "prompt": "Which Alaska park lies entirely north of the Arctic Circle and has no roads or established trails?",
+      "answer": "Gates of the Arctic National Park"
+    },
+    {
+      "prompt": "Which Missouri park centers on the stainless-steel monument overlooking the Mississippi River in St. Louis?",
+      "answer": "Gateway Arch National Park"
+    },
+    {
+      "prompt": "Which Alaska park is famous for tidewater glaciers that calve icebergs into a fjord?",
+      "answer": "Glacier Bay National Park"
+    },
+    {
+      "prompt": "Which Montana park is known for Going-to-the-Sun Road and rugged peaks along the Canadian border?",
+      "answer": "Glacier National Park"
+    },
+    {
+      "prompt": "Which Arizona park protects the immense, colorful gorge carved by the Colorado River?",
+      "answer": "Grand Canyon National Park"
+    },
+    {
+      "prompt": "Which Wyoming park features a dramatic range of jagged peaks rising abruptly above Jackson Hole?",
+      "answer": "Grand Teton National Park"
+    },
+    {
+      "prompt": "Which Nevada park protects ancient bristlecone pines and the Lehman Caves?",
+      "answer": "Great Basin National Park"
+    },
+    {
+      "prompt": "Which Colorado park has the tallest sand dunes in North America, set beneath the Sangre de Cristo Mountains?",
+      "answer": "Great Sand Dunes National Park"
+    },
+    {
+      "prompt": "Which park straddling North Carolina and Tennessee is famous for misty blue ridges and exceptionally rich biodiversity?",
+      "answer": "Great Smoky Mountains National Park"
+    },
+    {
+      "prompt": "Which Texas park contains Guadalupe Peak, the highest point in the state?",
+      "answer": "Guadalupe Mountains National Park"
+    },
+    {
+      "prompt": "Which Hawaii park protects a huge volcanic crater on the island of Maui?",
+      "answer": "Haleakalā National Park"
+    },
+    {
+      "prompt": "Which Hawaii park protects the active volcanoes Kīlauea and Mauna Loa on the Big Island?",
+      "answer": "Hawai'i Volcanoes National Park"
+    },
+    {
+      "prompt": "Which Arkansas park preserves historic bathhouses and naturally heated mineral springs?",
+      "answer": "Hot Springs National Park"
+    },
+    {
+      "prompt": "Which park on the southern shore of Lake Michigan protects beaches, dunes, and diverse plant habitats?",
+      "answer": "Indiana Dunes National Park"
+    },
+    {
+      "prompt": "Which Michigan park is a remote Lake Superior island wilderness known for moose and wolves?",
+      "answer": "Isle Royale National Park"
+    },
+    {
+      "prompt": "Which California park is named for its distinctive spiky yucca trees and is where the Mojave and Colorado deserts meet?",
+      "answer": "Joshua Tree National Park"
+    },
+    {
+      "prompt": "Which Alaska park is famous for brown bears fishing for salmon at Brooks Falls?",
+      "answer": "Katmai National Park"
+    },
+    {
+      "prompt": "Which Alaska park protects the Harding Icefield and fjords carved by glaciers?",
+      "answer": "Kenai Fjords National Park"
+    },
+    {
+      "prompt": "Which California park contains a deep glacial valley and part of the Sierra Nevada's giant-sequoia country?",
+      "answer": "Kings Canyon National Park"
+    },
+    {
+      "prompt": "Which Alaska park is known for the Great Kobuk Sand Dunes and migrating caribou?",
+      "answer": "Kobuk Valley National Park"
+    },
+    {
+      "prompt": "Which Alaska park is known for turquoise lakes, volcanoes, and bear viewing at places such as Silver Salmon Creek?",
+      "answer": "Lake Clark National Park"
+    },
+    {
+      "prompt": "Which California park features steaming fumaroles, bubbling mud pots, and a volcano that erupted in the early 20th century?",
+      "answer": "Lassen Volcanic National Park"
+    },
+    {
+      "prompt": "Which Kentucky park protects the world's longest-known cave system?",
+      "answer": "Mammoth Cave National Park"
+    },
+    {
+      "prompt": "Which Colorado park preserves remarkable Ancestral Pueblo cliff dwellings, including Cliff Palace?",
+      "answer": "Mesa Verde National Park"
+    },
+    {
+      "prompt": "Which Washington park is dominated by a massive glaciated volcano visible from Seattle on clear days?",
+      "answer": "Mount Rainier National Park"
+    },
+    {
+      "prompt": "Which national park protects tropical rainforests, coral reefs, and Samoan cultural landscapes in the South Pacific?",
+      "answer": "National Park of American Samoa"
+    },
+    {
+      "prompt": "Which West Virginia park is known for a dramatic river gorge and a landmark steel arch bridge?",
+      "answer": "New River Gorge National Park and Preserve"
+    },
+    {
+      "prompt": "Which Washington park is nicknamed the 'American Alps' for its rugged, glacier-covered peaks?",
+      "answer": "North Cascades National Park"
+    },
+    {
+      "prompt": "Which Washington park combines a rugged Pacific coast, temperate rainforest, and glacier-capped mountains?",
+      "answer": "Olympic National Park"
+    },
+    {
+      "prompt": "Which Arizona park is known for colorful badlands and fossilized logs from the Triassic Period?",
+      "answer": "Petrified Forest National Park"
+    },
+    {
+      "prompt": "Which California park protects volcanic rock spires and is a release site for endangered California condors?",
+      "answer": "Pinnacles National Park"
+    },
+    {
+      "prompt": "Which California park protects some of the tallest trees on Earth, including ancient coast redwoods?",
+      "answer": "Redwood National Park"
+    },
+    {
+      "prompt": "Which Colorado park is known for Trail Ridge Road, alpine tundra, and high mountain lakes?",
+      "answer": "Rocky Mountain National Park"
+    },
+    {
+      "prompt": "Which Arizona park protects forests of the giant cactus that has become an icon of the American Southwest?",
+      "answer": "Saguaro National Park"
+    },
+    {
+      "prompt": "Which California park is home to the General Sherman Tree, one of the largest trees on Earth by volume?",
+      "answer": "Sequoia National Park"
+    },
+    {
+      "prompt": "Which Virginia park follows the Blue Ridge Mountains and is crossed by the scenic Skyline Drive?",
+      "answer": "Shenandoah National Park"
+    },
+    {
+      "prompt": "Which North Dakota park preserves colorful badlands where bison and wild horses roam?",
+      "answer": "Theodore Roosevelt National Park"
+    },
+    {
+      "prompt": "Which Caribbean park on St. John protects tropical beaches, coral reefs, and historic sugar plantation ruins?",
+      "answer": "Virgin Islands National Park"
+    },
+    {
+      "prompt": "Which Minnesota park is a maze of interconnected lakes and islands near the Canadian border?",
+      "answer": "Voyageurs National Park"
+    },
+    {
+      "prompt": "Which New Mexico park protects a vast field of brilliant-white gypsum dunes?",
+      "answer": "White Sands National Park"
+    },
+    {
+      "prompt": "Which South Dakota park protects one of the world's longest caves, famous for its boxwork formations?",
+      "answer": "Wind Cave National Park"
+    },
+    {
+      "prompt": "Which Alaska park is the largest national park in the United States and contains the towering Wrangell Mountains?",
+      "answer": "Wrangell-St. Elias National Park"
+    },
+    {
+      "prompt": "Which park spanning Wyoming, Montana, and Idaho is famous for Old Faithful and colorful geothermal pools?",
+      "answer": "Yellowstone National Park"
+    },
+    {
+      "prompt": "Which California park is famous for El Capitan, Half Dome, towering waterfalls, and its namesake valley?",
+      "answer": "Yosemite National Park"
+    },
+    {
+      "prompt": "Which Utah park is known for the Narrows and the steep red cliffs of Zion Canyon?",
+      "answer": "Zion National Park"
+    }
+  ],
+  "CANADIAN_NATIONAL_PARKS_QUIZ": [
+    {
+      "prompt": "Which Alberta park, Canada's first national park (established 1885), is known for Lake Louise, Moraine Lake, and a mountain-resort town in the Rockies?",
+      "answer": "Banff National Park"
+    },
+    {
+      "prompt": "Which Alberta park is the largest in the Canadian Rockies and is home to Maligne Lake, Spirit Island, and a vast Dark Sky Preserve?",
+      "answer": "Jasper National Park"
+    },
+    {
+      "prompt": "Which British Columbia park is known for Takakkaw Falls, Emerald Lake, and the Spiral Tunnels of the Canadian Pacific Railway?",
+      "answer": "Yoho National Park"
+    },
+    {
+      "prompt": "Which British Columbia park contains Radium Hot Springs, Marble Canyon, and the ochre-stained Paint Pots?",
+      "answer": "Kootenay National Park"
+    },
+    {
+      "prompt": "Which British Columbia park in the Selkirk Mountains centers on Rogers Pass and is famous for heavy snowfall and avalanche control?",
+      "answer": "Glacier National Park"
+    },
+    {
+      "prompt": "Which British Columbia park is known for the Meadows in the Sky Parkway and a boardwalk through giant old-growth cedars in an inland temperate rainforest?",
+      "answer": "Mount Revelstoke National Park"
+    },
+    {
+      "prompt": "Which Alberta park, where the mountains meet the prairies, joins a Montana park to form an International Peace Park and features the Prince of Wales Hotel?",
+      "answer": "Waterton Lakes National Park"
+    },
+    {
+      "prompt": "Which fenced park east of Edmonton protects herds of plains and wood bison in the Beaver Hills?",
+      "answer": "Elk Island National Park"
+    },
+    {
+      "prompt": "Which park straddling Alberta and the Northwest Territories is the largest in Canada and the last natural nesting ground of the whooping crane?",
+      "answer": "Wood Buffalo National Park"
+    },
+    {
+      "prompt": "Which Saskatchewan park surrounds Waskesiu Lake and includes the cabin of conservationist Grey Owl?",
+      "answer": "Prince Albert National Park"
+    },
+    {
+      "prompt": "Which southern Saskatchewan park protects native prairie along the Frenchman River and is home to black-tailed prairie dogs?",
+      "answer": "Grasslands National Park"
+    },
+    {
+      "prompt": "Which Manitoba park, with the resort townsite of Wasagaming on Clear Lake, rises along the Manitoba Escarpment and is home to a bison enclosure?",
+      "answer": "Riding Mountain National Park"
+    },
+    {
+      "prompt": "Which Manitoba park on the Hudson Bay lowlands is one of the world's largest polar bear maternity denning areas?",
+      "answer": "Wapusk National Park"
+    },
+    {
+      "prompt": "Which Ontario park protects a rugged, wild stretch of Lake Superior coastline and has a Coastal Hiking Trail starting at Hattie Cove?",
+      "answer": "Pukaskwa National Park"
+    },
+    {
+      "prompt": "Which Ontario park at the tip of a Niagara Escarpment peninsula is known for The Grotto and the turquoise water of Georgian Bay?",
+      "answer": "Bruce Peninsula National Park"
+    },
+    {
+      "prompt": "Which Ontario park protects dozens of rocky, pine-covered islands, including Beausoleil Island, in Lake Huron's eastern bay?",
+      "answer": "Georgian Bay Islands National Park"
+    },
+    {
+      "prompt": "Which Ontario park juts into Lake Erie, marks the southernmost point of mainland Canada, and is a famous stop for migrating birds and monarch butterflies?",
+      "answer": "Point Pelee National Park"
+    },
+    {
+      "prompt": "Which Ontario park, spread across islands and mainland sites along the St. Lawrence River, lies within the Frontenac Arch?",
+      "answer": "Thousand Islands National Park"
+    },
+    {
+      "prompt": "Which Quebec park in the Laurentian foothills is known for its many lakes, canoe-camping, moose, and loons?",
+      "answer": "La Mauricie National Park"
+    },
+    {
+      "prompt": "Which Quebec park at the tip of the Gaspé Peninsula features towering sea cliffs, Cap-Gaspé, and whale watching?",
+      "answer": "Forillon National Park"
+    },
+    {
+      "prompt": "Which Quebec park reserve in the Gulf of St. Lawrence protects a string of islands with eroded limestone monoliths and nesting puffins?",
+      "answer": "Mingan Archipelago National Park Reserve"
+    },
+    {
+      "prompt": "Which New Brunswick park on the Northumberland Strait protects lagoons, salt marshes, long sand dunes, and a large colony of grey seals?",
+      "answer": "Kouchibouguac National Park"
+    },
+    {
+      "prompt": "Which New Brunswick park borders a bay with the highest tides in the world?",
+      "answer": "Fundy National Park"
+    },
+    {
+      "prompt": "Which park on Canada's smallest province protects red sandstone cliffs, sand dunes, and the setting of Anne of Green Gables?",
+      "answer": "Prince Edward Island National Park"
+    },
+    {
+      "prompt": "Which Nova Scotia park is traversed by the scenic Cabot Trail and includes the Skyline Trail overlooking the Gulf of St. Lawrence?",
+      "answer": "Cape Breton Highlands National Park"
+    },
+    {
+      "prompt": "Which inland Nova Scotia park is known for canoeing, a Dark Sky Preserve, and Mi'kmaw petroglyphs?",
+      "answer": "Kejimkujik National Park"
+    },
+    {
+      "prompt": "Which Newfoundland park on Bonavista Bay centers on Newman Sound and is a great place to spot icebergs and moose?",
+      "answer": "Terra Nova National Park"
+    },
+    {
+      "prompt": "Which Newfoundland park, a UNESCO World Heritage Site, features the orange Tablelands of exposed mantle rock and the fjord-like Western Brook Pond?",
+      "answer": "Gros Morne National Park"
+    },
+    {
+      "prompt": "Which park on the northern tip of Labrador protects Mount Caubvick, polar bears, and its namesake mountain range, and is co-managed with Inuit?",
+      "answer": "Torngat Mountains National Park"
+    },
+    {
+      "prompt": "Which northern Yukon park was Canada's first created through a land claim agreement, and protects the Firth River and the calving grounds of the Porcupine caribou herd?",
+      "answer": "Ivvavik National Park"
+    },
+    {
+      "prompt": "Which Yukon park protects the Old Crow Flats, a vast wetland of lakes and ponds that is vital to migratory waterfowl?",
+      "answer": "Vuntut National Park"
+    },
+    {
+      "prompt": "Which Yukon park is home to Mount Logan, Canada's highest peak, and the largest non-polar icefield in the world?",
+      "answer": "Kluane National Park and Reserve"
+    },
+    {
+      "prompt": "Which Northwest Territories park reserve protects Virginia Falls, nearly twice as high as Niagara Falls, on a remote river canyon?",
+      "answer": "Nahanni National Park Reserve"
+    },
+    {
+      "prompt": "Which Northwest Territories park on Banks Island has the Thomsen River, one of the northernmost navigable rivers in North America, and many muskoxen?",
+      "answer": "Aulavik National Park"
+    },
+    {
+      "prompt": "Which Northwest Territories park, whose name means 'young caribou' in Inuvialuktun, protects the Hornaday River and calving grounds of the Bluenose caribou?",
+      "answer": "Tuktut Nogait National Park"
+    },
+    {
+      "prompt": "Which Nunavut park on Baffin Island, whose name means 'land that never melts', includes Akshayuk Pass, Mount Thor, and the Penny Ice Cap?",
+      "answer": "Auyuittuq National Park"
+    },
+    {
+      "prompt": "Which Nunavut park on Ellesmere Island is one of the most northerly protected areas on Earth and contains Lake Hazen and Barbeau Peak?",
+      "answer": "Quttinirpaaq National Park"
+    },
+    {
+      "prompt": "Which Nunavut park on and around Bylot Island is known for its huge snow goose colony and for narwhals in its waters?",
+      "answer": "Sirmilik National Park"
+    },
+    {
+      "prompt": "Which Nunavut park surrounds Wager Bay on Hudson Bay, a huge inlet whose rugged shores are popular with polar bears?",
+      "answer": "Ukkusiksalik National Park"
+    },
+    {
+      "prompt": "Which Nunavut park on Bathurst Island protects Peary caribou and has a name meaning 'place where the sun does not rise'?",
+      "answer": "Qausuittuq National Park"
+    },
+    {
+      "prompt": "Which Northwest Territories park reserve, created in 2019 with the Łutselk'e Dene First Nation, protects the East Arm of Great Slave Lake and is known as 'Land of the Ancestors'?",
+      "answer": "Thaidene Nëné National Park Reserve"
+    },
+    {
+      "prompt": "Which British Columbia park reserve protects the archipelago of Haida Gwaii and includes the UNESCO-listed village site of SGang Gwaay?",
+      "answer": "Gwaii Haanas National Park Reserve"
+    },
+    {
+      "prompt": "Which British Columbia park reserve on Vancouver Island encompasses Long Beach, the Broken Group Islands, and the West Coast Trail?",
+      "answer": "Pacific Rim National Park Reserve"
+    },
+    {
+      "prompt": "Which British Columbia park reserve protects scattered islands and Garry oak habitat in the Salish Sea between Vancouver and Victoria?",
+      "answer": "Gulf Islands National Park Reserve"
+    }
+  ],
+  "KENYAN_NATIONAL_PARKS_QUIZ": [
+    {
+      "prompt": "Which park, with Mount Kilimanjaro rising across the Tanzanian border, is famed for its large herds of elephants roaming open plains?",
+      "answer": "Amboseli National Park"
+    },
+    {
+      "prompt": "Which is Kenya's largest national park, known for elephants dusted red by the soil, Mudanda Rock, and the Galana River?",
+      "answer": "Tsavo East National Park"
+    },
+    {
+      "prompt": "Which park is known for the crystal-clear Mzima Springs, the Shetani lava flow, and the Ngulia Rhino Sanctuary?",
+      "answer": "Tsavo West National Park"
+    },
+    {
+      "prompt": "Which park lets visitors watch lions, giraffes, and black rhinos with a city skyline in the background?",
+      "answer": "Nairobi National Park"
+    },
+    {
+      "prompt": "Which park is a Rift Valley soda lake famous for flocks of flamingos and sanctuaries protecting both black and white rhinos?",
+      "answer": "Lake Nakuru National Park"
+    },
+    {
+      "prompt": "Which park protects Africa's second-highest mountain, with its twin peaks Batian and Nelion and equatorial glaciers?",
+      "answer": "Mount Kenya National Park"
+    },
+    {
+      "prompt": "Which park of moorlands, bamboo forest, and waterfalls such as Karuru and Gura is home to the tree-hotel where Princess Elizabeth learned she had become queen?",
+      "answer": "Aberdare National Park"
+    },
+    {
+      "prompt": "Which Rift Valley park lets visitors walk or cycle among zebras and giraffes beneath red cliffs and a rock tower called Fischer's Tower?",
+      "answer": "Hell's Gate National Park"
+    },
+    {
+      "prompt": "Which park on the Ugandan border protects an extinct volcano's caldera and caves where elephants dig for salt?",
+      "answer": "Mount Elgon National Park"
+    },
+    {
+      "prompt": "Which park, crossed by the equator and watered by many streams, was where Elsa the lioness of 'Born Free' was released into the wild?",
+      "answer": "Meru National Park"
+    },
+    {
+      "prompt": "Which park on the Tana River, where George Adamson lived and worked with lions, is dominated by a granite outcrop that gives it its name?",
+      "answer": "Kora National Park"
+    },
+    {
+      "prompt": "Which is Kenya's smallest national park, a wetland where visitors walk on boardwalks and platforms to spot the rare sitatunga antelope?",
+      "answer": "Saiwa Swamp National Park"
+    },
+    {
+      "prompt": "Which remote park on the shore of Lake Turkana is known for fossil sites such as Koobi Fora, where early human ancestors' remains were found?",
+      "answer": "Sibiloi National Park"
+    },
+    {
+      "prompt": "Which park is a volcanic island in Lake Turkana, with crater lakes and a large population of Nile crocodiles?",
+      "answer": "Central Island National Park"
+    },
+    {
+      "prompt": "Which northern park, a forested mountain with crater lakes, was once home to a famed tusker named Ahmed protected by presidential decree?",
+      "answer": "Marsabit National Park"
+    },
+    {
+      "prompt": "Which park near Lake Naivasha is a dormant volcano whose steep crater rim can be hiked all the way around?",
+      "answer": "Mount Longonot National Park"
+    },
+    {
+      "prompt": "Which park of young volcanic cones between two larger southern parks contains Leviathan, one of the world's longest lava tubes?",
+      "answer": "Chyulu Hills National Park"
+    },
+    {
+      "prompt": "Which park in the Lambwe Valley near Lake Victoria is the only place in Kenya where visitors can see roan antelope?",
+      "answer": "Ruma National Park"
+    },
+    {
+      "prompt": "Which coastal park protects the largest remaining indigenous forest on East Africa's coast, home to the golden-rumped elephant shrew and Sokoke scops owl?",
+      "answer": "Arabuko Sokoke National Park"
+    },
+    {
+      "prompt": "Which marine park, one of Kenya's first, protects coral gardens and glass-bottom boat trips off the Indian Ocean coast near a historic Swahili port town?",
+      "answer": "Malindi Marine National Park"
+    },
+    {
+      "prompt": "Which marine park on the south coast, reached by dhow from Wasini Island, is known for dolphin-spotting and coral snorkeling?",
+      "answer": "Kisite-Mpunguti Marine National Park"
+    },
+    {
+      "prompt": "Which marine park near Turtle Bay protects coral reefs and lagoons for sea turtles and snorkelers, close to a mangrove-lined creek?",
+      "answer": "Watamu Marine National Park"
+    },
+    {
+      "prompt": "Which small hill-top park near Thika, with a view over the Athi Plains, is home to buffalo, baboons, and the grave of a settler-founder?",
+      "answer": "Ol Donyo Sabuk National Park"
+    },
+    {
+      "prompt": "Which island park in Lake Victoria near Kisumu is a haven for hippos, crocodiles, and water birds?",
+      "answer": "Ndere Island National Park"
+    },
+    {
+      "prompt": "Which Kenyan national reserve, an extension of the Serengeti, hosts the Great Migration of wildebeest crossing the Mara River?",
+      "answer": "Maasai Mara National Reserve"
+    },
+    {
+      "prompt": "Which northern Kenyan reserve on the Ewaso Ng'iro River is known for the 'Special Five' including Grevy's zebra, reticulated giraffe, and gerenuk?",
+      "answer": "Samburu National Reserve"
+    },
+    {
+      "prompt": "Which Rift Valley reserve features boiling geysers, hot springs, greater kudu, and a flamingo-filled alkaline lake?",
+      "answer": "Lake Bogoria National Reserve"
+    },
+    {
+      "prompt": "Which coastal reserve near Mombasa is famed for its rare sable antelope and the Sheldrick Falls?",
+      "answer": "Shimba Hills National Reserve"
+    }
+  ]
+}
