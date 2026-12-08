@@ -337,6 +337,37 @@
     "nationals": "Washington Nationals",
     "nats": "Washington Nationals"
   },
+  "NBA_BONUS_TEAMS": [
+    {"name": "Seattle SuperSonics", "note": "now the Oklahoma City Thunder", "aliases": ["sonics", "supersonics", "super sonics", "seattle sonics"]},
+    {"name": "New Jersey Nets", "note": "now the Brooklyn Nets", "aliases": ["nj nets"]},
+    {"name": "Charlotte Bobcats", "note": "now the Charlotte Hornets", "aliases": ["bobcats"]},
+    {"name": "New Orleans Hornets", "note": "now the New Orleans Pelicans", "aliases": []},
+    {"name": "Vancouver Grizzlies", "note": "now the Memphis Grizzlies", "aliases": []},
+    {"name": "Washington Bullets", "note": "now the Washington Wizards", "aliases": ["bullets"]}
+  ],
+  "NFL_BONUS_TEAMS": [
+    {"name": "Houston Oilers", "note": "now the Tennessee Titans", "aliases": ["oilers", "tennessee oilers"]},
+    {"name": "Washington Redskins", "note": "now the Washington Commanders", "aliases": ["redskins", "washington football team"]},
+    {"name": "Baltimore Colts", "note": "now the Indianapolis Colts", "aliases": []},
+    {"name": "Oakland Raiders", "note": "now the Las Vegas Raiders", "aliases": ["los angeles raiders", "la raiders"]},
+    {"name": "San Diego Chargers", "note": "now the Los Angeles Chargers", "aliases": []},
+    {"name": "St. Louis Rams", "note": "now the Los Angeles Rams", "aliases": ["saint louis rams"]}
+  ],
+  "NHL_BONUS_TEAMS": [
+    {"name": "Arizona Coyotes", "note": "relocated in 2024, now the Utah Mammoth", "aliases": ["coyotes", "phoenix coyotes", "yotes"]},
+    {"name": "Atlanta Thrashers", "note": "now the Winnipeg Jets", "aliases": ["thrashers"]},
+    {"name": "Hartford Whalers", "note": "now the Carolina Hurricanes", "aliases": ["whalers"]},
+    {"name": "Quebec Nordiques", "note": "now the Colorado Avalanche", "aliases": ["nordiques"]},
+    {"name": "Minnesota North Stars", "note": "now the Dallas Stars", "aliases": ["north stars", "northstars"]}
+  ],
+  "MLB_BONUS_TEAMS": [
+    {"name": "Montreal Expos", "note": "now the Washington Nationals", "aliases": ["expos"]},
+    {"name": "Seattle Pilots", "note": "now the Milwaukee Brewers", "aliases": ["pilots"]},
+    {"name": "Washington Senators", "note": "now the Minnesota Twins (original) / Texas Rangers (expansion)", "aliases": ["senators"]},
+    {"name": "Brooklyn Dodgers", "note": "now the Los Angeles Dodgers", "aliases": []},
+    {"name": "Florida Marlins", "note": "now the Miami Marlins", "aliases": []},
+    {"name": "Houston Colt .45s", "note": "now the Houston Astros", "aliases": ["colt 45s", "colt .45s", "houston colt 45s"]}
+  ],
   "BIG4_TEAM_REGIONS": {
     "Alberta": [
       "Calgary Flames",

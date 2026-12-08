@@ -288,9 +288,14 @@ class FreeRecallGame{
     // `bonusItems` (canonical names) + `bonusLookup` (normalized-key ->
     // canonical bonus name) together; `bonusNote` is a short aside shown
     // next to each bonus item (e.g. "now classified as a dwarf planet").
+    // Use `bonusNotes` (canonical name -> note) instead when each bonus item
+    // needs its own aside (e.g. a retired team's "now the Xs"); it takes
+    // priority over the shared `bonusNote` for any item it covers.
+    // Bonus items are never revealed unless the player actually guesses them.
     this.bonusItems = opts.bonusItems || [];
     this.bonusLookup = opts.bonusLookup || {};
     this.bonusNote = opts.bonusNote || '';
+    this.bonusNotes = opts.bonusNotes || {};
 
     this.guessed = new Set();
     this.guessedBonus = new Set();
@@ -323,6 +328,8 @@ class FreeRecallGame{
 
     this.updateTimerDisplay();
   }
+
+  bonusNoteFor(c){ return this.bonusNotes[c] || this.bonusNote || ''; }
 
   start(){
     this.el('intro').style.display = 'none';
@@ -381,7 +388,8 @@ class FreeRecallGame{
       }
     } else if (bonusCanonical){
       this.guessedBonus.add(bonusCanonical);
-      fb.textContent = `${bonusCanonical} — correct! (bonus${this.bonusNote ? ' — ' + this.bonusNote : ''})`;
+      const bNote = this.bonusNoteFor(bonusCanonical);
+      fb.textContent = `${bonusCanonical} — correct! (bonus${bNote ? ' — ' + bNote : ''})`;
       fb.className = 'feedback good';
       this.renderGuessed();
 
@@ -427,7 +435,7 @@ class FreeRecallGame{
 
     const pct = Math.round((this.guessed.size / this.items.length) * 100);
     const bonusLine = this.guessedBonus.size
-      ? ` Plus ${this.guessedBonus.size} of ${this.bonusItems.length} bonus.`
+      ? ` Plus ${this.guessedBonus.size} bonus.`
       : '';
     this.el('finalScoreLine').textContent = `You named ${this.guessed.size} of ${this.items.length} (${pct}%).${bonusLine}`;
 
@@ -439,7 +447,8 @@ class FreeRecallGame{
     });
     const bonusRows = this.bonusItems.filter(c => this.guessedBonus.has(c)).map(c => {
       const hit = this.guessedBonus.has(c);
-      const note = this.bonusNote ? ` <span style="color:var(--paper-dim);">— ${this.bonusNote}</span>` : '';
+      const bNote = this.bonusNoteFor(c);
+      const note = bNote ? ` <span style="color:var(--paper-dim);">— ${bNote}</span>` : '';
       return `<div class="item ${hit ? 'hit' : 'miss'}"><span>${c} <span style="color:var(--paper-dim);">(bonus)</span>${note}</span><span>${hit ? '✓' : '—'}</span></div>`;
     });
     this.el('finalGrid').innerHTML = [...mainRows, ...bonusRows].join('');

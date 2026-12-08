@@ -57,6 +57,10 @@ const {
   NHL_TEAM_ALIASES,
   MLB_TEAMS,
   MLB_TEAM_ALIASES,
+  NBA_BONUS_TEAMS,
+  NFL_BONUS_TEAMS,
+  NHL_BONUS_TEAMS,
+  MLB_BONUS_TEAMS,
   CHESS_CHAMPION_TERMS,
   CHESS_CHAMPION_ALIASES,
   CHESS_RECORDS_QUIZ,
@@ -351,11 +355,26 @@ const MLB_TEAM_LOOKUP = {};
 MLB_TEAMS.forEach(name => { MLB_TEAM_LOOKUP[normalize(name)] = name; });
 Object.keys(MLB_TEAM_ALIASES).forEach(k => { MLB_TEAM_LOOKUP[normalize(k)] = MLB_TEAM_ALIASES[k]; });
 
+/* Bonus answers: famous or recent retired teams (sports.json *_BONUS_TEAMS).
+   They don't count toward the "X / N" total and are never shown unless the
+   player actually guesses one — then they appear next to the score and in the
+   results grid with a "now the …" note. Same mechanic as Pluto in Name the Planets. */
+function buildTeamBonus(list){
+  const bonusItems = [], bonusLookup = {}, bonusNotes = {};
+  list.forEach(t => {
+    bonusItems.push(t.name);
+    bonusNotes[t.name] = t.note;
+    [t.name, ...(t.aliases || [])].forEach(k => { bonusLookup[normalize(k)] = t.name; });
+  });
+  return { bonusItems, bonusLookup, bonusNotes };
+}
+
 const nbaGame = new FreeRecallGame({
   id: 'nba',
   title: 'NBA Teams',
   items: NBA_TEAMS,
   lookup: NBA_TEAM_LOOKUP,
+  ...buildTeamBonus(NBA_BONUS_TEAMS),
   duration: 10*60,
   finalTitle: 'Full roll — all 30 NBA teams',
   rulesHTML: `
@@ -370,6 +389,7 @@ const mlbGame = new FreeRecallGame({
   title: 'MLB Teams',
   items: MLB_TEAMS,
   lookup: MLB_TEAM_LOOKUP,
+  ...buildTeamBonus(MLB_BONUS_TEAMS),
   duration: 10*60,
   finalTitle: 'Full roll — all 30 MLB teams',
   rulesHTML: `
@@ -384,6 +404,7 @@ const nhlGame = new FreeRecallGame({
   title: 'NHL Teams',
   items: NHL_TEAMS,
   lookup: NHL_TEAM_LOOKUP,
+  ...buildTeamBonus(NHL_BONUS_TEAMS),
   duration: 12*60,
   finalTitle: 'Full roll — all 32 NHL teams',
   rulesHTML: `
@@ -398,6 +419,7 @@ const nflGame = new FreeRecallGame({
   title: 'NFL Teams',
   items: NFL_TEAMS,
   lookup: NFL_TEAM_LOOKUP,
+  ...buildTeamBonus(NFL_BONUS_TEAMS),
   duration: 12*60,
   finalTitle: 'Full roll — all 32 NFL teams',
   rulesHTML: `
