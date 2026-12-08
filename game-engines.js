@@ -67,7 +67,7 @@ function shareEmoji(pct){
   return '\u274C';
 }
 
-// result: { score, total }  — or, for open-ended quizzes with no fixed total,
+// result: { score, total[, bonus] }  — or, for open-ended quizzes with no fixed total,
 // { score, total: null, ratio, scoreText } where `ratio` (0–1) only picks the emoji.
 function buildShareText(title, result, opts){
   const { score, total } = result;
@@ -84,6 +84,8 @@ function buildShareText(title, result, opts){
     pct = sharePercent(score, total);
     scoreText = `${score}/${total} (${pct}%)`;
   }
+  // Optional bonus answers (only mentioned when the player actually guessed some).
+  if (result.bonus > 0) scoreText += ` + ${result.bonus} bonus`;
   return `${title}\n${shareEmoji(pct)} ${scoreText}\n${SHARE_URL}`;
 }
 
@@ -422,7 +424,7 @@ class FreeRecallGame{
       : `<div class="empty-note">Nothing yet — start typing.</div>`;
   }
 
-  getShareResult(){ return { score: this.guessed.size, total: this.items.length }; }
+  getShareResult(){ return { score: this.guessed.size, total: this.items.length, bonus: this.guessedBonus.size }; }
 
   end(){
     if (!this.running) return;
@@ -3300,7 +3302,7 @@ class Big4MapQuiz{
     this.end('wrong', name);                      // mine!
   }
 
-  getShareResult(){ return { score: this.found.size, total: this.N }; }
+  getShareResult(){ return { score: this.found.size, total: this.N, bonus: this.bonusFound.size }; }
 
   end(reason, clicked){
     if (!this.running) return;
