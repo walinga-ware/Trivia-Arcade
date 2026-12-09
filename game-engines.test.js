@@ -14,10 +14,15 @@ const {
   fmtPopCA,
   fmtElev,
   fmtLen,
+  sharePercent,
+  shareEmoji,
+  buildShareText,
   FreeRecallGame,
   MinefieldQuiz,
   PromptQuiz,
   CountryOutlineQuiz,
+  Big4MapQuiz,
+  RealTeamQuiz,
 } = require('./game-engines');
 
 /* ============================================================
@@ -130,7 +135,23 @@ function mountDiv(id) {
   return div;
 }
 
+// Finishing a round with a perfect score fires launchConfetti() (wired up by
+// wireShare -> wireConfetti). jsdom has no canvas 2D context and no matchMedia,
+// so the real animation would throw. Every test therefore runs as a player who
+// prefers reduced motion, which makes launchConfetti() return before it touches
+// the canvas. (Also keeps its module-level `confettiRunning` flag from leaking
+// between tests.)
+function stubReducedMotion(matches = true) {
+  window.matchMedia = jest.fn().mockImplementation((query) => ({
+    matches: matches && query.includes('prefers-reduced-motion'),
+    media: query,
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+  }));
+}
+
 beforeEach(() => {
+  stubReducedMotion();
   addScreenDiv();
 });
 
@@ -786,6 +807,494 @@ describe('CountryOutlineQuiz', () => {
       expect(quiz.el('map').querySelectorAll('path')).toHaveLength(0);
       expect(quiz.score).toBe(0);
       expect(quiz.el('intro').style.display).toBe('block');
+    });
+  });
+});
+
+/* ============================================================
+   Share button (results screen)
+   ============================================================ */
+const SHARE_URL = 'https://walinga-ware.github.io/Trivia-Arcade/';
+const FIRE = '\u{1F525}';
+const HUNDRED = '\u{1F4AF}\u{1F389}';
+const CHECK = '\u2705';
+const CROSS = '\u274C';
+
+describe('sharePercent', () => {
+  test('rounds to a whole number', () => {
+    expect(sharePercent(1, 3)).toBe(33);
+    expect(sharePercent(2, 3)).toBe(67);
+  });
+
+  test('0 for a zero score or an empty/invalid total', () => {
+    expect(sharePercent(0, 10)).toBe(0);
+    expect(sharePercent(5, 0)).toBe(0);
+    expect(sharePercent(5, null)).toBe(0);
+    expect(sharePercent(-1, 10)).toBe(0);
+  });
+
+  test('100 only for a flawless score (including score > total)', () => {
+    expect(sharePercent(10, 10)).toBe(100);
+    expect(sharePercent(11, 10)).toBe(100);
+  });
+
+  test('is capped at 99 for anything short of perfect', () => {
+    expect(sharePercent(199, 200)).toBe(99); // 99.5% would round to 100
+    expect(sharePercent(999, 1000)).toBe(99);
+  });
+});
+
+describe('shareEmoji', () => {
+  test('standard quizzes: ❌ below 50, ✅ 50-79, 🔥 80-99, 💯🎉 at 100', () => {
+    expect(shareEmoji(0)).toBe(CROSS);
+    expect(shareEmoji(49)).toBe(CROSS);
+    expect(shareEmoji(50)).toBe(CHECK);
+    expect(shareEmoji(79)).toBe(CHECK);
+    expect(shareEmoji(80)).toBe(FIRE);
+    expect(shareEmoji(99)).toBe(FIRE);
+    expect(shareEmoji(100)).toBe(HUNDRED);
+  });
+
+  test('minefield quizzes: nothing below 50, 🔥 50-99, 💯🎉 at 100 (never ❌ / ✅)', () => {
+    expect(shareEmoji(0, 'minefield')).toBe('');
+    expect(shareEmoji(49, 'minefield')).toBe('');
+    expect(shareEmoji(50, 'minefield')).toBe(FIRE);
+    expect(shareEmoji(99, 'minefield')).toBe(FIRE);
+    expect(shareEmoji(100, 'minefield')).toBe(HUNDRED);
+  });
+});
+
+describe('buildShareText', () => {
+  test('standard result: title, emoji + score/total (pct), then the arcade link', () => {
+    expect(buildShareText('US States', { score: 40, total: 50 }))
+      .toBe(`US States\n${FIRE} 40/50 (80%)\n${SHARE_URL}`);
+  });
+
+  test('a poor result gets the ❌ and a 0% is still well-formed', () => {
+    expect(buildShareText('US States', { score: 0, total: 50 }))
+      .toBe(`US States\n${CROSS} 0/50 (0%)\n${SHARE_URL}`);
+  });
+
+  test('a perfect result gets 💯🎉 and 100%', () => {
+    expect(buildShareText('US States', { score: 50, total: 50 }))
+      .toBe(`US States\n${HUNDRED} 50/50 (100%)\n${SHARE_URL}`);
+  });
+
+  test('near-perfect results never display as 100%', () => {
+    const text = buildShareText('Big Quiz', { score: 199, total: 200 });
+    expect(text).toContain('199/200 (99%)');
+    expect(text).not.toContain(HUNDRED);
+  });
+
+  test('star emojis are stripped from the title', () => {
+    const text = buildShareText('\u2B50 Capitals \u{1F31F}', { score: 5, total: 10 });
+    expect(text.split('\n')[0]).toBe('Capitals');
+  });
+
+  test('bonus answers are mentioned only when there are some', () => {
+    expect(buildShareText('Planets', { score: 8, total: 8, bonus: 1 }))
+      .toBe(`Planets\n${HUNDRED} 8/8 (100%) + 1 bonus\n${SHARE_URL}`);
+    expect(buildShareText('Planets', { score: 8, total: 8, bonus: 0 })).not.toMatch(/bonus/);
+    expect(buildShareText('Planets', { score: 8, total: 8 })).not.toMatch(/bonus/);
+  });
+
+  test('minefield: no emoji at all for a weak run', () => {
+    expect(buildShareText('Minefield', { score: 10, total: 50 }, { minefield: true }))
+      .toBe(`Minefield\n10/50 (20%)\n${SHARE_URL}`);
+  });
+
+  test('minefield: 🔥 once half the board is cleared, 💯🎉 for a perfect run', () => {
+    expect(buildShareText('Minefield', { score: 25, total: 50 }, { minefield: true }))
+      .toContain(`${FIRE} 25/50 (50%)`);
+    expect(buildShareText('Minefield', { score: 50, total: 50 }, { minefield: true }))
+      .toContain(`${HUNDRED} 50/50 (100%)`);
+  });
+
+  test('open-ended results (total: null) use scoreText, with the ratio only picking the emoji', () => {
+    expect(buildShareText('Real Team', { score: 20, total: null, ratio: 0.8, scoreText: '20 real teams spotted' }, { minefield: true }))
+      .toBe(`Real Team\n${FIRE} 20 real teams spotted\n${SHARE_URL}`);
+    expect(buildShareText('Real Team', { score: 25, total: null, ratio: 1, scoreText: '25 real teams spotted' }, { minefield: true }))
+      .toContain(HUNDRED);
+  });
+
+  test('open-ended results fall back to the raw score when there is no scoreText', () => {
+    expect(buildShareText('Open', { score: 7, total: null, ratio: 0.1 }))
+      .toBe(`Open\n${CROSS} 7\n${SHARE_URL}`);
+  });
+
+  describe('Daily Blitz', () => {
+    test('replaces the emoji line with "Completed N in 5min" and labels the quiz', () => {
+      expect(buildShareText('US States', { score: 10, total: 50 }, { daily: true }))
+        .toBe(`\u26A1 Daily Blitz: US States\nCompleted 10 in 5min\n${SHARE_URL}`);
+    });
+
+    test('adds a 🔥 from 60% of the quiz and not below', () => {
+      expect(buildShareText('Q', { score: 30, total: 50 }, { daily: true })).toContain(`Completed 30 in 5min ${FIRE}`);
+      expect(buildShareText('Q', { score: 29, total: 50 }, { daily: true })).not.toContain(FIRE);
+    });
+
+    test('never shows the score/percent or standard emojis', () => {
+      const text = buildShareText('Q', { score: 50, total: 50 }, { daily: true });
+      expect(text).not.toMatch(/\d+\/\d+/);
+      expect(text).not.toContain(HUNDRED);
+    });
+
+    test('strips stars from the title here too', () => {
+      expect(buildShareText('\u2B50 Q', { score: 1, total: 10 }, { daily: true }))
+        .toMatch(/^\u26A1 Daily Blitz: Q\n/);
+    });
+  });
+});
+
+/* ---------- the button itself, wired up by each engine ---------- */
+describe('share button', () => {
+  const flushPromises = async () => { for (let i = 0; i < 10; i++) await Promise.resolve(); };
+
+  let writeText;
+  function stubClipboard({ secure = true, fails = false } = {}) {
+    writeText = jest.fn(() => (fails ? Promise.reject(new Error('denied')) : Promise.resolve()));
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    Object.defineProperty(window, 'isSecureContext', { value: secure, configurable: true });
+  }
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    stubClipboard();
+    document.execCommand = jest.fn(() => true);
+  });
+
+  afterEach(() => {
+    delete navigator.clipboard;
+    delete window.isSecureContext;
+    delete document.execCommand;
+  });
+
+  function makeGame(overrides = {}) {
+    mountDiv('recall');
+    return new FreeRecallGame({
+      id: 'recall',
+      title: 'Name the countries',
+      items: ['France', 'Germany', 'Italy', 'Spain', 'Peru'],
+      lookup: { france: 'France', germany: 'Germany', italy: 'Italy', spain: 'Spain', peru: 'Peru' },
+      duration: 120,
+      rulesHTML: '',
+      finalTitle: 'All countries',
+      ...overrides,
+    });
+  }
+
+  function guess(game, ...names) {
+    game.start();
+    names.forEach((n) => { game.el('guess').value = n; game.submit(); });
+  }
+
+  async function clickShare(quiz) {
+    quiz.el('shareBtn').click();
+    await flushPromises();
+  }
+
+  /* ---------- markup ---------- */
+  test('every results screen has a share button next to "Play again"', () => {
+    const game = makeGame();
+    const actions = game.el('results').querySelector('.results-actions');
+    expect(actions.contains(game.el('resetBtn'))).toBe(true);
+    expect(actions.contains(game.el('shareBtn'))).toBe(true);
+    expect(game.el('shareBtn').getAttribute('aria-label')).toBe('Share result');
+    expect(game.el('shareBtn').querySelector('svg')).not.toBeNull();
+  });
+
+  /* ---------- what gets copied ---------- */
+  test('copies the quiz name, score and link to the clipboard', async () => {
+    const game = makeGame();
+    const screen = document.getElementById('screen-recall');
+    screen.insertAdjacentHTML('afterbegin', '<h2 class="quiz-screen-title">Countries of Europe</h2>');
+    guess(game, 'france', 'germany', 'italy', 'spain');   // 4/5 = 80%
+    game.end();
+    await clickShare(game);
+
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(writeText).toHaveBeenCalledWith(`Countries of Europe\n${FIRE} 4/5 (80%)\n${SHARE_URL}`);
+  });
+
+  test('shares the live result at click time, not a snapshot from when the page loaded', async () => {
+    const game = makeGame();
+    guess(game, 'france');                 // 1/5 = 20%
+    game.end();
+    await clickShare(game);
+    expect(writeText.mock.calls[0][0]).toContain(`${CROSS} 1/5 (20%)`);
+
+    game.reset();
+    guess(game, 'france', 'germany', 'italy', 'spain', 'peru');   // perfect
+    await clickShare(game);
+    expect(writeText.mock.calls[1][0]).toContain(`${HUNDRED} 5/5 (100%)`);
+  });
+
+  test('includes bonus answers when the player guessed some', async () => {
+    const game = makeGame({ bonusItems: ['Pluto'], bonusLookup: { pluto: 'Pluto' } });
+    guess(game, 'france', 'germany', 'italy', 'spain', 'pluto');   // 4/5 + bonus (round still running)
+    game.end();
+    await clickShare(game);
+    expect(writeText.mock.calls[0][0]).toContain('4/5 (80%) + 1 bonus');
+  });
+
+  test('Daily Blitz launches share as a Daily Blitz result', async () => {
+    const game = makeGame();
+    game.__daily = true;
+    guess(game, 'france', 'germany', 'italy');   // 3/5 = 60%
+    game.end();
+    await clickShare(game);
+
+    expect(writeText).toHaveBeenCalledWith(
+      `\u26A1 Daily Blitz: Walinga Trivia Arcade\nCompleted 3 in 5min ${FIRE}\n${SHARE_URL}`
+    );
+  });
+
+  /* ---------- how the quiz name is found ---------- */
+  describe('quiz name', () => {
+    test('prefers the title stamped on the quiz screen, with stars stripped', async () => {
+      const game = makeGame();
+      document.getElementById('screen-recall')
+        .insertAdjacentHTML('afterbegin', '<h2 class="quiz-screen-title">\u2B50 Screen Title</h2>');
+      document.body.insertAdjacentHTML('beforeend', `
+        <div id="screen-home"><div class="card"><h3>Card Title</h3>
+          <button class="btn-primary" onclick="showScreen('recall')">Play</button></div></div>`);
+      await clickShare(game);
+      expect(writeText.mock.calls[0][0].split('\n')[0]).toBe('Screen Title');
+    });
+
+    test('falls back to the home-page card that launches this quiz', async () => {
+      const game = makeGame();
+      document.body.insertAdjacentHTML('beforeend', `
+        <div id="screen-home">
+          <div class="card"><h3>Other Quiz</h3><button class="btn-primary" onclick="showScreen('other')">Play</button></div>
+          <div class="card"><h3>Countries Card</h3><button class="btn-primary" onclick="showScreen('recall')">Play</button></div>
+        </div>`);
+      await clickShare(game);
+      expect(writeText.mock.calls[0][0].split('\n')[0]).toBe('Countries Card');
+    });
+
+    test('falls back to the site name when nothing else identifies the quiz', async () => {
+      const game = makeGame();
+      await clickShare(game);
+      expect(writeText.mock.calls[0][0].split('\n')[0]).toBe('Walinga Trivia Arcade');
+    });
+  });
+
+  /* ---------- button feedback ---------- */
+  describe('feedback', () => {
+    test('shows a check mark, "Copied!" and the copied state after a successful copy', async () => {
+      const game = makeGame();
+      const btn = game.el('shareBtn');
+      const idleIcon = btn.innerHTML;
+      await clickShare(game);
+
+      expect(btn.classList.contains('is-copied')).toBe(true);
+      expect(btn.classList.contains('is-failed')).toBe(false);
+      expect(btn.title).toBe('Copied!');
+      expect(btn.getAttribute('aria-label')).toBe('Result copied to clipboard');
+      expect(btn.innerHTML).not.toBe(idleIcon);
+      expect(btn.querySelector('path').getAttribute('d')).toMatch(/^M5 12\.5/);
+    });
+
+    test('shows a cross and a failure message when copying is impossible', async () => {
+      stubClipboard({ fails: true });
+      document.execCommand = jest.fn(() => false);
+      const game = makeGame();
+      const btn = game.el('shareBtn');
+      await clickShare(game);
+
+      expect(btn.classList.contains('is-failed')).toBe(true);
+      expect(btn.classList.contains('is-copied')).toBe(false);
+      expect(btn.title).toBe("Couldn't copy");
+      expect(btn.getAttribute('aria-label')).toBe("Couldn't copy result");
+      expect(btn.querySelector('path').getAttribute('d')).toMatch(/^M6 6/);
+    });
+
+    test('reverts to the idle share icon after about 2 seconds', async () => {
+      const game = makeGame();
+      const btn = game.el('shareBtn');
+      const idleIcon = btn.innerHTML;
+      await clickShare(game);
+
+      jest.advanceTimersByTime(1799);
+      expect(btn.classList.contains('is-copied')).toBe(true);
+      jest.advanceTimersByTime(1);
+
+      expect(btn.classList.contains('is-copied')).toBe(false);
+      expect(btn.classList.contains('is-failed')).toBe(false);
+      expect(btn.innerHTML).toBe(idleIcon);
+      expect(btn.title).toBe('Share (copies your result)');
+      expect(btn.getAttribute('aria-label')).toBe('Share result');
+    });
+
+    test('clicking again restarts the revert timer rather than reverting early', async () => {
+      const game = makeGame();
+      const btn = game.el('shareBtn');
+      await clickShare(game);
+      jest.advanceTimersByTime(1500);
+      await clickShare(game);
+      jest.advanceTimersByTime(1500);          // 3s since first click, 1.5s since second
+
+      expect(btn.classList.contains('is-copied')).toBe(true);
+      jest.advanceTimersByTime(300);
+      expect(btn.classList.contains('is-copied')).toBe(false);
+    });
+
+    test('a failure followed by a success flips the state cleanly', async () => {
+      stubClipboard({ fails: true });
+      document.execCommand = jest.fn(() => false);
+      const game = makeGame();
+      const btn = game.el('shareBtn');
+      await clickShare(game);
+      expect(btn.classList.contains('is-failed')).toBe(true);
+
+      stubClipboard();
+      await clickShare(game);
+      expect(btn.classList.contains('is-copied')).toBe(true);
+      expect(btn.classList.contains('is-failed')).toBe(false);
+    });
+  });
+
+  /* ---------- clipboard fallbacks ---------- */
+  describe('clipboard fallback', () => {
+    test('uses the legacy execCommand route outside a secure context', async () => {
+      stubClipboard({ secure: false });
+      let selectedText;
+      document.execCommand = jest.fn(() => {
+        selectedText = document.querySelector('textarea').value;
+        return true;
+      });
+      const game = makeGame();
+      guess(game, 'france', 'germany', 'italy', 'spain', 'peru');
+      await clickShare(game);
+
+      expect(writeText).not.toHaveBeenCalled();
+      expect(document.execCommand).toHaveBeenCalledWith('copy');
+      expect(selectedText).toContain('5/5 (100%)');
+      expect(game.el('shareBtn').classList.contains('is-copied')).toBe(true);
+    });
+
+    test('falls back to execCommand when the Clipboard API rejects (permission denied)', async () => {
+      stubClipboard({ fails: true });
+      const game = makeGame();
+      await clickShare(game);
+
+      expect(writeText).toHaveBeenCalledTimes(1);
+      expect(document.execCommand).toHaveBeenCalledWith('copy');
+      expect(game.el('shareBtn').classList.contains('is-copied')).toBe(true);
+    });
+
+    test('removes its temporary textarea whether or not the copy worked', async () => {
+      stubClipboard({ secure: false });
+      const game = makeGame();
+      await clickShare(game);
+      expect(document.querySelectorAll('textarea')).toHaveLength(0);
+
+      document.execCommand = jest.fn(() => false);
+      await clickShare(game);
+      expect(document.querySelectorAll('textarea')).toHaveLength(0);
+    });
+
+    test('reports failure (does not throw) if execCommand itself throws', async () => {
+      stubClipboard({ secure: false });
+      document.execCommand = jest.fn(() => { throw new Error('unsupported'); });
+      const game = makeGame();
+      await clickShare(game);
+      expect(game.el('shareBtn').classList.contains('is-failed')).toBe(true);
+    });
+  });
+
+  /* ---------- per-engine getShareResult() contracts ---------- */
+  describe('across engines', () => {
+    test('MinefieldQuiz shares without ❌/✅ and gives 🔥 for half the board', async () => {
+      mountDiv('mine');
+      const quiz = new MinefieldQuiz({
+        id: 'mine',
+        items: [['California', 39e6], ['Texas', 29e6], ['Florida', 21e6], ['New York', 20e6]],
+        lookup: { california: 'California', texas: 'Texas', florida: 'Florida', 'new york': 'New York' },
+        rulesHTML: '',
+      });
+      quiz.start();
+      ['california', 'texas', 'oregon'].forEach((g) => { quiz.el('guess').value = g; quiz.submit(); }); // 2/4 then a mine
+      await clickShare(quiz);
+
+      const text = writeText.mock.calls[0][0];
+      expect(text).toContain(`${FIRE} 2/4 (50%)`);
+      expect(text).not.toContain(CROSS);
+      expect(text).not.toContain(CHECK);
+    });
+
+    test('MinefieldQuiz shows no emoji at all for a weak run', async () => {
+      mountDiv('mine');
+      const quiz = new MinefieldQuiz({
+        id: 'mine',
+        items: [['California', 39e6], ['Texas', 29e6], ['Florida', 21e6], ['New York', 20e6]],
+        lookup: { california: 'California', texas: 'Texas', florida: 'Florida', 'new york': 'New York' },
+        rulesHTML: '',
+      });
+      quiz.start();
+      quiz.el('guess').value = 'california'; quiz.submit();   // 1/4 = 25%
+      quiz.giveUp();
+      await clickShare(quiz);
+      expect(writeText.mock.calls[0][0].split('\n')[1]).toBe('1/4 (25%)');
+    });
+
+    test('PromptQuiz shares the score against the questions asked in the round', async () => {
+      mountDiv('prompt');
+      const quiz = new PromptQuiz({
+        id: 'prompt',
+        pairs: [
+          { prompt: 'California', answer: 'CA' }, { prompt: 'Texas', answer: 'TX' },
+          { prompt: 'Ohio', answer: 'OH' }, { prompt: 'Utah', answer: 'UT' },
+        ],
+        sampleSize: 2, duration: 60, rulesHTML: '', promptLabel: 'state', finalRollLabel: 'All', mode: 'short', maxLength: 2,
+      });
+      quiz.start();
+      quiz.el('guess').value = quiz.currentPair().answer;
+      quiz.checkAnswer(true);
+      jest.runOnlyPendingTimers();
+      quiz.end();
+      await clickShare(quiz);
+
+      expect(writeText.mock.calls[0][0]).toContain(`${CHECK} 1/2 (50%)`);
+    });
+
+    test('Big4MapQuiz is treated as a minefield (no ❌ / ✅) and counts bonus regions', async () => {
+      global.d3 = { json: jest.fn().mockRejectedValue(new Error('offline')) };
+      jest.spyOn(console, 'error').mockImplementation(() => {});
+      mountDiv('big4');
+      const quiz = new Big4MapQuiz({
+        id: 'big4',
+        regions: { Ohio: ['Browns'], Texas: ['Cowboys'], Utah: ['Jazz'], Maine: [] },
+        bonus: { 'Washington, DC': ['Capitals'] },
+      });
+      quiz.found = new Set(['Ohio', 'Texas']);       // 2/4 = 50%
+      quiz.bonusFound = new Set(['Washington, DC']);
+      await clickShare(quiz);
+
+      expect(writeText.mock.calls[0][0]).toContain(`${FIRE} 2/4 (50%) + 1 bonus`);
+      delete global.d3;
+    });
+
+    test('RealTeamQuiz (open-ended) shares a team count and level instead of a fraction', async () => {
+      mountDiv('rt');
+      const quiz = new RealTeamQuiz({
+        id: 'rt',
+        duration: 60,
+        rulesHTML: '',
+        questionsPerLevel: 5,
+        maxLevel: 5,
+        data: { leagues: { NBA: ['Boston Celtics'] }, absurdNicknames: [], plausibleNicknames: [] },
+      });
+      quiz.score = 20; quiz.level = 4;                       // 20 of a possible 25 -> 80%
+      await clickShare(quiz);
+      expect(writeText.mock.calls[0][0])
+        .toContain(`${FIRE} 20 real teams spotted \u00B7 level 4/5`);
+
+      quiz.score = 1; quiz.level = 1;
+      await clickShare(quiz);
+      expect(writeText.mock.calls[1][0]).toContain('1 real team spotted \u00B7 level 1/5');
+      expect(writeText.mock.calls[1][0]).not.toMatch(/teams spotted/);
     });
   });
 });
