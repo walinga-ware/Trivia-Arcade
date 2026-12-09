@@ -29,8 +29,11 @@ function registerQuiz(inst){ QUIZ_REGISTRY[inst.id] = inst; }
        <emoji> <score>/<total> (<pct>%)
        <link to the arcade>
 
-   Daily Blitz results swap the emoji line for "Completed N in 5min" and are
-   labelled as Daily Blitz. Star emojis are stripped from quiz titles.
+   Daily Blitz results swap the emoji line for "Completed N in 5min" (plus a
+   🔥 when the player got through a good chunk of the quiz) and are
+   labelled as Daily Blitz. Minefield quizzes skip the ❌ / ✅ emojis
+   entirely: they get a 🔥 for a pretty good run and 💯🎉 for a
+   perfect one, and nothing otherwise. Star emojis are stripped from quiz titles.
 
    Each engine only has to provide getShareResult() -> { score, total }
    (see wireShare below); everything else lives here.
@@ -59,9 +62,18 @@ function sharePercent(score, total){
   return Math.min(99, Math.round((score / total) * 100));
 }
 
-// <50% ❌ · 50–79% ✅ · 80–99% 🔥 · 100% 💯🎉
-function shareEmoji(pct){
+// "Pretty good" cut-offs for the 🔥 (whole-number percentages, see sharePercent).
+//   - Daily Blitz: the 5-minute clock is the limit, so getting through 60% of the quiz counts.
+//   - Minefield:   one miss ends the run, so half the board in a row counts.
+const DAILY_FIRE_PCT = 60;
+const MINEFIELD_FIRE_PCT = 50;
+
+// Standard quizzes: <50% ❌ · 50–79% ✅ · 80–99% 🔥 · 100% 💯🎉
+// Minefield quizzes (mode === 'minefield'): below the cut-off nothing at all ·
+//   cut-off–99% 🔥 · 100% 💯🎉
+function shareEmoji(pct, mode){
   if (pct >= 100) return '\u{1F4AF}\u{1F389}';
+  if (mode === 'minefield') return pct >= MINEFIELD_FIRE_PCT ? '\u{1F525}' : '';
   if (pct >= 80)  return '\u{1F525}';
   if (pct >= 50)  return '\u2705';
   return '\u274C';
@@ -69,13 +81,10 @@ function shareEmoji(pct){
 
 // result: { score, total[, bonus] }  — or, for open-ended quizzes with no fixed total,
 // { score, total: null, ratio, scoreText } where `ratio` (0–1) only picks the emoji.
+// opts: { daily?: boolean, minefield?: boolean }
 function buildShareText(title, result, opts){
   const { score, total } = result;
   title = stripStars(title);
-  if (opts && opts.daily){
-    // Daily Blitz: no result emoji, just how many were completed on the 5-minute clock.
-    return `\u26A1 Daily Blitz: ${title}\nCompleted ${score} in 5min\n${SHARE_URL}`;
-  }
   let pct, scoreText;
   if (total == null){
     pct = sharePercent(Math.round((result.ratio || 0) * 1000), 1000);
@@ -84,9 +93,15 @@ function buildShareText(title, result, opts){
     pct = sharePercent(score, total);
     scoreText = `${score}/${total} (${pct}%)`;
   }
+  if (opts && opts.daily){
+    // Daily Blitz: how many were completed on the 5-minute clock, with a 🔥 for a strong showing.
+    const fire = pct >= DAILY_FIRE_PCT ? ' \u{1F525}' : '';
+    return `\u26A1 Daily Blitz: ${title}\nCompleted ${score} in 5min${fire}\n${SHARE_URL}`;
+  }
   // Optional bonus answers (only mentioned when the player actually guessed some).
   if (result.bonus > 0) scoreText += ` + ${result.bonus} bonus`;
-  return `${title}\n${shareEmoji(pct)} ${scoreText}\n${SHARE_URL}`;
+  const emoji = shareEmoji(pct, opts && opts.minefield ? 'minefield' : undefined);
+  return `${title}\n${emoji ? emoji + ' ' : ''}${scoreText}\n${SHARE_URL}`;
 }
 
 // Some quiz titles carry a star emoji; it doesn't belong in the copied text.
@@ -142,7 +157,10 @@ function wireShare(inst){
   if (!btn) return;
   let resetTimer = null;
   btn.addEventListener('click', async () => {
-    const text = buildShareText(quizShareName(inst.id), inst.getShareResult(), { daily: !!inst.__daily });
+    const text = buildShareText(quizShareName(inst.id), inst.getShareResult(), {
+      daily: !!inst.__daily,
+      minefield: inst instanceof MinefieldQuiz || inst instanceof Big4MapQuiz || inst instanceof RealTeamQuiz
+    });
     const ok = await copyTextToClipboard(text);
     btn.innerHTML = ok ? SHARE_DONE_SVG : SHARE_FAIL_SVG;
     btn.classList.toggle('is-copied', ok);
