@@ -1,0 +1,724 @@
+{
+  "GUESS_THE_DECADE_QUIZ": [
+    {
+      "label": "Boxer Rebellion siege of the Beijing legations (1900)",
+      "prompt": "Foreign diplomats and Chinese Christians are besieged in Beijing's Legation Quarter by Boxer rebels until an international relief force arrives.",
+      "answer": "1900s",
+      "distractors": [
+        "1910s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Wright brothers' first powered flight (1903)",
+      "prompt": "Two bicycle makers from Ohio make the first sustained, controlled, powered airplane flights on the dunes of Kitty Hawk, North Carolina.",
+      "answer": "1900s",
+      "distractors": [
+        "1910s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Einstein's 'miracle year' (1905)",
+      "prompt": "A young patent clerk in Bern publishes papers on special relativity, the photoelectric effect and Brownian motion.",
+      "answer": "1900s",
+      "distractors": [
+        "1910s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "San Francisco earthquake (1906)",
+      "prompt": "A massive earthquake and the fires that follow destroy much of San Francisco.",
+      "answer": "1900s",
+      "distractors": [
+        "1910s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Ford introduces the Model T (1908)",
+      "prompt": "Ford begins selling the Model T, the affordable car that will put America on wheels.",
+      "answer": "1900s",
+      "distractors": [
+        "1910s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Sinking of the Titanic (1912)",
+      "prompt": "The 'unsinkable' ocean liner RMS Titanic strikes an iceberg and sinks on its maiden voyage, with more than 1,500 deaths.",
+      "answer": "1910s",
+      "distractors": [
+        "1900s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Assassination of Archduke Franz Ferdinand (1914)",
+      "prompt": "The heir to the Austro-Hungarian throne is shot in Sarajevo, setting off the chain of events that leads to World War I.",
+      "answer": "1910s",
+      "distractors": [
+        "1900s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Panama Canal opens (1914)",
+      "prompt": "The Panama Canal opens to ship traffic, linking the Atlantic and Pacific Oceans.",
+      "answer": "1910s",
+      "distractors": [
+        "1900s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Russian Revolution (Bolsheviks seize power) (1917)",
+      "prompt": "The Bolsheviks under Lenin seize power in Petrograd, overthrowing the Russian Provisional Government.",
+      "answer": "1910s",
+      "distractors": [
+        "1900s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Armistice ends World War I (1918)",
+      "prompt": "An armistice signed in a railway carriage in the forest of Compiègne ends fighting on the Western Front of World War I.",
+      "answer": "1910s",
+      "distractors": [
+        "1900s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Treaty of Versailles (1919)",
+      "prompt": "The peace treaty that formally ends World War I with Germany is signed in the Hall of Mirrors at the Palace of Versailles.",
+      "answer": "1910s",
+      "distractors": [
+        "1900s",
+        "1920s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "US women gain the vote nationwide (1920)",
+      "prompt": "The 19th Amendment to the US Constitution is ratified, guaranteeing American women the right to vote.",
+      "answer": "1920s",
+      "distractors": [
+        "1910s",
+        "1930s",
+        "1900s"
+      ]
+    },
+    {
+      "label": "Tutankhamun's tomb opened (1922)",
+      "prompt": "Howard Carter's team opens the sealed tomb of Tutankhamun in Egypt's Valley of the Kings, finding it largely intact.",
+      "answer": "1920s",
+      "distractors": [
+        "1910s",
+        "1930s",
+        "1900s"
+      ]
+    },
+    {
+      "label": "March on Rome (1922)",
+      "prompt": "Benito Mussolini's Blackshirts march on Rome, and the king invites him to form a government.",
+      "answer": "1920s",
+      "distractors": [
+        "1910s",
+        "1930s",
+        "1900s"
+      ]
+    },
+    {
+      "label": "Lindbergh's solo transatlantic flight (1927)",
+      "prompt": "Charles Lindbergh completes the first solo nonstop flight across the Atlantic, from New York to Paris, in the Spirit of St. Louis.",
+      "answer": "1920s",
+      "distractors": [
+        "1910s",
+        "1930s",
+        "1900s"
+      ]
+    },
+    {
+      "label": "The Jazz Singer, first talkie (1927)",
+      "prompt": "'The Jazz Singer' becomes the first feature-length film with synchronized dialogue, signalling the end of the silent-film era.",
+      "answer": "1920s",
+      "distractors": [
+        "1910s",
+        "1930s",
+        "1900s"
+      ]
+    },
+    {
+      "label": "Discovery of penicillin (1928)",
+      "prompt": "Alexander Fleming notices that a mould has killed bacteria in one of his lab dishes, leading to the first true antibiotic.",
+      "answer": "1920s",
+      "distractors": [
+        "1910s",
+        "1930s",
+        "1900s"
+      ]
+    },
+    {
+      "label": "Wall Street Crash (1929)",
+      "prompt": "The US stock market collapses on 'Black Tuesday', helping to trigger the Great Depression.",
+      "answer": "1920s",
+      "distractors": [
+        "1910s",
+        "1930s",
+        "1900s"
+      ]
+    },
+    {
+      "label": "Empire State Building opens (1931)",
+      "prompt": "The Empire State Building opens in New York City, becoming the world's tallest building.",
+      "answer": "1930s",
+      "distractors": [
+        "1920s",
+        "1940s",
+        "1910s"
+      ]
+    },
+    {
+      "label": "Hitler becomes German Chancellor (1933)",
+      "prompt": "Adolf Hitler is appointed Chancellor of Germany, and the Nazi Party soon begins to dismantle democracy.",
+      "answer": "1930s",
+      "distractors": [
+        "1920s",
+        "1940s",
+        "1910s"
+      ]
+    },
+    {
+      "label": "Spanish Civil War begins (1936)",
+      "prompt": "A military coup against Spain's Republican government sparks a bitter civil war that draws in volunteers and weapons from across Europe.",
+      "answer": "1930s",
+      "distractors": [
+        "1920s",
+        "1940s",
+        "1910s"
+      ]
+    },
+    {
+      "label": "Hindenburg disaster (1937)",
+      "prompt": "The German airship Hindenburg bursts into flames while docking at Lakehurst, New Jersey.",
+      "answer": "1930s",
+      "distractors": [
+        "1920s",
+        "1940s",
+        "1910s"
+      ]
+    },
+    {
+      "label": "Golden Gate Bridge opens (1937)",
+      "prompt": "The Golden Gate Bridge opens, spanning the entrance to San Francisco Bay.",
+      "answer": "1930s",
+      "distractors": [
+        "1920s",
+        "1940s",
+        "1910s"
+      ]
+    },
+    {
+      "label": "Germany invades Poland (1939)",
+      "prompt": "German forces invade Poland, and Britain and France declare war on Germany two days later.",
+      "answer": "1930s",
+      "distractors": [
+        "1920s",
+        "1940s",
+        "1910s"
+      ]
+    },
+    {
+      "label": "Evacuation at Dunkirk (1940)",
+      "prompt": "More than 300,000 Allied soldiers are evacuated from the beaches of Dunkirk, France, by a fleet that includes many small civilian boats.",
+      "answer": "1940s",
+      "distractors": [
+        "1930s",
+        "1950s",
+        "1920s"
+      ]
+    },
+    {
+      "label": "Attack on Pearl Harbor (1941)",
+      "prompt": "Japanese aircraft attack the US naval base at Pearl Harbor, Hawaii, and the United States enters World War II the next day.",
+      "answer": "1940s",
+      "distractors": [
+        "1930s",
+        "1950s",
+        "1920s"
+      ]
+    },
+    {
+      "label": "D-Day landings (1944)",
+      "prompt": "Allied troops land on the beaches of Normandy in the largest seaborne invasion in history.",
+      "answer": "1940s",
+      "distractors": [
+        "1930s",
+        "1950s",
+        "1920s"
+      ]
+    },
+    {
+      "label": "Atomic bombs dropped on Japan (1945)",
+      "prompt": "The United States drops atomic bombs on Hiroshima and Nagasaki, and Japan announces its surrender shortly afterwards.",
+      "answer": "1940s",
+      "distractors": [
+        "1930s",
+        "1950s",
+        "1920s"
+      ]
+    },
+    {
+      "label": "Indian independence and Partition (1947)",
+      "prompt": "British rule in India ends, and the subcontinent is divided into two new nations, India and Pakistan.",
+      "answer": "1940s",
+      "distractors": [
+        "1930s",
+        "1950s",
+        "1920s"
+      ]
+    },
+    {
+      "label": "State of Israel declared (1948)",
+      "prompt": "David Ben-Gurion proclaims the establishment of the State of Israel.",
+      "answer": "1940s",
+      "distractors": [
+        "1930s",
+        "1950s",
+        "1920s"
+      ]
+    },
+    {
+      "label": "People's Republic of China proclaimed (1949)",
+      "prompt": "Mao Zedong stands atop Tiananmen Gate and proclaims the founding of the People's Republic of China.",
+      "answer": "1940s",
+      "distractors": [
+        "1930s",
+        "1950s",
+        "1920s"
+      ]
+    },
+    {
+      "label": "Korean War begins (1950)",
+      "prompt": "North Korean forces cross the 38th parallel to invade South Korea, starting a three-year war.",
+      "answer": "1950s",
+      "distractors": [
+        "1940s",
+        "1960s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "First ascent of Mount Everest (1953)",
+      "prompt": "Edmund Hillary and Tenzing Norgay become the first climbers confirmed to reach the summit of Mount Everest.",
+      "answer": "1950s",
+      "distractors": [
+        "1940s",
+        "1960s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Structure of DNA proposed (1953)",
+      "prompt": "Watson and Crick publish the double-helix model of DNA, building on X-ray images taken by Rosalind Franklin.",
+      "answer": "1950s",
+      "distractors": [
+        "1940s",
+        "1960s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Suez Crisis (1956)",
+      "prompt": "Britain, France and Israel attack Egypt after Nasser nationalizes the Suez Canal, and international pressure forces them to withdraw.",
+      "answer": "1950s",
+      "distractors": [
+        "1940s",
+        "1960s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Sputnik launched (1957)",
+      "prompt": "The Soviet Union launches the first artificial Earth satellite, kicking off the Space Race.",
+      "answer": "1950s",
+      "distractors": [
+        "1940s",
+        "1960s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Cuban Revolution triumphs (1959)",
+      "prompt": "Fidel Castro's rebels topple Fulgencio Batista, and Castro soon takes power in Cuba.",
+      "answer": "1950s",
+      "distractors": [
+        "1940s",
+        "1960s",
+        "1930s"
+      ]
+    },
+    {
+      "label": "Berlin Wall built (1961)",
+      "prompt": "East Germany suddenly closes the border and begins building a wall that will divide Berlin for almost three decades.",
+      "answer": "1960s",
+      "distractors": [
+        "1950s",
+        "1970s",
+        "1940s"
+      ]
+    },
+    {
+      "label": "First human in space (1961)",
+      "prompt": "Yuri Gagarin orbits the Earth aboard Vostok 1, becoming the first human in space.",
+      "answer": "1960s",
+      "distractors": [
+        "1950s",
+        "1970s",
+        "1940s"
+      ]
+    },
+    {
+      "label": "Cuban Missile Crisis (1962)",
+      "prompt": "The United States and Soviet Union come to the brink of nuclear war over Soviet missiles in Cuba.",
+      "answer": "1960s",
+      "distractors": [
+        "1950s",
+        "1970s",
+        "1940s"
+      ]
+    },
+    {
+      "label": "'I Have a Dream' speech (1963)",
+      "prompt": "Martin Luther King Jr. delivers his famous speech at the Lincoln Memorial during the March on Washington.",
+      "answer": "1960s",
+      "distractors": [
+        "1950s",
+        "1970s",
+        "1940s"
+      ]
+    },
+    {
+      "label": "Assassination of John F. Kennedy (1963)",
+      "prompt": "US President John F. Kennedy is assassinated while riding in a motorcade in Dallas, Texas.",
+      "answer": "1960s",
+      "distractors": [
+        "1950s",
+        "1970s",
+        "1940s"
+      ]
+    },
+    {
+      "label": "First human heart transplant (1967)",
+      "prompt": "Surgeon Christiaan Barnard performs the first human-to-human heart transplant in Cape Town, South Africa.",
+      "answer": "1960s",
+      "distractors": [
+        "1950s",
+        "1970s",
+        "1940s"
+      ]
+    },
+    {
+      "label": "Prague Spring crushed (1968)",
+      "prompt": "Warsaw Pact tanks roll into Czechoslovakia to end Alexander Dubček's liberalizing reforms.",
+      "answer": "1960s",
+      "distractors": [
+        "1950s",
+        "1970s",
+        "1940s"
+      ]
+    },
+    {
+      "label": "Apollo 11 Moon landing (1969)",
+      "prompt": "Neil Armstrong and Buzz Aldrin become the first humans to walk on the Moon.",
+      "answer": "1960s",
+      "distractors": [
+        "1950s",
+        "1970s",
+        "1940s"
+      ]
+    },
+    {
+      "label": "Woodstock festival (1969)",
+      "prompt": "Roughly 400,000 people gather on a dairy farm in upstate New York for a three-day music festival of 'peace and music'.",
+      "answer": "1960s",
+      "distractors": [
+        "1950s",
+        "1970s",
+        "1940s"
+      ]
+    },
+    {
+      "label": "Munich Olympics attack (1972)",
+      "prompt": "Palestinian militants take members of the Israeli team hostage at the Summer Olympics in Munich.",
+      "answer": "1970s",
+      "distractors": [
+        "1960s",
+        "1980s",
+        "1950s"
+      ]
+    },
+    {
+      "label": "Oil embargo and energy crisis (1973)",
+      "prompt": "Arab oil producers announce an embargo, sending oil prices soaring and causing long lines at gas stations in the West.",
+      "answer": "1970s",
+      "distractors": [
+        "1960s",
+        "1980s",
+        "1950s"
+      ]
+    },
+    {
+      "label": "Nixon resigns (1974)",
+      "prompt": "Richard Nixon becomes the first US president to resign, in the wake of the Watergate scandal.",
+      "answer": "1970s",
+      "distractors": [
+        "1960s",
+        "1980s",
+        "1950s"
+      ]
+    },
+    {
+      "label": "Fall of Saigon (1975)",
+      "prompt": "North Vietnamese forces capture Saigon, ending the Vietnam War.",
+      "answer": "1970s",
+      "distractors": [
+        "1960s",
+        "1980s",
+        "1950s"
+      ]
+    },
+    {
+      "label": "First 'test-tube baby' born (1978)",
+      "prompt": "Louise Brown, the first baby conceived through in vitro fertilization, is born in England.",
+      "answer": "1970s",
+      "distractors": [
+        "1960s",
+        "1980s",
+        "1950s"
+      ]
+    },
+    {
+      "label": "Iranian Revolution (1979)",
+      "prompt": "The Shah of Iran flees, and Ayatollah Khomeini returns from exile to establish an Islamic republic.",
+      "answer": "1970s",
+      "distractors": [
+        "1960s",
+        "1980s",
+        "1950s"
+      ]
+    },
+    {
+      "label": "Three Mile Island accident (1979)",
+      "prompt": "A partial reactor meltdown at a Pennsylvania nuclear plant becomes the worst commercial nuclear accident in US history.",
+      "answer": "1970s",
+      "distractors": [
+        "1960s",
+        "1980s",
+        "1950s"
+      ]
+    },
+    {
+      "label": "Murder of John Lennon (1980)",
+      "prompt": "Former Beatle John Lennon is shot outside the Dakota apartment building in New York City.",
+      "answer": "1980s",
+      "distractors": [
+        "1970s",
+        "1990s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Launch of the IBM PC (1981)",
+      "prompt": "IBM releases its Personal Computer, helping turn home computing into a mass market.",
+      "answer": "1980s",
+      "distractors": [
+        "1970s",
+        "1990s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Falklands War (1982)",
+      "prompt": "Argentina invades the Falkland Islands, and Britain sends a naval task force to retake them.",
+      "answer": "1980s",
+      "distractors": [
+        "1970s",
+        "1990s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Live Aid concerts (1985)",
+      "prompt": "Concerts in London and Philadelphia, broadcast to a huge worldwide television audience, raise money for famine relief in Ethiopia.",
+      "answer": "1980s",
+      "distractors": [
+        "1970s",
+        "1990s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Space Shuttle Challenger disaster (1986)",
+      "prompt": "The Space Shuttle Challenger breaks apart 73 seconds after liftoff, killing all seven crew members, including teacher Christa McAuliffe.",
+      "answer": "1980s",
+      "distractors": [
+        "1970s",
+        "1990s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Chernobyl disaster (1986)",
+      "prompt": "A reactor explodes at the Chernobyl nuclear power plant in the Soviet Union, spreading radioactive fallout across Europe.",
+      "answer": "1980s",
+      "distractors": [
+        "1970s",
+        "1990s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Fall of the Berlin Wall (1989)",
+      "prompt": "East Germany opens its borders, and crowds begin tearing down the Berlin Wall.",
+      "answer": "1980s",
+      "distractors": [
+        "1970s",
+        "1990s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Tiananmen Square protests (1989)",
+      "prompt": "Chinese troops move against pro-democracy demonstrators in and around Beijing's Tiananmen Square.",
+      "answer": "1980s",
+      "distractors": [
+        "1970s",
+        "1990s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Nelson Mandela released (1990)",
+      "prompt": "Nelson Mandela walks free after 27 years in prison in South Africa.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "German reunification (1990)",
+      "prompt": "East and West Germany are formally reunited as a single country.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Dissolution of the Soviet Union (1991)",
+      "prompt": "The Soviet flag is lowered over the Kremlin for the last time as the USSR ceases to exist.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Gulf War (1991)",
+      "prompt": "A US-led coalition launches air strikes and then a ground war to drive Iraqi forces out of Kuwait.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Rwandan genocide (1994)",
+      "prompt": "Extremist Hutu militias kill roughly 800,000 mostly Tutsi Rwandans in about 100 days.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Mandela elected South Africa's president (1994)",
+      "prompt": "Nelson Mandela becomes South Africa's first president elected in fully democratic, multiracial elections.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Dolly the sheep (1996)",
+      "prompt": "Scientists in Scotland clone Dolly, the first mammal cloned from an adult cell.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Death of Princess Diana (1997)",
+      "prompt": "Diana, Princess of Wales, dies in a car crash in Paris, prompting an enormous outpouring of public grief.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Hong Kong handed back to China (1997)",
+      "prompt": "Britain returns Hong Kong to Chinese sovereignty after 156 years of colonial rule.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Deep Blue defeats Kasparov (1997)",
+      "prompt": "An IBM computer beats the world's top-ranked chess player, Garry Kasparov, in a six-game match.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    },
+    {
+      "label": "Good Friday Agreement (1998)",
+      "prompt": "A landmark peace deal is signed in Belfast, largely ending decades of violence in Northern Ireland known as the Troubles.",
+      "answer": "1990s",
+      "distractors": [
+        "1980s",
+        "1970s",
+        "1960s"
+      ]
+    }
+  ]
+}

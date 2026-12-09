@@ -688,6 +688,19 @@
       </div>
     </div>
     </details>
+
+    <!-- ============ 20TH CENTURY EVENTS ============ -->
+    <details class="section">
+      <summary class="section-summary"><span><span class="chevron">▸</span>20th Century Events 📰</span><span class="quiz-count">1 quiz</span></summary>
+    <div class="card-grid">
+      <div class="card">
+        <div class="tag">Multiple choice &middot; 10 random questions</div>
+        <h3>Guess the Decade</h3>
+        <div class="meta" id="guessdecade-meta">name the decade each historic event happened in</div>
+        <button class="btn-primary" onclick="showScreen('guessdecade')">Play</button>
+      </div>
+    </div>
+    </details>
     </div>
     <!-- ============ /HISTORY ============ -->
 
@@ -1326,10 +1339,11 @@ Promise.all([
   fetch('quizData/science.json').then(r => r.json()),
   fetch('quizData/connectors.json').then(r => r.json()),
   fetch('quizData/general-knowledge.json').then(r => r.json()),
-  fetch('quizData/national-parks.json').then(r => r.json())
+  fetch('quizData/national-parks.json').then(r => r.json()),
+  fetch('quizData/20th-century-events.json').then(r => r.json())
 ])
-  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge, nationalParks]) => {
-    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks };
+  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge, nationalParks, twentiethCentury]) => {
+    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks, ...twentiethCentury };
     const s = document.createElement('script');
     s.src = 'app-init.js';
     document.body.appendChild(s);

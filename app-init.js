@@ -87,7 +87,8 @@ const {
   FAMOUS_AIRPORTS_QUIZ,
   EXTREME_REGIONS,
   ANCIENT_AMERICAS_TRIVIA,
-  ANCIENT_WONDERS
+  ANCIENT_WONDERS,
+  GUESS_THE_DECADE_QUIZ
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -1489,5 +1490,31 @@ const ancientAmericasQuiz = new TriviaQuiz({
     &middot; Type your answer and hit enter or submit<br>
     &middot; You'll see the correct answer immediately after each question<br>
     &middot; At the end, review your full scorecard
+  `
+});
+
+/* ============================================================
+   HISTORY — 20TH CENTURY EVENTS: GUESS THE DECADE
+   Multiple choice: a historic event is described and the player picks the
+   decade (1900s–1990s) it happened in. Data lives in
+   quizData/20th-century-events.json (GUESS_THE_DECADE_QUIZ). Each entry
+   carries its own distractors — the three nearest other decades — so the
+   wrong options are plausible. To add a question, append
+   { label, prompt, answer, distractors: [3] } to that array (label is the
+   short name + year shown on the results screen).
+   ============================================================ */
+const guessDecadeQuiz = new MultipleChoiceQuiz({
+  id: 'guessdecade',
+  pairs: GUESS_THE_DECADE_QUIZ,   // [{ label, prompt, answer: "1960s", distractors: [3] }, ...]
+  questionCount: 10,
+  optionCount: 4,
+  duration: 8*60,
+  promptLabel: "which decade did this happen in?",
+  finalRollLabel: 'Full roll — the 10 events in this round',
+  rulesHTML: `
+    &middot; 10 historic events, picked at random from a pool of ${GUESS_THE_DECADE_QUIZ.length}, each one from the 20th century (1900&ndash;1999)<br>
+    &middot; Pick the decade the event happened in from 4 options<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 10 or time runs out
   `
 });
