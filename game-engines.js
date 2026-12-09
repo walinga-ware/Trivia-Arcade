@@ -153,6 +153,7 @@ async function copyTextToClipboard(text){
 
 // Hook up an engine's share button. The engine must define getShareResult().
 function wireShare(inst){
+  wireConfetti(inst);
   const btn = inst.el('shareBtn');
   if (!btn) return;
   let resetTimer = null;
@@ -175,6 +176,137 @@ function wireShare(inst){
       btn.title = 'Share (copies your result)';
     }, 1800);
   });
+}
+
+/* ============================================================
+   Confetti (perfect score)
+   A short, self-cleaning celebration: a burst from the top of the screen
+   that rains down for ~1.5s, then fades out gradually. It's a single
+   fixed <canvas> overlay (pointer-events:none, so it never blocks taps)
+   that removes itself when done. Skipped for players who prefer reduced motion.
+   Triggered from wireShare(): whenever a quiz's results screen appears
+   with a 100% result, no per-engine code needed.
+   ============================================================ */
+const CONFETTI_COLORS = ['#c99a52', '#f2c46d', '#7fa37a', '#b5624a', '#eae6da', '#6fb3d9', '#e58fa8'];
+let confettiRunning = false;
+
+function launchConfetti(){
+  if (confettiRunning) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  confettiRunning = true;
+
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:9999;';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+  const resize = () => {
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const SPAWN_MS = 1100;      // pieces keep launching for this long
+  const FADE_START = 1800;    // then everything fades out...
+  const FADE_MS = 1500;       // ...gradually over this long
+  const COUNT = W < 640 ? 90 : 160;
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  const pieces = Array.from({ length: COUNT }, () => {
+    const shape = Math.random();
+    return {
+      delay: Math.pow(Math.random(), 1.6) * SPAWN_MS,   // front-loaded: a burst, then a trickle
+      x: rand(0, W),
+      y: rand(-40, -10),
+      vx: rand(-1.4, 1.4),
+      vy: rand(2.2, 5),
+      g: rand(0.05, 0.09),
+      drag: rand(0.985, 0.995),
+      swayAmp: rand(0.4, 1.4),
+      swayFreq: rand(0.004, 0.009),
+      phase: rand(0, Math.PI * 2),
+      rot: rand(0, Math.PI * 2),
+      vr: rand(-0.2, 0.2),
+      flip: rand(0, Math.PI * 2),
+      vflip: rand(0.08, 0.22),
+      size: rand(6, 12),
+      shape: shape < 0.55 ? 'rect' : shape < 0.8 ? 'strip' : 'dot',
+      color: CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0]
+    };
+  });
+
+  const t0 = performance.now();
+  let last = t0;
+  function frame(now){
+    const t = now - t0;
+    const dt = Math.min(2, (now - last) / 16.67);   // normalise to 60fps steps
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+    const fade = t < FADE_START ? 1 : Math.max(0, 1 - (t - FADE_START) / FADE_MS);
+
+    for (const p of pieces){
+      if (t < p.delay) continue;
+      p.vx *= Math.pow(p.drag, dt);
+      p.vy = Math.min(p.vy + p.g * dt, 6.5);          // terminal velocity keeps it floaty
+      p.x += (p.vx + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp) * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      p.flip += p.vflip * dt;
+      if (p.y > H + 30) continue;
+
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.shape === 'dot'){
+        ctx.beginPath(); ctx.arc(0, 0, p.size * 0.35, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const w = p.shape === 'strip' ? p.size * 0.45 : p.size;
+        const h = p.shape === 'strip' ? p.size * 1.6 : p.size * 0.6;
+        ctx.scale(1, Math.cos(p.flip));                 // tumbling flip gives the paper-flutter look
+        ctx.fillRect(-w / 2, -h / 2, w, h);
+      }
+      ctx.restore();
+    }
+
+    if (fade > 0) requestAnimationFrame(frame);
+    else {
+      window.removeEventListener('resize', resize);
+      canvas.remove();
+      confettiRunning = false;
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+// A "perfect" result, judged exactly like the 💯 in the share text.
+function isPerfectResult(r){
+  if (!r) return false;
+  const pct = r.total == null
+    ? sharePercent(Math.round((r.ratio || 0) * 1000), 1000)
+    : sharePercent(r.score, r.total);
+  return pct >= 100;
+}
+
+// Watch an engine's results panel; each time it appears with a perfect score, celebrate.
+function wireConfetti(inst){
+  const results = inst.el('results');
+  if (!results || typeof MutationObserver === 'undefined') return;
+  let wasShown = getComputedStyle(results).display !== 'none';
+  new MutationObserver(() => {
+    const shown = getComputedStyle(results).display !== 'none';
+    if (shown && !wasShown){
+      let r = null;
+      try { r = inst.getShareResult(); } catch (e) { /* no result, no confetti */ }
+      if (isPerfectResult(r)) launchConfetti();
+    }
+    wasShown = shown;
+  }).observe(results, { attributes: true, attributeFilter: ['style', 'class'] });
 }
 
 /* ============================================================
