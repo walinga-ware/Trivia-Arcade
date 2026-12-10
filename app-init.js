@@ -88,7 +88,8 @@ const {
   EXTREME_REGIONS,
   ANCIENT_AMERICAS_TRIVIA,
   ANCIENT_WONDERS,
-  GUESS_THE_DECADE_QUIZ
+  GUESS_THE_DECADE_QUIZ,
+  MODERN_INVENTIONS_TRIVIA
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -1517,5 +1518,26 @@ const guessDecadeQuiz = new MultipleChoiceQuiz({
     &middot; Pick the decade that the event happened in<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 10 or time runs out
+  `
+});
+
+/* ============================================================
+   HISTORY — 20TH CENTURY EVENTS: MODERN INVENTIONS
+   Trivia quiz (same mechanics as Lost Worlds of the Americas): each clue
+   gives a lesser-known fact plus the inventor and year; the player types
+   the invention. Questions live in quizData/20th-century-events.json
+   (MODERN_INVENTIONS_TRIVIA) as { q, accepted, display }. To add one,
+   append another entry there (accepted = lowercase alternate names).
+   ============================================================ */
+const modernInventionsQuiz = new TriviaQuiz({
+  id: 'moderninventions',
+  questions: MODERN_INVENTIONS_TRIVIA,
+  rulesHTML: `
+    &middot; ${MODERN_INVENTIONS_TRIVIA.length} questions on important inventions of the 20th century<br>
+    &middot; Each clue gives the inventor (where there is one), the year and a lesser-known fact<br>
+    &middot; One question at a time — no clock, just recall<br>
+    &middot; Type the invention and hit enter or submit — common alternate names are accepted<br>
+    &middot; You'll see the correct answer immediately after each question<br>
+    &middot; At the end, review your full scorecard
   `
 });
