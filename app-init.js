@@ -1498,8 +1498,8 @@ const ancientAmericasQuiz = new TriviaQuiz({
    Multiple choice: a historic event is described and the player picks the
    decade (1900s–1990s) it happened in. Data lives in
    quizData/20th-century-events.json (GUESS_THE_DECADE_QUIZ). Each entry
-   carries its own distractors — the three nearest other decades — so the
-   wrong options are plausible. To add a question, append
+   has per-question distractors in the JSON, but they are no longer used:
+   every question now offers all ten decades via `fixedOptions`. To add a question, append
    { label, prompt, answer, distractors: [3] } to that array (label is the
    short name + year shown on the results screen).
    ============================================================ */
@@ -1507,13 +1507,14 @@ const guessDecadeQuiz = new MultipleChoiceQuiz({
   id: 'guessdecade',
   pairs: GUESS_THE_DECADE_QUIZ,   // [{ label, prompt, answer: "1960s", distractors: [3] }, ...]
   questionCount: 10,
-  optionCount: 4,
+  // Every question offers all ten decades, in chronological order (see .mc-grid in index.html).
+  fixedOptions: Array.from({ length: 10 }, (_, i) => `${1900 + i * 10}s`),
   duration: 8*60,
   promptLabel: "which decade did this happen in?",
   finalRollLabel: 'Full roll — the 10 events in this round',
   rulesHTML: `
     &middot; 10 historic events, picked at random from a pool of ${GUESS_THE_DECADE_QUIZ.length}, each one from the 20th century (1900&ndash;1999)<br>
-    &middot; Pick the decade the event happened in from 4 options<br>
+    &middot; Pick the decade that the event happened in<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 10 or time runs out
   `
