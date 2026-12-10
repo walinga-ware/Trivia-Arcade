@@ -723,14 +723,14 @@
   ],
   "MODERN_INVENTIONS_TRIVIA": [
     {
-      "q": "Fact: the discovery began when a stray mold contaminated petri dishes left out during a summer holiday, and it took a different team about a decade to turn it into a usable drug. (Inventor: Alexander Fleming, 1928)",
+      "q": "Inventor: Alexander Fleming\nYear invented: 1928\nHint: The discovery began when a stray mold contaminated petri dishes left out during a summer holiday, and it took a different team about a decade to turn it into a usable drug.",
       "accepted": [
         "penicillin"
       ],
       "display": "Penicillin — Alexander Fleming, 1928"
     },
     {
-      "q": "Fact: its inventor reportedly conceived the idea at age 14 while looking at the parallel rows of a plowed potato field, and the first image he transmitted was just a straight line. (Inventor: Philo Farnsworth, first image 1927)",
+      "q": "Inventor: Philo Farnsworth\nYear invented: 1927 (first image transmitted)\nHint: Its inventor reportedly conceived the idea at age 14 while looking at the parallel rows of a plowed potato field, and the first image he transmitted was just a straight line.",
       "accepted": [
         "electronic television",
         "television",
@@ -739,7 +739,7 @@
       "display": "Electronic television — Philo Farnsworth, 1927"
     },
     {
-      "q": "Fact: it was discovered when a chocolate bar melted in an engineer's pocket near radar equipment; the first foods deliberately tested were popcorn kernels and then an egg, which burst. (Inventor: Percy Spencer, 1945)",
+      "q": "Inventor: Percy Spencer\nYear invented: 1945\nHint: It was discovered when a chocolate bar melted in an engineer's pocket near radar equipment; the first foods deliberately tested were popcorn kernels and then an egg, which burst.",
       "accepted": [
         "microwave oven",
         "microwave",
@@ -748,7 +748,7 @@
       "display": "Microwave oven — Percy Spencer, 1945"
     },
     {
-      "q": "Fact: the idea came from burrs stuck to his dog's fur after an Alpine hunting trip, and its name blends two French words, velours and crochet. (Inventor: George de Mestral, idea 1941, patented 1955)",
+      "q": "Inventor: George de Mestral\nYear invented: 1941 (idea); patented 1955\nHint: The idea came from burrs stuck to his dog's fur after an Alpine hunting trip, and its name blends two French words, velours and crochet.",
       "accepted": [
         "velcro",
         "hook and loop",
@@ -757,14 +757,14 @@
       "display": "Velcro — George de Mestral, conceived 1941, patented 1955"
     },
     {
-      "q": "Fact: it was developed while trying to make a gun barrel resist erosion; the experimental samples were tossed on a scrap heap, and the inventor noticed they had not rusted. (Inventor: Harry Brearley, 1913)",
+      "q": "Inventor: Harry Brearley\nYear invented: 1913\nHint: It was developed while trying to make a gun barrel resist erosion; the experimental samples were tossed on a scrap heap, and the inventor noticed they had not rusted.",
       "accepted": [
         "stainless steel"
       ],
       "display": "Stainless steel — Harry Brearley, 1913"
     },
     {
-      "q": "Fact: the key ingredient was a failed attempt at a super-strong glue; years later a colleague used it to keep bookmarks from falling out of his church hymnal. (Inventors: Spencer Silver, adhesive 1968; Art Fry, product idea 1974)",
+      "q": "Inventor: Spencer Silver (adhesive) and Art Fry (product idea)\nYear invented: 1968 (adhesive); 1974 (product idea)\nHint: The key ingredient was a failed attempt at a super-strong glue; years later a colleague used it to keep bookmarks from falling out of his church hymnal.",
       "accepted": [
         "post-it note",
         "post it note",
@@ -778,7 +778,7 @@
       "display": "Post-it Note — Spencer Silver & Art Fry, 1968 / 1974"
     },
     {
-      "q": "Fact: its inventor sawed open a supposedly empty gas cylinder that still weighed the same and found a slippery white powder; it was soon used in seals for the Manhattan Project. (Inventor: Roy Plunkett, 1938)",
+      "q": "Inventor: Roy Plunkett\nYear invented: 1938\nHint: Its inventor sawed open a supposedly empty gas cylinder that still weighed the same and found a slippery white powder; it was soon used in seals for the Manhattan Project.",
       "accepted": [
         "teflon",
         "ptfe",
@@ -787,14 +787,14 @@
       "display": "Teflon (PTFE) — Roy Plunkett, 1938"
     },
     {
-      "q": "Fact: a chemist at DuPont nearly gave up when her polymer solution came out cloudy and watery, but she persuaded a technician to spin it anyway; by weight it is about five times stronger than steel. (Inventor: Stephanie Kwolek, 1965)",
+      "q": "Inventor: Stephanie Kwolek\nYear invented: 1965\nHint: A chemist at DuPont nearly gave up when her polymer solution came out cloudy and watery, but she persuaded a technician to spin it anyway; by weight it is about five times stronger than steel.",
       "accepted": [
         "kevlar"
       ],
       "display": "Kevlar — Stephanie Kwolek, 1965"
     },
     {
-      "q": "Fact: the first recipient, a Swedish engineer, went on to receive 26 of these devices and outlived both his surgeon and the inventor. (Inventors: Rune Elmqvist and Åke Senning, first implanted 1958)",
+      "q": "Inventor: Rune Elmqvist and Åke Senning\nYear invented: 1958 (first implanted)\nHint: The first recipient, a Swedish engineer, went on to receive 26 of these devices and outlived both his surgeon and the inventor.",
       "accepted": [
         "pacemaker",
         "cardiac pacemaker",
@@ -804,7 +804,7 @@
       "display": "Implantable pacemaker — Rune Elmqvist & Åke Senning, 1958"
     },
     {
-      "q": "Fact: the first one flew for only about 2.5 seconds and reached roughly 41 feet; the New York Times mocked its inventor in 1920 and printed a correction the week Apollo 11 flew to the Moon. (Inventor: Robert Goddard, March 1926)",
+      "q": "Inventor: Robert Goddard\nYear invented: 1926 (March)\nHint: The first one flew for only about 2.5 seconds and reached roughly 41 feet; the New York Times mocked its inventor in 1920 and printed a correction the week Apollo 11 flew to the Moon.",
       "accepted": [
         "liquid-fueled rocket",
         "liquid fuel rocket",
@@ -816,7 +816,7 @@
       "display": "Liquid-fueled rocket — Robert Goddard, 1926"
     },
     {
-      "q": "Fact: its inventor, a Hungarian journalist, got the idea from the quick-drying ink used on newspaper presses; the RAF later ordered them in bulk because they did not leak at altitude. (Inventor: László Bíró, patented 1938)",
+      "q": "Inventor: László Bíró\nYear invented: 1938 (patented)\nHint: Its inventor, a Hungarian journalist, got the idea from the quick-drying ink used on newspaper presses; the RAF later ordered them in bulk because they did not leak at altitude.",
       "accepted": [
         "ballpoint pen",
         "ballpoint",
@@ -827,7 +827,7 @@
       "display": "Ballpoint pen — László Bíró, 1938"
     },
     {
-      "q": "Fact: the first web server was a NeXT computer bearing a handwritten label telling people not to power it down, and the first site went live at CERN in 1991. (Inventor: Tim Berners-Lee, proposed 1989)",
+      "q": "Inventor: Tim Berners-Lee\nYear invented: 1989 (proposed)\nHint: The first web server was a NeXT computer bearing a handwritten label telling people not to power it down, and the first site went live at CERN in 1991.",
       "accepted": [
         "world wide web",
         "www",
@@ -838,7 +838,7 @@
       "display": "World Wide Web — Tim Berners-Lee, 1989"
     },
     {
-      "q": "Fact: the first message sent over this network, from UCLA to Stanford, was meant to be \"LOGIN\" but the system crashed after the first two letters. (Inventors: a team funded by the US Department of Defense, 1969)",
+      "q": "Inventor: A team funded by the US Department of Defense (ARPA)\nYear invented: 1969\nHint: The first message sent over this network, from UCLA to Stanford, was meant to be \"LOGIN\" but the system crashed after the first two letters.",
       "accepted": [
         "arpanet",
         "arpa net"
@@ -846,7 +846,7 @@
       "display": "ARPANET — ARPA-funded team, 1969"
     },
     {
-      "q": "Fact: it was not invented to keep people comfortable but to control humidity for a Brooklyn printing plant whose paper kept warping. (Inventor: Willis Carrier, 1902)",
+      "q": "Inventor: Willis Carrier\nYear invented: 1902\nHint: It was not invented to keep people comfortable but to control humidity for a Brooklyn printing plant whose paper kept warping.",
       "accepted": [
         "air conditioning",
         "air conditioner",
@@ -857,14 +857,14 @@
       "display": "Air conditioning — Willis Carrier, 1902"
     },
     {
-      "q": "Fact: the first fully synthetic plastic, named after its inventor, who had earlier made a fortune selling a photographic paper to Eastman Kodak for $750,000. (Inventor: Leo Baekeland, 1907)",
+      "q": "Inventor: Leo Baekeland\nYear invented: 1907\nHint: The first fully synthetic plastic, named after its inventor, who had earlier made a fortune selling a photographic paper to Eastman Kodak for $750,000.",
       "accepted": [
         "bakelite"
       ],
       "display": "Bakelite — Leo Baekeland, 1907"
     },
     {
-      "q": "Fact: its name came from a marketing slogan for a B.F. Goodrich boot; the fastener's inventor called his earlier version the \"Hookless\". (Inventor: Gideon Sundback, modern design 1913)",
+      "q": "Inventor: Gideon Sundback\nYear invented: 1913 (modern design)\nHint: Its name came from a marketing slogan for a B.F. Goodrich boot; the fastener's inventor called his earlier version the \"Hookless\".",
       "accepted": [
         "zipper",
         "zip",
