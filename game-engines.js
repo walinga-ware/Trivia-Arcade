@@ -1331,6 +1331,10 @@ class MultipleChoiceQuiz{
     // `pairs` (so a big pool of clues stays fresh across plays). Omit to ask
     // every pair, as before.
     this.questionCount = opts.questionCount || null;
+    // Optional: a fixed list of choices shown on EVERY question, in this order
+    // (not shuffled) as a compact grid — e.g. all ten decades. When set,
+    // distractors / distractorPool / optionCount are ignored.
+    this.fixedOptions = opts.fixedOptions || null;
 
     this.queue = [];
     this.roundIdx = [];     // indices into `pairs` used in the current round
@@ -1397,9 +1401,14 @@ class MultipleChoiceQuiz{
 
     // Correct answer + (optionCount-1) distinct distractors: either this
     // question's own hand-written ones, or random picks from the shared pool.
-    const candidates = (own && own.length) ? own : this.distractorPool;
-    const distractors = shuffled(candidates.filter(n => n !== answer)).slice(0, this.optionCount - 1);
-    const options = shuffled([answer, ...distractors]);
+    let options;
+    if (this.fixedOptions){
+      options = this.fixedOptions.slice();
+    } else {
+      const candidates = (own && own.length) ? own : this.distractorPool;
+      const distractors = shuffled(candidates.filter(n => n !== answer)).slice(0, this.optionCount - 1);
+      options = shuffled([answer, ...distractors]);
+    }
 
     this.el('promptValue').textContent = prompt;
     this.el('progressValue').textContent = this.queue.length;
@@ -1408,6 +1417,7 @@ class MultipleChoiceQuiz{
 
     const box = this.el('options');
     box.innerHTML = '';
+    box.classList.toggle('mc-grid', !!this.fixedOptions);
     options.forEach(name => {
       const btn = document.createElement('button');
       btn.type = 'button';

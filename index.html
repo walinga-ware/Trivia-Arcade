@@ -213,6 +213,22 @@
   .mc-option.correct{ background:var(--sage); border-color:var(--sage); color:var(--ink); }
   .mc-option.wrong:disabled{ opacity:0.55; border-color:var(--rust); color:var(--rust); text-decoration:line-through; }
   @media(max-width:600px){ .mc-options{ grid-template-columns:1fr; } }
+  /* fixed-choice grid (e.g. Guess the Decade): 5 x 2 on desktop, two chronological columns on phones */
+  .mc-options.mc-grid{ grid-template-columns:repeat(5, 1fr); gap:10px; }
+  .mc-grid .mc-option{
+    padding:18px 8px; min-height:56px; font-size:17px; font-variant-numeric:tabular-nums;
+    touch-action:manipulation;
+  }
+  @media(max-width:600px){
+    .mc-options.mc-grid{
+      grid-template-columns:1fr 1fr; grid-template-rows:repeat(5, auto); grid-auto-flow:column; gap:8px;
+    }
+    .mc-grid .mc-option{ min-height:54px; font-size:18px; padding:14px 8px; }
+  }
+  @media(hover:none){
+    .mc-grid .mc-option:hover:not(:disabled):not(.correct){ background:transparent; color:var(--brass); }
+    .mc-grid .mc-option:active:not(:disabled){ background:var(--brass); color:var(--ink); }
+  }
   ::selection{ background:var(--brass); color:var(--ink); }
 
   /* ---- trivia-specific ---- */
@@ -646,6 +662,20 @@
     </div>
     </details>
 
+    <!-- ============ 20TH CENTURY EVENTS ============ -->
+    <details class="section">
+      <summary class="section-summary"><span><span class="chevron">▸</span>20th Century Events 📰</span><span class="quiz-count">1 quiz</span></summary>
+    <div class="card-grid">
+      <div class="card">
+        <div class="tag">Multiple choice &middot; 10 random questions</div>
+        <h3>Guess the Decade ⭐</h3>
+        <div class="meta" id="guessdecade-meta">name the decade each historic event happened in</div>
+        <button class="btn-primary" onclick="showScreen('guessdecade')">Play</button>
+      </div>
+    </div>
+    </details>
+    </div>
+
     <!-- ============ ANCIENT CIVILIZATIONS ============ -->
     <details class="section">
       <summary class="section-summary"><span><span class="chevron">▸</span>Ancient Civilizations 🏛️</span><span class="quiz-count">6 quizzes</span></summary>
@@ -688,7 +718,6 @@
       </div>
     </div>
     </details>
-    </div>
     <!-- ============ /HISTORY ============ -->
 
     <!-- ============ SPORTS ============ -->
@@ -1326,10 +1355,11 @@ Promise.all([
   fetch('quizData/science.json').then(r => r.json()),
   fetch('quizData/connectors.json').then(r => r.json()),
   fetch('quizData/general-knowledge.json').then(r => r.json()),
-  fetch('quizData/national-parks.json').then(r => r.json())
+  fetch('quizData/national-parks.json').then(r => r.json()),
+  fetch('quizData/20th-century-events.json').then(r => r.json())
 ])
-  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge, nationalParks]) => {
-    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks };
+  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge, nationalParks, twentiethCentury]) => {
+    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks, ...twentiethCentury };
     const s = document.createElement('script');
     s.src = 'app-init.js';
     document.body.appendChild(s);
