@@ -873,5 +873,227 @@
       ],
       "display": "Zipper — Gideon Sundback, 1913"
     }
+  ],
+  "WW2_BATTLES_QUIZ": [
+    {
+      "label": "Dunkirk evacuation (1940)",
+      "prompt": "In late May and early June 1940, Operation Dynamo pulled Allied soldiers off the beaches of Dunkirk, helped by hundreds of civilian fishing boats and pleasure craft. About how many were evacuated?",
+      "answer": "About 338,000",
+      "distractors": [
+        "About 38,000",
+        "About 120,000",
+        "About 900,000"
+      ]
+    },
+    {
+      "label": "Chain Home radar (1940)",
+      "prompt": "During the Battle of Britain, outnumbered RAF pilots could scramble at just the right moment thanks to a coastal early-warning radar network. What was it called?",
+      "answer": "Chain Home",
+      "distractors": [
+        "Radar Wall",
+        "Home Guard Net",
+        "Watchtower Grid"
+      ]
+    },
+    {
+      "label": "Operation Barbarossa (1941)",
+      "prompt": "On 22 June 1941, Germany launched the largest invasion in history against the Soviet Union, tearing up a 1939 agreement between the two countries. Which one?",
+      "answer": "The Molotov–Ribbentrop Pact",
+      "distractors": [
+        "The Munich Agreement",
+        "The Anti-Comintern Pact",
+        "The Pact of Steel"
+      ]
+    },
+    {
+      "label": "Pearl Harbor's missing carriers (1941)",
+      "prompt": "The 7 December 1941 attack on Pearl Harbor devastated the US battleship fleet, but the Pacific Fleet's aircraft carriers escaped. Why?",
+      "answer": "None of them were in port that day",
+      "distractors": [
+        "Japan deliberately spared them",
+        "They were in dry dock for repairs",
+        "Heavy fog hid them from attackers"
+      ]
+    },
+    {
+      "label": "Doolittle Raid (1942)",
+      "prompt": "In April 1942, sixteen B-25 bombers struck Tokyo and other Japanese cities, a morale-boosting raid launched from the deck of which carrier?",
+      "answer": "USS Hornet",
+      "distractors": [
+        "USS Enterprise",
+        "USS Lexington",
+        "USS Yorktown"
+      ]
+    },
+    {
+      "label": "Battle of the Coral Sea (1942)",
+      "prompt": "The Battle of the Coral Sea in May 1942 made naval history because of how it was fought. What was unique about it?",
+      "answer": "The fleets never saw each other; aircraft did all the fighting",
+      "distractors": [
+        "It was fought entirely at night",
+        "It was the first battle to use radar-guided guns",
+        "Only submarines took part"
+      ]
+    },
+    {
+      "label": "Midway's water trick (1942)",
+      "prompt": "Before the Battle of Midway, US codebreakers suspected Japan's target 'AF' was Midway. How did they confirm it?",
+      "answer": "Midway radioed a fake report that its water supply had failed",
+      "distractors": [
+        "A captured Japanese admiral's diary",
+        "A spy's stolen copy of the invasion plan",
+        "A decoy fleet sent toward the island"
+      ]
+    },
+    {
+      "label": "Stalingrad's encircled army (1943)",
+      "prompt": "The Battle of Stalingrad, one of the deadliest in history, ended in February 1943 when a German army trapped by the Soviet counteroffensive surrendered. Which one?",
+      "answer": "Sixth Army",
+      "distractors": [
+        "Ninth Army",
+        "Eleventh Army",
+        "Afrika Korps"
+      ]
+    },
+    {
+      "label": "Siege of Leningrad concert (1942)",
+      "prompt": "In August 1942, weakened and hungry musicians in besieged Leningrad performed a brand-new symphony, broadcast by loudspeaker toward the German lines. Whose?",
+      "answer": "Dmitri Shostakovich (Symphony No. 7)",
+      "distractors": [
+        "Sergei Prokofiev",
+        "Igor Stravinsky",
+        "Sergei Rachmaninoff"
+      ]
+    },
+    {
+      "label": "Second Battle of El Alamein (1942)",
+      "prompt": "The Allied victory at El Alamein in late 1942 halted the Axis advance across North Africa toward which strategic prize?",
+      "answer": "The Suez Canal",
+      "distractors": [
+        "The Strait of Gibraltar",
+        "The Aswan Dam",
+        "The Strait of Hormuz"
+      ]
+    },
+    {
+      "label": "Battle of Kursk (1943)",
+      "prompt": "In July 1943, Germany launched its last major offensive on the Eastern Front against a bulge in the Soviet line, which Soviet intelligence had largely anticipated. What was the operation called?",
+      "answer": "Operation Citadel",
+      "distractors": [
+        "Operation Barbarossa",
+        "Operation Typhoon",
+        "Operation Blue"
+      ]
+    },
+    {
+      "label": "Battle of the Atlantic wolfpacks",
+      "prompt": "In the Battle of the Atlantic, the longest continuous campaign of the war, German U-boats hunted Allied convoys using which group tactic?",
+      "answer": "Wolfpacks",
+      "distractors": [
+        "Sea Lions",
+        "Iron Shoals",
+        "Grey Swarms"
+      ]
+    },
+    {
+      "label": "Poland and Enigma (1939)",
+      "prompt": "Months before the war began, which country's mathematicians, who had first broken the German Enigma cipher, shared their methods with Britain and France?",
+      "answer": "Poland",
+      "distractors": [
+        "The Netherlands",
+        "Czechoslovakia",
+        "Switzerland"
+      ]
+    },
+    {
+      "label": "Eisenhower's unused note (1944)",
+      "prompt": "On the eve of D-Day, General Eisenhower scribbled a note to be released if the landings failed. Whom did it blame?",
+      "answer": "Himself",
+      "distractors": [
+        "The weather forecasters",
+        "The Allied air forces",
+        "The Royal Navy"
+      ]
+    },
+    {
+      "label": "Juno Beach (1944)",
+      "prompt": "On D-Day, 6 June 1944, Allied forces landed on five Normandy beaches. Which one was assigned to the Canadians?",
+      "answer": "Juno",
+      "distractors": [
+        "Gold",
+        "Sword",
+        "Utah"
+      ]
+    },
+    {
+      "label": "Operation Fortitude (1944)",
+      "prompt": "Operation Fortitude used inflatable tanks, fake radio traffic and double agents to convince Hitler's generals that the main invasion would hit where?",
+      "answer": "Pas-de-Calais",
+      "distractors": [
+        "Brittany",
+        "Marseille",
+        "Bordeaux"
+      ]
+    },
+    {
+      "label": "Operation Market Garden (1944)",
+      "prompt": "The bold airborne gamble of September 1944, remembered in 'A Bridge Too Far,' aimed to seize bridges and open a path into Germany. At Arnhem, the final objective was a bridge over which river?",
+      "answer": "The Rhine",
+      "distractors": [
+        "The Meuse",
+        "The Scheldt",
+        "The Seine"
+      ]
+    },
+    {
+      "label": "Bastogne's reply (1944)",
+      "prompt": "Surrounded at Bastogne during the Battle of the Bulge, American commander Anthony McAuliffe answered a German surrender demand with a famous one-word reply. What was it?",
+      "answer": "\"Nuts!\"",
+      "distractors": [
+        "\"Hardly!\"",
+        "\"Negative!\"",
+        "\"Never!\""
+      ]
+    },
+    {
+      "label": "Iwo Jima flag-raising (1945)",
+      "prompt": "Joe Rosenthal's February 1945 photograph of US Marines raising a flag atop Mount Suribachi became one of the war's defining images. On which island?",
+      "answer": "Iwo Jima",
+      "distractors": [
+        "Okinawa",
+        "Saipan",
+        "Guadalcanal"
+      ]
+    },
+    {
+      "label": "Navajo code talkers",
+      "prompt": "The US Marine Corps' unbroken code in the Pacific was built on which Native American language, spoken by its code talkers?",
+      "answer": "Navajo",
+      "distractors": [
+        "Choctaw",
+        "Cherokee",
+        "Inuktitut"
+      ]
+    },
+    {
+      "label": "Why Victory Day is May 9",
+      "prompt": "Germany's surrender was signed late on 8 May 1945, yet Russia and several other countries mark Victory Day on 9 May. Why?",
+      "answer": "It was already 9 May in Moscow when the signing took place",
+      "distractors": [
+        "It is the day Soviet troops raised the flag over the Reichstag",
+        "It is the day Allied and Soviet forces met on the Elbe",
+        "It is the date Stalin declared the war won"
+      ]
+    },
+    {
+      "label": "Surrender in Tokyo Bay (1945)",
+      "prompt": "On 2 September 1945, Japan signed its formal surrender aboard the battleship USS Missouri, anchored in which body of water?",
+      "answer": "Tokyo Bay",
+      "distractors": [
+        "Manila Bay",
+        "Pearl Harbor",
+        "Subic Bay"
+      ]
+    }
   ]
 }
