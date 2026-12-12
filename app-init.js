@@ -91,7 +91,8 @@ const {
   ANCIENT_WONDERS,
   GUESS_THE_DECADE_QUIZ,
   MODERN_INVENTIONS_TRIVIA,
-  WW2_BATTLES_QUIZ
+  WW2_BATTLES_QUIZ,
+  NYC_TALLEST_BUILDINGS
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -1566,5 +1567,40 @@ const modernInventionsQuiz = new TriviaQuiz({
     &middot; Type the invention and hit enter or submit — common alternate names are accepted<br>
     &middot; You'll see the correct answer immediately after each question<br>
     &middot; At the end, review your full scorecard
+  `
+});
+
+/* ============================================================
+   SKYSCRAPERS — TALLEST BUILDINGS IN NYC
+   Free recall: name the 10 tallest buildings in New York City, in any
+   order. Ranked by architectural height (spires count, antennas don't),
+   completed buildings only. Data lives in quizData/skyscrapers.json
+   (NYC_TALLEST_BUILDINGS), already ordered tallest -> shortest, as
+   { name, heightFt, year, aliases }. To update the ranking (e.g. when a
+   new supertall opens), edit that array and the "10 items" tag on the
+   home-page card; the rules and score total follow the array length.
+   ============================================================ */
+const NYC_TALLEST_NAMES = NYC_TALLEST_BUILDINGS.map(b => b.name);
+const NYC_TALLEST_INFO = Object.fromEntries(NYC_TALLEST_BUILDINGS.map(b => [b.name, b]));
+const NYC_TALLEST_LOOKUP = {};
+NYC_TALLEST_BUILDINGS.forEach(b => {
+  NYC_TALLEST_LOOKUP[normalize(b.name)] = b.name;
+  (b.aliases || []).forEach(al => { NYC_TALLEST_LOOKUP[normalize(al)] = b.name; });
+});
+
+const nycTallestGame = new FreeRecallGame({
+  id: 'nyctallest',
+  title: 'Tallest Buildings in NYC',
+  items: NYC_TALLEST_NAMES,
+  lookup: NYC_TALLEST_LOOKUP,
+  duration: 5*60,
+  preserveOrder: true,           // keep results sorted tallest -> shortest
+  itemDetail: name => `${NYC_TALLEST_INFO[name].heightFt.toLocaleString('en-US')} ft &middot; ${NYC_TALLEST_INFO[name].year}`,
+  finalTitle: `Full ranking — the ${NYC_TALLEST_NAMES.length} tallest buildings in NYC, tallest first`,
+  rulesHTML: `
+    &middot; Name the ${NYC_TALLEST_NAMES.length} tallest completed buildings in New York City — any order<br>
+    &middot; Ranked by architectural height: spires count, antennas don't<br>
+    &middot; Street addresses and common nicknames are accepted (e.g. 432 Park Avenue, Steinway Tower)<br>
+    &middot; When time expires, the full ranking is revealed with each building's height and year completed
   `
 });
