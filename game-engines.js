@@ -871,6 +871,7 @@ class PresidentsRecallGame{
     this.finalTitle = opts.finalTitle;
     this.peopleLabel = opts.peopleLabel || 'presidents';
     this.termLabel = opts.termLabel || 'terms';   // noun for the second count in the results line
+    this.flags = opts.flags || null;          // optional { name: flagcdn code } — shown beside names in the results list
 
     this.guessed = new Set();
     this.timeLeft = this.duration;
@@ -993,7 +994,11 @@ class PresidentsRecallGame{
 
     this.el('finalGrid').innerHTML = this.terms.map(([name, years]) => {
       const hit = this.guessed.has(name);
-      return `<div class="item ${hit ? 'hit' : 'miss'}"><span>${name} <span style="color:var(--paper-dim);">(${years})</span></span><span>${hit ? '✓' : '—'}</span></div>`;
+      const code = this.flags && this.flags[name];
+      const flag = code
+        ? `<img class="flag-thumb champ-flag" src="https://flagcdn.com/w40/${code}.png" srcset="https://flagcdn.com/w80/${code}.png 2x" alt="" loading="lazy"> `
+        : '';
+      return `<div class="item ${hit ? 'hit' : 'miss'}"><span>${flag}${name} <span style="color:var(--paper-dim);">(${years})</span></span><span>${hit ? '✓' : '—'}</span></div>`;
     }).join('');
   }
 

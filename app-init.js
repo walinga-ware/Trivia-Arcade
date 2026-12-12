@@ -62,6 +62,7 @@ const {
   NHL_BONUS_TEAMS,
   MLB_BONUS_TEAMS,
   CHESS_CHAMPION_TERMS,
+  CHESS_CHAMPION_FLAGS,
   CHESS_CHAMPION_ALIASES,
   CHESS_RECORDS_QUIZ,
   FAMOUS_CHESS_GAMES,
@@ -438,7 +439,8 @@ const nflGame = new FreeRecallGame({
    monarchs. Lineage of the undisputed/classical World Champion from
    Steinitz (1886) to the present. Alekhine (two reigns) and Botvinnik
    (three reigns) appear once per reign but only need to be guessed once.
-   Data lives in sports.json (CHESS_CHAMPION_TERMS / _ALIASES). When a new
+   Data lives in sports.json (CHESS_CHAMPION_TERMS / _ALIASES / _FLAGS —
+   flags are flagcdn codes for each champion's FIDE federation; add one per new name). When a new
    champion is crowned, append a [name, "YEAR–present"] term, close the
    previous term's years, and add aliases — nothing else to edit
    (also update the term counts in the rules text and index.html card).
@@ -452,6 +454,7 @@ const chessChampionsGame = new PresidentsRecallGame({
   id: 'chesschampions',
   title: 'Chess World Champions',
   terms: CHESS_CHAMPION_TERMS,
+  flags: CHESS_CHAMPION_FLAGS,
   lookup: CHESS_CHAMPION_LOOKUP,
   duration: 6*60,
   peopleLabel: 'champions',
