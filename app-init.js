@@ -89,7 +89,8 @@ const {
   ANCIENT_AMERICAS_TRIVIA,
   ANCIENT_WONDERS,
   GUESS_THE_DECADE_QUIZ,
-  MODERN_INVENTIONS_TRIVIA
+  MODERN_INVENTIONS_TRIVIA,
+  WHICH_CAME_FIRST_QUIZ
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -1539,5 +1540,32 @@ const modernInventionsQuiz = new TriviaQuiz({
     &middot; Type the invention and hit enter or submit — common alternate names are accepted<br>
     &middot; You'll see the correct answer immediately after each question<br>
     &middot; At the end, review your full scorecard
+  `
+});
+
+/* ============================================================
+   HISTORY — 20TH CENTURY EVENTS: WHICH CAME FIRST?
+   Multiple choice: two historic events are shown and the player picks the
+   one that happened earlier. Data lives in quizData/20th-century-events.json
+   (WHICH_CAME_FIRST_QUIZ). Each entry is
+   { label, prompt, answer, distractors: [1] }: prompt is "Event A  vs.  Event B",
+   answer is the earlier event's name, distractors holds the later event, and
+   label (both events with their years) is what the results screen shows.
+   Every pair is at least two years apart, so there is never a tie. To add a
+   question, append another entry to that array.
+   ============================================================ */
+const whichCameFirstQuiz = new MultipleChoiceQuiz({
+  id: 'whichcamefirst',
+  pairs: WHICH_CAME_FIRST_QUIZ,
+  questionCount: 10,
+  optionCount: 2,
+  duration: 5*60,
+  promptLabel: "which of these happened first?",
+  finalRollLabel: 'Full roll — the 10 pairs in this round (the earlier event is shown on the right)',
+  rulesHTML: `
+    &middot; 10 pairs of historic events, picked at random from a pool of ${WHICH_CAME_FIRST_QUIZ.length}, all from the 20th century (1900&ndash;1999)<br>
+    &middot; Pick the event that happened earlier<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 10 or time runs out
   `
 });
