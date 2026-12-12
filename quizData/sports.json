@@ -945,9 +945,34 @@
     ],
     [
       "Gukesh Dommaraju",
-      "2024–present"
+      "2024–2026"
+    ],
+    [
+      "Javokhir Sindarov",
+      "2026–present"
     ]
   ],
+  "CHESS_CHAMPION_FLAGS": {
+    "Wilhelm Steinitz": "us",
+    "Emanuel Lasker": "de",
+    "José Raúl Capablanca": "cu",
+    "Alexander Alekhine": "fr",
+    "Max Euwe": "nl",
+    "Mikhail Botvinnik": "ru",
+    "Vasily Smyslov": "ru",
+    "Mikhail Tal": "lv",
+    "Tigran Petrosian": "am",
+    "Boris Spassky": "ru",
+    "Bobby Fischer": "us",
+    "Anatoly Karpov": "ru",
+    "Garry Kasparov": "ru",
+    "Vladimir Kramnik": "ru",
+    "Viswanathan Anand": "in",
+    "Magnus Carlsen": "no",
+    "Ding Liren": "cn",
+    "Gukesh Dommaraju": "in",
+    "Javokhir Sindarov": "uz"
+  },
   "CHESS_CHAMPION_ALIASES": {
     "steinitz": [
       "Wilhelm Steinitz"
@@ -1062,6 +1087,18 @@
     ],
     "d gukesh": [
       "Gukesh Dommaraju"
+    ],
+    "sindarov": [
+      "Javokhir Sindarov"
+    ],
+    "javokhir": [
+      "Javokhir Sindarov"
+    ],
+    "javokhir sindarov": [
+      "Javokhir Sindarov"
+    ],
+    "j sindarov": [
+      "Javokhir Sindarov"
     ]
   },
   "CHESS_RECORDS_QUIZ": [
