@@ -873,5 +873,551 @@
       ],
       "display": "Zipper — Gideon Sundback, 1913"
     }
+  ],
+  "WHICH_CAME_FIRST_QUIZ": [
+    {
+      "label": "Wright brothers' first flight (1903) vs. Sinking of the Titanic (1912)",
+      "prompt": "Wright brothers' first flight  vs.  Sinking of the Titanic",
+      "answer": "Wright brothers' first flight",
+      "distractors": [
+        "Sinking of the Titanic"
+      ]
+    },
+    {
+      "label": "Panama Canal opens (1914) vs. Sinking of the Titanic (1912)",
+      "prompt": "Panama Canal opens  vs.  Sinking of the Titanic",
+      "answer": "Sinking of the Titanic",
+      "distractors": [
+        "Panama Canal opens"
+      ]
+    },
+    {
+      "label": "Sinking of the Titanic (1912) vs. Russian Revolution (Bolsheviks seize power) (1917)",
+      "prompt": "Sinking of the Titanic  vs.  Russian Revolution (Bolsheviks seize power)",
+      "answer": "Sinking of the Titanic",
+      "distractors": [
+        "Russian Revolution (Bolsheviks seize power)"
+      ]
+    },
+    {
+      "label": "Lindbergh's solo flight across the Atlantic (1927) vs. U.S. women win the vote (19th Amendment) (1920)",
+      "prompt": "Lindbergh's solo flight across the Atlantic  vs.  U.S. women win the vote (19th Amendment)",
+      "answer": "U.S. women win the vote (19th Amendment)",
+      "distractors": [
+        "Lindbergh's solo flight across the Atlantic"
+      ]
+    },
+    {
+      "label": "Tutankhamun's tomb discovered (1922) vs. Wall Street Crash (1929)",
+      "prompt": "Tutankhamun's tomb discovered  vs.  Wall Street Crash",
+      "answer": "Tutankhamun's tomb discovered",
+      "distractors": [
+        "Wall Street Crash"
+      ]
+    },
+    {
+      "label": "Discovery of insulin (1921) vs. Discovery of penicillin (1928)",
+      "prompt": "Discovery of insulin  vs.  Discovery of penicillin",
+      "answer": "Discovery of insulin",
+      "distractors": [
+        "Discovery of penicillin"
+      ]
+    },
+    {
+      "label": "Empire State Building opens (1931) vs. The Jazz Singer, the first feature-length \"talkie\" (1927)",
+      "prompt": "Empire State Building opens  vs.  The Jazz Singer, the first feature-length \"talkie\"",
+      "answer": "The Jazz Singer, the first feature-length \"talkie\"",
+      "distractors": [
+        "Empire State Building opens"
+      ]
+    },
+    {
+      "label": "Gandhi's Salt March (1930) vs. Hitler becomes German Chancellor (1933)",
+      "prompt": "Gandhi's Salt March  vs.  Hitler becomes German Chancellor",
+      "answer": "Gandhi's Salt March",
+      "distractors": [
+        "Hitler becomes German Chancellor"
+      ]
+    },
+    {
+      "label": "Discovery of Pluto (1930) vs. Hindenburg disaster (1937)",
+      "prompt": "Discovery of Pluto  vs.  Hindenburg disaster",
+      "answer": "Discovery of Pluto",
+      "distractors": [
+        "Hindenburg disaster"
+      ]
+    },
+    {
+      "label": "Spanish Civil War begins (1936) vs. Kristallnacht (1938)",
+      "prompt": "Spanish Civil War begins  vs.  Kristallnacht",
+      "answer": "Spanish Civil War begins",
+      "distractors": [
+        "Kristallnacht"
+      ]
+    },
+    {
+      "label": "Attack on Pearl Harbor (1941) vs. Germany invades Poland (1939)",
+      "prompt": "Attack on Pearl Harbor  vs.  Germany invades Poland",
+      "answer": "Germany invades Poland",
+      "distractors": [
+        "Attack on Pearl Harbor"
+      ]
+    },
+    {
+      "label": "State of Israel founded (1948) vs. D-Day landings (1944)",
+      "prompt": "State of Israel founded  vs.  D-Day landings",
+      "answer": "D-Day landings",
+      "distractors": [
+        "State of Israel founded"
+      ]
+    },
+    {
+      "label": "India gains independence (1947) vs. Atomic bomb dropped on Hiroshima (1945)",
+      "prompt": "India gains independence  vs.  Atomic bomb dropped on Hiroshima",
+      "answer": "Atomic bomb dropped on Hiroshima",
+      "distractors": [
+        "India gains independence"
+      ]
+    },
+    {
+      "label": "Invention of the transistor (1947) vs. NATO founded (1949)",
+      "prompt": "Invention of the transistor  vs.  NATO founded",
+      "answer": "Invention of the transistor",
+      "distractors": [
+        "NATO founded"
+      ]
+    },
+    {
+      "label": "People's Republic of China proclaimed (1949) vs. Death of Joseph Stalin (1953)",
+      "prompt": "People's Republic of China proclaimed  vs.  Death of Joseph Stalin",
+      "answer": "People's Republic of China proclaimed",
+      "distractors": [
+        "Death of Joseph Stalin"
+      ]
+    },
+    {
+      "label": "Sputnik 1 launched (1957) vs. DNA double helix structure described (1953)",
+      "prompt": "Sputnik 1 launched  vs.  DNA double helix structure described",
+      "answer": "DNA double helix structure described",
+      "distractors": [
+        "Sputnik 1 launched"
+      ]
+    },
+    {
+      "label": "First ascent of Mount Everest (1953) vs. Salk polio vaccine declared safe (1955)",
+      "prompt": "First ascent of Mount Everest  vs.  Salk polio vaccine declared safe",
+      "answer": "First ascent of Mount Everest",
+      "distractors": [
+        "Salk polio vaccine declared safe"
+      ]
+    },
+    {
+      "label": "Montgomery bus boycott begins (1955) vs. Fidel Castro takes power in Cuba (1959)",
+      "prompt": "Montgomery bus boycott begins  vs.  Fidel Castro takes power in Cuba",
+      "answer": "Montgomery bus boycott begins",
+      "distractors": [
+        "Fidel Castro takes power in Cuba"
+      ]
+    },
+    {
+      "label": "Sputnik 1 launched (1957) vs. Yuri Gagarin orbits Earth (1961)",
+      "prompt": "Sputnik 1 launched  vs.  Yuri Gagarin orbits Earth",
+      "answer": "Sputnik 1 launched",
+      "distractors": [
+        "Yuri Gagarin orbits Earth"
+      ]
+    },
+    {
+      "label": "Berlin Wall built (1961) vs. Assassination of John F. Kennedy (1963)",
+      "prompt": "Berlin Wall built  vs.  Assassination of John F. Kennedy",
+      "answer": "Berlin Wall built",
+      "distractors": [
+        "Assassination of John F. Kennedy"
+      ]
+    },
+    {
+      "label": "China's Cultural Revolution begins (1966) vs. The Beatles on The Ed Sullivan Show (1964)",
+      "prompt": "China's Cultural Revolution begins  vs.  The Beatles on The Ed Sullivan Show",
+      "answer": "The Beatles on The Ed Sullivan Show",
+      "distractors": [
+        "China's Cultural Revolution begins"
+      ]
+    },
+    {
+      "label": "Apollo 11 Moon landing (1969) vs. First human heart transplant (1967)",
+      "prompt": "Apollo 11 Moon landing  vs.  First human heart transplant",
+      "answer": "First human heart transplant",
+      "distractors": [
+        "Apollo 11 Moon landing"
+      ]
+    },
+    {
+      "label": "Apollo 11 Moon landing (1969) vs. Watergate break-in (1972)",
+      "prompt": "Apollo 11 Moon landing  vs.  Watergate break-in",
+      "answer": "Apollo 11 Moon landing",
+      "distractors": [
+        "Watergate break-in"
+      ]
+    },
+    {
+      "label": "Roe v. Wade decided (1973) vs. Stonewall riots (1969)",
+      "prompt": "Roe v. Wade decided  vs.  Stonewall riots",
+      "answer": "Stonewall riots",
+      "distractors": [
+        "Roe v. Wade decided"
+      ]
+    },
+    {
+      "label": "Nixon resigns (1974) vs. Munich Olympics attack (1972)",
+      "prompt": "Nixon resigns  vs.  Munich Olympics attack",
+      "answer": "Munich Olympics attack",
+      "distractors": [
+        "Nixon resigns"
+      ]
+    },
+    {
+      "label": "Star Wars released (1977) vs. Fall of Saigon (1975)",
+      "prompt": "Star Wars released  vs.  Fall of Saigon",
+      "answer": "Fall of Saigon",
+      "distractors": [
+        "Star Wars released"
+      ]
+    },
+    {
+      "label": "MTV launches (1981) vs. First \"test-tube baby\" is born (1978)",
+      "prompt": "MTV launches  vs.  First \"test-tube baby\" is born",
+      "answer": "First \"test-tube baby\" is born",
+      "distractors": [
+        "MTV launches"
+      ]
+    },
+    {
+      "label": "Falklands War (1982) vs. Soviet invasion of Afghanistan (1979)",
+      "prompt": "Falklands War  vs.  Soviet invasion of Afghanistan",
+      "answer": "Soviet invasion of Afghanistan",
+      "distractors": [
+        "Falklands War"
+      ]
+    },
+    {
+      "label": "Fall of the Berlin Wall (1989) vs. Live Aid concerts (1985)",
+      "prompt": "Fall of the Berlin Wall  vs.  Live Aid concerts",
+      "answer": "Live Aid concerts",
+      "distractors": [
+        "Fall of the Berlin Wall"
+      ]
+    },
+    {
+      "label": "Challenger disaster (1986) vs. Tiananmen Square protests (1989)",
+      "prompt": "Challenger disaster  vs.  Tiananmen Square protests",
+      "answer": "Challenger disaster",
+      "distractors": [
+        "Tiananmen Square protests"
+      ]
+    },
+    {
+      "label": "Nelson Mandela released from prison (1990) vs. Oslo Accords signed (1993)",
+      "prompt": "Nelson Mandela released from prison  vs.  Oslo Accords signed",
+      "answer": "Nelson Mandela released from prison",
+      "distractors": [
+        "Oslo Accords signed"
+      ]
+    },
+    {
+      "label": "Hubble Space Telescope launched (1990) vs. South Africa's first multiracial election (1994)",
+      "prompt": "Hubble Space Telescope launched  vs.  South Africa's first multiracial election",
+      "answer": "Hubble Space Telescope launched",
+      "distractors": [
+        "South Africa's first multiracial election"
+      ]
+    },
+    {
+      "label": "Dolly the sheep announced to the world (1997) vs. Oklahoma City bombing (1995)",
+      "prompt": "Dolly the sheep announced to the world  vs.  Oklahoma City bombing",
+      "answer": "Oklahoma City bombing",
+      "distractors": [
+        "Dolly the sheep announced to the world"
+      ]
+    },
+    {
+      "label": "Death of Princess Diana (1997) vs. Euro currency launched (1999)",
+      "prompt": "Death of Princess Diana  vs.  Euro currency launched",
+      "answer": "Death of Princess Diana",
+      "distractors": [
+        "Euro currency launched"
+      ]
+    },
+    {
+      "label": "The Beatles on The Ed Sullivan Show (1964) vs. Cuban Missile Crisis (1962)",
+      "prompt": "The Beatles on The Ed Sullivan Show  vs.  Cuban Missile Crisis",
+      "answer": "Cuban Missile Crisis",
+      "distractors": [
+        "The Beatles on The Ed Sullivan Show"
+      ]
+    },
+    {
+      "label": "Assassination of Martin Luther King Jr. (1968) vs. Assassination of John F. Kennedy (1963)",
+      "prompt": "Assassination of Martin Luther King Jr.  vs.  Assassination of John F. Kennedy",
+      "answer": "Assassination of John F. Kennedy",
+      "distractors": [
+        "Assassination of Martin Luther King Jr."
+      ]
+    },
+    {
+      "label": "Wright brothers' first flight (1903) vs. Panama Canal opens (1914)",
+      "prompt": "Wright brothers' first flight  vs.  Panama Canal opens",
+      "answer": "Wright brothers' first flight",
+      "distractors": [
+        "Panama Canal opens"
+      ]
+    },
+    {
+      "label": "Lindbergh's solo flight across the Atlantic (1927) vs. Wall Street Crash (1929)",
+      "prompt": "Lindbergh's solo flight across the Atlantic  vs.  Wall Street Crash",
+      "answer": "Lindbergh's solo flight across the Atlantic",
+      "distractors": [
+        "Wall Street Crash"
+      ]
+    },
+    {
+      "label": "Hindenburg disaster (1937) vs. Germany invades Poland (1939)",
+      "prompt": "Hindenburg disaster  vs.  Germany invades Poland",
+      "answer": "Hindenburg disaster",
+      "distractors": [
+        "Germany invades Poland"
+      ]
+    },
+    {
+      "label": "NATO founded (1949) vs. DNA double helix structure described (1953)",
+      "prompt": "NATO founded  vs.  DNA double helix structure described",
+      "answer": "NATO founded",
+      "distractors": [
+        "DNA double helix structure described"
+      ]
+    },
+    {
+      "label": "Berlin Wall built (1961) vs. Fidel Castro takes power in Cuba (1959)",
+      "prompt": "Berlin Wall built  vs.  Fidel Castro takes power in Cuba",
+      "answer": "Fidel Castro takes power in Cuba",
+      "distractors": [
+        "Berlin Wall built"
+      ]
+    },
+    {
+      "label": "Fidel Castro takes power in Cuba (1959) vs. Suez Crisis (1956)",
+      "prompt": "Fidel Castro takes power in Cuba  vs.  Suez Crisis",
+      "answer": "Suez Crisis",
+      "distractors": [
+        "Fidel Castro takes power in Cuba"
+      ]
+    },
+    {
+      "label": "Assassination of Martin Luther King Jr. (1968) vs. China's Cultural Revolution begins (1966)",
+      "prompt": "Assassination of Martin Luther King Jr.  vs.  China's Cultural Revolution begins",
+      "answer": "China's Cultural Revolution begins",
+      "distractors": [
+        "Assassination of Martin Luther King Jr."
+      ]
+    },
+    {
+      "label": "Stonewall riots (1969) vs. Nixon resigns (1974)",
+      "prompt": "Stonewall riots  vs.  Nixon resigns",
+      "answer": "Stonewall riots",
+      "distractors": [
+        "Nixon resigns"
+      ]
+    },
+    {
+      "label": "Roe v. Wade decided (1973) vs. Fall of Saigon (1975)",
+      "prompt": "Roe v. Wade decided  vs.  Fall of Saigon",
+      "answer": "Roe v. Wade decided",
+      "distractors": [
+        "Fall of Saigon"
+      ]
+    },
+    {
+      "label": "Challenger disaster (1986) vs. Soviet invasion of Afghanistan (1979)",
+      "prompt": "Challenger disaster  vs.  Soviet invasion of Afghanistan",
+      "answer": "Soviet invasion of Afghanistan",
+      "distractors": [
+        "Challenger disaster"
+      ]
+    },
+    {
+      "label": "MTV launches (1981) vs. Live Aid concerts (1985)",
+      "prompt": "MTV launches  vs.  Live Aid concerts",
+      "answer": "MTV launches",
+      "distractors": [
+        "Live Aid concerts"
+      ]
+    },
+    {
+      "label": "Fall of the Berlin Wall (1989) vs. Falklands War (1982)",
+      "prompt": "Fall of the Berlin Wall  vs.  Falklands War",
+      "answer": "Falklands War",
+      "distractors": [
+        "Fall of the Berlin Wall"
+      ]
+    },
+    {
+      "label": "Chernobyl disaster (1986) vs. Nelson Mandela released from prison (1990)",
+      "prompt": "Chernobyl disaster  vs.  Nelson Mandela released from prison",
+      "answer": "Chernobyl disaster",
+      "distractors": [
+        "Nelson Mandela released from prison"
+      ]
+    },
+    {
+      "label": "Tiananmen Square protests (1989) vs. Dissolution of the Soviet Union (1991)",
+      "prompt": "Tiananmen Square protests  vs.  Dissolution of the Soviet Union",
+      "answer": "Tiananmen Square protests",
+      "distractors": [
+        "Dissolution of the Soviet Union"
+      ]
+    },
+    {
+      "label": "Oklahoma City bombing (1995) vs. Oslo Accords signed (1993)",
+      "prompt": "Oklahoma City bombing  vs.  Oslo Accords signed",
+      "answer": "Oslo Accords signed",
+      "distractors": [
+        "Oklahoma City bombing"
+      ]
+    },
+    {
+      "label": "Death of Princess Diana (1997) vs. South Africa's first multiracial election (1994)",
+      "prompt": "Death of Princess Diana  vs.  South Africa's first multiracial election",
+      "answer": "South Africa's first multiracial election",
+      "distractors": [
+        "Death of Princess Diana"
+      ]
+    },
+    {
+      "label": "Empire State Building opens (1931) vs. Spanish Civil War begins (1936)",
+      "prompt": "Empire State Building opens  vs.  Spanish Civil War begins",
+      "answer": "Empire State Building opens",
+      "distractors": [
+        "Spanish Civil War begins"
+      ]
+    },
+    {
+      "label": "Gandhi's Salt March (1930) vs. Discovery of penicillin (1928)",
+      "prompt": "Gandhi's Salt March  vs.  Discovery of penicillin",
+      "answer": "Discovery of penicillin",
+      "distractors": [
+        "Gandhi's Salt March"
+      ]
+    },
+    {
+      "label": "Kristallnacht (1938) vs. Attack on Pearl Harbor (1941)",
+      "prompt": "Kristallnacht  vs.  Attack on Pearl Harbor",
+      "answer": "Kristallnacht",
+      "distractors": [
+        "Attack on Pearl Harbor"
+      ]
+    },
+    {
+      "label": "U.S. women win the vote (19th Amendment) (1920) vs. World War I armistice (1918)",
+      "prompt": "U.S. women win the vote (19th Amendment)  vs.  World War I armistice",
+      "answer": "World War I armistice",
+      "distractors": [
+        "U.S. women win the vote (19th Amendment)"
+      ]
+    },
+    {
+      "label": "Russian Revolution (Bolsheviks seize power) (1917) vs. Panama Canal opens (1914)",
+      "prompt": "Russian Revolution (Bolsheviks seize power)  vs.  Panama Canal opens",
+      "answer": "Panama Canal opens",
+      "distractors": [
+        "Russian Revolution (Bolsheviks seize power)"
+      ]
+    },
+    {
+      "label": "Tutankhamun's tomb discovered (1922) vs. Lindbergh's solo flight across the Atlantic (1927)",
+      "prompt": "Tutankhamun's tomb discovered  vs.  Lindbergh's solo flight across the Atlantic",
+      "answer": "Tutankhamun's tomb discovered",
+      "distractors": [
+        "Lindbergh's solo flight across the Atlantic"
+      ]
+    },
+    {
+      "label": "Atomic bomb dropped on Hiroshima (1945) vs. People's Republic of China proclaimed (1949)",
+      "prompt": "Atomic bomb dropped on Hiroshima  vs.  People's Republic of China proclaimed",
+      "answer": "Atomic bomb dropped on Hiroshima",
+      "distractors": [
+        "People's Republic of China proclaimed"
+      ]
+    },
+    {
+      "label": "Yuri Gagarin orbits Earth (1961) vs. Salk polio vaccine declared safe (1955)",
+      "prompt": "Yuri Gagarin orbits Earth  vs.  Salk polio vaccine declared safe",
+      "answer": "Salk polio vaccine declared safe",
+      "distractors": [
+        "Yuri Gagarin orbits Earth"
+      ]
+    },
+    {
+      "label": "Suez Crisis (1956) vs. Brown v. Board of Education ruling (1954)",
+      "prompt": "Suez Crisis  vs.  Brown v. Board of Education ruling",
+      "answer": "Brown v. Board of Education ruling",
+      "distractors": [
+        "Suez Crisis"
+      ]
+    },
+    {
+      "label": "Stonewall riots (1969) vs. U.S. Civil Rights Act signed (1964)",
+      "prompt": "Stonewall riots  vs.  U.S. Civil Rights Act signed",
+      "answer": "U.S. Civil Rights Act signed",
+      "distractors": [
+        "Stonewall riots"
+      ]
+    },
+    {
+      "label": "Assassination of Martin Luther King Jr. (1968) vs. Munich Olympics attack (1972)",
+      "prompt": "Assassination of Martin Luther King Jr.  vs.  Munich Olympics attack",
+      "answer": "Assassination of Martin Luther King Jr.",
+      "distractors": [
+        "Munich Olympics attack"
+      ]
+    },
+    {
+      "label": "Star Wars released (1977) vs. Soviet invasion of Afghanistan (1979)",
+      "prompt": "Star Wars released  vs.  Soviet invasion of Afghanistan",
+      "answer": "Star Wars released",
+      "distractors": [
+        "Soviet invasion of Afghanistan"
+      ]
+    },
+    {
+      "label": "Euro currency launched (1999) vs. Dolly the sheep announced to the world (1997)",
+      "prompt": "Euro currency launched  vs.  Dolly the sheep announced to the world",
+      "answer": "Dolly the sheep announced to the world",
+      "distractors": [
+        "Euro currency launched"
+      ]
+    },
+    {
+      "label": "Tutankhamun's tomb discovered (1922) vs. Russian Revolution (Bolsheviks seize power) (1917)",
+      "prompt": "Tutankhamun's tomb discovered  vs.  Russian Revolution (Bolsheviks seize power)",
+      "answer": "Russian Revolution (Bolsheviks seize power)",
+      "distractors": [
+        "Tutankhamun's tomb discovered"
+      ]
+    },
+    {
+      "label": "Hitler becomes German Chancellor (1933) vs. Wall Street Crash (1929)",
+      "prompt": "Hitler becomes German Chancellor  vs.  Wall Street Crash",
+      "answer": "Wall Street Crash",
+      "distractors": [
+        "Hitler becomes German Chancellor"
+      ]
+    },
+    {
+      "label": "Atomic bomb dropped on Hiroshima (1945) vs. Attack on Pearl Harbor (1941)",
+      "prompt": "Atomic bomb dropped on Hiroshima  vs.  Attack on Pearl Harbor",
+      "answer": "Attack on Pearl Harbor",
+      "distractors": [
+        "Atomic bomb dropped on Hiroshima"
+      ]
+    }
   ]
 }
