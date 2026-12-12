@@ -89,7 +89,8 @@ const {
   ANCIENT_AMERICAS_TRIVIA,
   ANCIENT_WONDERS,
   GUESS_THE_DECADE_QUIZ,
-  MODERN_INVENTIONS_TRIVIA
+  MODERN_INVENTIONS_TRIVIA,
+  WW2_BATTLES_QUIZ
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -1516,6 +1517,29 @@ const guessDecadeQuiz = new MultipleChoiceQuiz({
   rulesHTML: `
     &middot; 10 historic events, picked at random from a pool of ${GUESS_THE_DECADE_QUIZ.length}, each one from the 20th century (1900&ndash;1999)<br>
     &middot; Pick the decade that the event happened in<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 10 or time runs out
+  `
+});
+
+/* ============================================================
+   HISTORY — 20TH CENTURY EVENTS: WORLD WAR II BATTLES & EVENTS
+   Multiple choice (same mechanics as Ancient Egypt): each question has its
+   own hand-written distractors. Data lives in
+   quizData/20th-century-events.json (WW2_BATTLES_QUIZ). To add a question,
+   append { label, prompt, answer, distractors: [3] } to that array.
+   ============================================================ */
+const ww2BattlesQuiz = new MultipleChoiceQuiz({
+  id: 'ww2battles',
+  pairs: WW2_BATTLES_QUIZ,   // [{ label, prompt, answer, distractors: [3] }, ...]
+  questionCount: 10,
+  optionCount: 4,
+  duration: 10*60,
+  promptLabel: "world war ii — what's the answer?",
+  finalRollLabel: 'Full roll — the 10 questions in this round',
+  rulesHTML: `
+    &middot; 10 questions per round, drawn from a pool of ${WW2_BATTLES_QUIZ.length}<br>
+    &middot; Questions cover important battles, turning points and lesser-known stories of World War II<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 10 or time runs out
   `
