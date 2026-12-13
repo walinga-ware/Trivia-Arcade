@@ -1600,7 +1600,7 @@ const nycTallestGame = new FreeRecallGame({
   rulesHTML: `
     &middot; Name the ${NYC_TALLEST_NAMES.length} tallest completed buildings in New York City — any order<br>
     &middot; Ranked by architectural height: spires count, antennas don't<br>
-    &middot; Street addresses and common nicknames are accepted (e.g. 432 Park Avenue, Steinway Tower)<br>
+    &middot; Street addresses and common nicknames are accepted<br>
     &middot; When time expires, the full ranking is revealed with each building's height and year completed
   `
 });
