@@ -1,0 +1,24 @@
+{
+  "NYC_TALLEST_BUILDINGS": [
+    { "name": "One World Trade Center", "heightFt": 1776, "year": 2014,
+      "aliases": ["One World Trade", "1 World Trade Center", "1 World Trade", "One WTC", "1 WTC", "WTC 1", "Freedom Tower"] },
+    { "name": "Central Park Tower", "heightFt": 1550, "year": 2020,
+      "aliases": ["Nordstrom Tower"] },
+    { "name": "111 West 57th Street", "heightFt": 1428, "year": 2021,
+      "aliases": ["111 W 57th Street", "111 W 57th", "111 West 57th", "Steinway Tower", "Steinway Building"] },
+    { "name": "One Vanderbilt", "heightFt": 1401, "year": 2020,
+      "aliases": ["1 Vanderbilt", "One Vanderbilt Tower", "One Vanderbilt Avenue"] },
+    { "name": "432 Park Avenue", "heightFt": 1396, "year": 2015,
+      "aliases": ["432 Park", "432 Park Ave"] },
+    { "name": "270 Park Avenue", "heightFt": 1388, "year": 2025,
+      "aliases": ["270 Park", "270 Park Ave", "JPMorgan Chase Headquarters", "JPMorgan Chase Building", "JPMorgan Headquarters", "JP Morgan Chase Headquarters", "JP Morgan Headquarters", "JPMorgan Tower", "JP Morgan Tower"] },
+    { "name": "30 Hudson Yards", "heightFt": 1270, "year": 2019,
+      "aliases": ["Thirty Hudson Yards", "30 Hudson Yard", "The edge", "Edge"] },
+    { "name": "Empire State Building", "heightFt": 1250, "year": 1931,
+      "aliases": ["Empire State", "ESB"] },
+    { "name": "Bank of America Tower", "heightFt": 1200, "year": 2009,
+      "aliases": ["One Bryant Park", "1 Bryant Park", "Bank of America Tower at One Bryant Park", "BofA Tower", "Bank of America Building"] },
+    { "name": "3 World Trade Center", "heightFt": 1079, "year": 2018,
+      "aliases": ["Three World Trade Center", "Three World Trade", "3 World Trade", "3 WTC", "Three WTC", "WTC 3", "175 Greenwich Street"] }
+  ]
+}
