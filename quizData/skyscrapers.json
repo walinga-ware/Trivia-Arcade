@@ -20,5 +20,53 @@
       "aliases": ["One Bryant Park", "1 Bryant Park", "Bank of America Tower at One Bryant Park", "BofA Tower", "Bank of America Building"] },
     { "name": "3 World Trade Center", "heightFt": 1079, "year": 2018,
       "aliases": ["Three World Trade Center", "Three World Trade", "3 World Trade", "3 WTC", "Three WTC", "WTC 3", "175 Greenwich Street"] }
+  ],
+
+  "WORLD_TALLEST_BUILDINGS": [
+    { "name": "Burj Khalifa", "country": "United Arab Emirates", "heightFt": 2717, "year": 2010,
+      "aliases": ["Burj Dubai", "Khalifa Tower"] },
+    { "name": "Merdeka 118", "country": "Malaysia", "heightFt": 2227, "year": 2023,
+      "aliases": ["Merdeka PNB118", "Merdeka PNB 118", "PNB118", "PNB 118", "Merdeka Maybank Tower", "Menara Merdeka 118", "Menara Merdeka", "Merdeka Tower", "Menara PNB 118"] },
+    { "name": "Shanghai Tower", "country": "China", "heightFt": 2073, "year": 2015,
+      "aliases": ["Shanghai Center Tower"] },
+    { "name": "Makkah Royal Clock Tower", "country": "Saudi Arabia", "heightFt": 1972, "year": 2012,
+      "aliases": ["Mecca Royal Clock Tower", "Makkah Clock Tower", "Mecca Clock Tower", "Abraj Al Bait", "Abraj Al Bait Towers", "Abraj Al Bait Clock Tower", "Makkah Clock Royal Tower", "Mecca Clock Royal Tower", "Royal Clock Tower", "Makkah Royal Clock", "Mecca Royal Clock", "Mecca Royal Tower"] },
+    { "name": "Ping An Finance Center", "country": "China", "heightFt": 1965, "year": 2017,
+      "aliases": ["Ping An International Finance Center", "Ping An IFC", "Ping An Tower", "Ping An Building", "Ping An Financial Center", "Ping An International Financial Center", "Pingan Finance Center", "Pingan IFC"] },
+    { "name": "Lotte World Tower", "country": "South Korea", "heightFt": 1819, "year": 2017,
+      "aliases": ["Lotte Tower", "Lotte World", "Lotte Super Tower", "Lotte World Super Tower"] },
+    { "name": "One World Trade Center", "country": "United States", "heightFt": 1776, "year": 2014,
+      "aliases": ["One World Trade", "1 World Trade Center", "1 World Trade", "One WTC", "1 WTC", "WTC 1", "Freedom Tower", "World Trade Center", "WTC"] },
+    { "name": "Guangzhou CTF Finance Centre", "country": "China", "heightFt": 1739, "year": 2016,
+      "aliases": ["Guangzhou CTF", "Guangzhou Chow Tai Fook Finance Centre", "Guangzhou Chow Tai Fook", "Guangzhou Chow Tai Fook Tower", "Guangzhou CTF Tower", "Guangzhou Finance Centre", "CTF Finance Centre Guangzhou", "Chow Tai Fook Finance Centre Guangzhou", "Guangzhou East Tower"] },
+    { "name": "Tianjin CTF Finance Centre", "country": "China", "heightFt": 1739, "year": 2019,
+      "aliases": ["Tianjin CTF", "Tianjin Chow Tai Fook Finance Centre", "Tianjin Chow Tai Fook", "Tianjin Chow Tai Fook Tower", "Tianjin CTF Tower", "Tianjin Finance Centre", "CTF Finance Centre Tianjin", "Chow Tai Fook Finance Centre Tianjin"] },
+    { "name": "CITIC Tower", "country": "China", "heightFt": 1731, "year": 2018,
+      "aliases": ["China Zun", "China Zun Tower", "Zun", "Z15", "Beijing CITIC Tower", "CITIC Building"] },
+    { "name": "Taipei 101", "country": "Taiwan", "heightFt": 1667, "year": 2004,
+      "aliases": ["Taipei101", "Taipei Financial Center", "Taipei World Financial Center", "Taipei 101 Financial Center"] },
+    { "name": "Shanghai World Financial Center", "country": "China", "heightFt": 1614, "year": 2008,
+      "aliases": ["Shanghai WFC", "SWFC", "Shanghai World Financial", "Shanghai World Financial Tower", "Shanghai Financial Center", "World Financial Center Shanghai", "Bottle Opener", "Shanghai Bottle Opener"] },
+    { "name": "International Commerce Centre", "country": "China (Hong Kong)", "heightFt": 1588, "year": 2010,
+      "aliases": ["ICC", "ICC Hong Kong", "Hong Kong ICC", "ICC Tower", "ICC Building", "Hong Kong International Commerce Centre", "International Commerce Centre Hong Kong"] },
+    { "name": "Wuhan Greenland Center", "country": "China", "heightFt": 1560, "year": 2023,
+      "aliases": ["Wuhan Greenland Tower", "Wuhan Greenland", "Greenland Center Wuhan", "Greenland Tower Wuhan"] },
+    { "name": "Central Park Tower", "country": "United States", "heightFt": 1550, "year": 2020,
+      "aliases": ["Nordstrom Tower"] },
+    { "name": "Lakhta Center", "country": "Russia", "heightFt": 1516, "year": 2019,
+      "aliases": ["Lakhta Tower", "Lakhta Gazprom Center", "Gazprom Tower", "Gazprom Center", "Gazprom Headquarters"] },
+    { "name": "Landmark 81", "country": "Vietnam", "heightFt": 1513, "year": 2018,
+      "aliases": ["Landmark81", "Vincom Landmark 81", "Vincom Landmark", "Vincom Tower"] },
+    { "name": "International Land-Sea Center", "country": "China", "heightFt": 1503, "year": 2026,
+      "aliases": ["Land Sea Center", "Land Sea Tower", "Chongqing Land Sea Center", "Chongqing International Land Sea Center", "Chongqing International Trade and Commerce Center", "Chongqing Super Tower", "ILSC"] },
+    { "name": "The Exchange 106", "country": "Malaysia", "heightFt": 1488, "year": 2019,
+      "aliases": ["Exchange106", "TRX Exchange 106", "TRX 106", "TRX Tower", "Menara Exchange 106", "Menara 106", "Tun Razak Exchange 106"] },
+    { "name": "Changsha IFS Tower T1", "country": "China", "heightFt": 1483, "year": 2018,
+      "aliases": ["Changsha IFS", "Changsha IFS T1", "Changsha IFS Tower 1", "Changsha IFS Tower", "Changsha IFS 1", "IFS Changsha", "Changsha International Finance Square", "Changsha International Finance Square T1", "Changsha International Finance Square Tower 1"] }
+  ],
+
+  "WORLD_TALLEST_BONUS": [
+    { "name": "Petronas Towers", "note": "just misses the cut, only 0.2 m shy of the top 20",
+      "aliases": ["Petronas Twin Towers", "Petronas Tower", "Petronas Twin Tower", "Petronas Tower 1", "Petronas Tower 2", "Petronas Towers Kuala Lumpur", "Petronas"] }
   ]
 }
