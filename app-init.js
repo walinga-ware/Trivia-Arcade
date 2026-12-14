@@ -92,7 +92,9 @@ const {
   GUESS_THE_DECADE_QUIZ,
   MODERN_INVENTIONS_TRIVIA,
   WW2_BATTLES_QUIZ,
-  NYC_TALLEST_BUILDINGS
+  NYC_TALLEST_BUILDINGS,
+  WORLD_TALLEST_BUILDINGS,
+  WORLD_TALLEST_BONUS
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -1571,7 +1573,7 @@ const modernInventionsQuiz = new TriviaQuiz({
 });
 
 /* ============================================================
-   SKYSCRAPERS — TALLEST BUILDINGS IN NYC
+   SKYSCRAPERS — TALLEST BUILDINGS IN NYC (world quiz follows below)
    Free recall: name the 10 tallest buildings in New York City, in any
    order. Ranked by architectural height (spires count, antennas don't),
    completed buildings only. Data lives in quizData/skyscrapers.json
@@ -1604,3 +1606,77 @@ const nycTallestGame = new FreeRecallGame({
     &middot; When time expires, the full ranking is revealed with each building's height and year completed
   `
 });
+
+/* ============================================================
+   SKYSCRAPERS — TALLEST BUILDINGS IN THE WORLD
+   Free recall: name the 20 tallest completed buildings in the world, in
+   any order. Same ranking rules as the NYC quiz (architectural height:
+   spires count, antennas don't; completed buildings only). Data lives in
+   quizData/skyscrapers.json (WORLD_TALLEST_BUILDINGS), already ordered
+   tallest -> shortest, as { name, country, heightFt, year, aliases }.
+   The two Guangzhou/Tianjin CTF towers tie for 8th (both 530 m).
+   Ranking snapshot: CTBUH / Skyscraper Center, December 2026.
+
+   WORLD_TALLEST_BONUS holds near-misses that are accepted as bonus
+   answers (never counted in the total, never revealed unless guessed) so
+   a famous building just outside the cut-off doesn't read as "not
+   recognized" — currently the Petronas Towers, 0.2 m short of #20.
+
+   To update the ranking (e.g. when a new megatall opens), edit those
+   arrays and the "20 items" tag on the home-page card; the rules and
+   score total follow the array length.
+
+   Both "center" and "centre" spellings are accepted for every name and
+   alias automatically (see withCenterSpellings), so the JSON only needs
+   one spelling of each.
+   ============================================================ */
+function withCenterSpellings(str){
+  return [...new Set([
+    str,
+    str.replace(/\bcenter\b/gi, 'centre'),
+    str.replace(/\bcentre\b/gi, 'center')
+  ])];
+}
+
+const WORLD_TALLEST_NAMES = WORLD_TALLEST_BUILDINGS.map(b => b.name);
+const WORLD_TALLEST_INFO = Object.fromEntries(WORLD_TALLEST_BUILDINGS.map(b => [b.name, b]));
+const WORLD_TALLEST_LOOKUP = {};
+WORLD_TALLEST_BUILDINGS.forEach(b => {
+  [b.name, ...(b.aliases || [])].forEach(k => {
+    withCenterSpellings(k).forEach(v => { WORLD_TALLEST_LOOKUP[normalize(v)] = b.name; });
+  });
+});
+
+const WORLD_TALLEST_BONUS_LOOKUP = {};
+const WORLD_TALLEST_BONUS_NOTES = {};
+WORLD_TALLEST_BONUS.forEach(b => {
+  WORLD_TALLEST_BONUS_NOTES[b.name] = b.note;
+  [b.name, ...(b.aliases || [])].forEach(k => {
+    withCenterSpellings(k).forEach(v => { WORLD_TALLEST_BONUS_LOOKUP[normalize(v)] = b.name; });
+  });
+});
+
+const worldTallestGame = new FreeRecallGame({
+  id: 'worldtallest',
+  title: 'Tallest Buildings in the World',
+  items: WORLD_TALLEST_NAMES,
+  lookup: WORLD_TALLEST_LOOKUP,
+  bonusItems: WORLD_TALLEST_BONUS.map(b => b.name),
+  bonusLookup: WORLD_TALLEST_BONUS_LOOKUP,
+  bonusNotes: WORLD_TALLEST_BONUS_NOTES,
+  duration: 8*60,
+  preserveOrder: true,           // keep results sorted tallest -> shortest
+  itemDetail: name => {
+    const b = WORLD_TALLEST_INFO[name];
+    return `${b.country} &middot; ${b.heightFt.toLocaleString('en-US')} ft &middot; ${b.year}`;
+  },
+  finalTitle: `Full ranking — the ${WORLD_TALLEST_NAMES.length} tallest buildings in the world, tallest first`,
+  rulesHTML: `
+    &middot; Name the ${WORLD_TALLEST_NAMES.length} tallest completed buildings in the world — any order<br>
+    &middot; Ranked by architectural height: spires count, antennas don't<br>
+    &middot; Official names, nicknames and common alternate spellings are accepted<br>
+    &middot; When time expires, the full ranking is revealed with each building's country, height and year completed
+  `
+});
+// The detail text (country + height + year) is wider than most quizzes' rows, so use the roomier results layout.
+worldTallestGame.el('finalGrid').classList.add('wide-grid');

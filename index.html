@@ -324,6 +324,12 @@
   .big4-results{ margin-top:22px; }
   .big4-wrong-note{ font-size:13px; color:var(--paper-dim); line-height:1.6; margin:0 0 6px; }
   .final-grid.big4-grid{ grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); }
+  /* single-column results rows with a long right-hand detail (e.g. Tallest Buildings in the World:
+     country · height · year); stacks name over detail on narrow screens */
+  .final-grid.wide-grid{ grid-template-columns:1fr; }
+  @media (max-width: 720px){
+    .final-grid.wide-grid .item{ flex-direction:column; gap:2px; }
+  }
   .final-grid .item.big4-item{ align-items:flex-start; }
   .big4-name{ font-weight:600; }
   .big4-name em{ font-weight:400; font-style:normal; font-size:11.5px; opacity:.8; }
@@ -939,13 +945,19 @@
 
     <!-- ============ SKYSCRAPERS ============ -->
     <details class="section">
-      <summary class="section-summary"><span><span class="chevron">▸</span>Skyscrapers 🏙️</span><span class="quiz-count">1 quiz</span></summary>
+      <summary class="section-summary"><span><span class="chevron">▸</span>Skyscrapers 🏙️</span><span class="quiz-count">2 quizzes</span></summary>
       <div class="card-grid">
         <div class="card">
           <div class="tag">Free recall &middot; 10 items</div>
           <h3>Tallest Buildings in NYC</h3>
           <div class="meta" id="nyctallest-meta"></div>
           <button class="btn-primary" onclick="showScreen('nyctallest')">Play</button>
+        </div>
+        <div class="card">
+          <div class="tag">Free recall &middot; 20 items</div>
+          <h3>Tallest Buildings in the World</h3>
+          <div class="meta" id="worldtallest-meta"></div>
+          <button class="btn-primary" onclick="showScreen('worldtallest')">Play</button>
         </div>
       </div>
     </details>
