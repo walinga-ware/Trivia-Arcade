@@ -1704,7 +1704,6 @@ const skyscraperFactsQuiz = new MultipleChoiceQuiz({
   finalRollLabel: 'Full roll — the 10 questions in this round',
   rulesHTML: `
     &middot; 10 questions, picked at random from a pool of ${SURPRISING_SKYSCRAPER_FACTS_QUIZ.length}, on lesser-known skyscrapers and surprising facts about famous ones<br>
-    &middot; Includes the CN Tower, which isn't in the tallest-building quizzes because it isn't habitable<br>
     &middot; Pick the correct answer from 4 options<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 10 or time runs out
