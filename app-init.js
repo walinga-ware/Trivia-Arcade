@@ -94,7 +94,8 @@ const {
   WW2_BATTLES_QUIZ,
   NYC_TALLEST_BUILDINGS,
   WORLD_TALLEST_BUILDINGS,
-  WORLD_TALLEST_BONUS
+  WORLD_TALLEST_BONUS,
+  SURPRISING_SKYSCRAPER_FACTS_QUIZ
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -1680,3 +1681,32 @@ const worldTallestGame = new FreeRecallGame({
 });
 // The detail text (country + height + year) is wider than most quizzes' rows, so use the roomier results layout.
 worldTallestGame.el('finalGrid').classList.add('wide-grid');
+
+/* ============================================================
+   SKYSCRAPERS — SURPRISING SKYSCRAPER FACTS
+   Multiple choice (same mechanics as Ancient Egypt / Famous Airports):
+   10 random questions per round, drawn from a pool in
+   quizData/skyscrapers.json (SURPRISING_SKYSCRAPER_FACTS_QUIZ). Each
+   question is about a lesser-known skyscraper or a lesser-known fact
+   about a famous one (including the CN Tower, which the tallest-building
+   quizzes leave out because it isn't habitable) and carries its own
+   hand-written distractors. To add a question, append
+   { label, prompt, answer, distractors: [3] } to that array (label is
+   the short name shown on the results screen; prompts must be unique).
+   ============================================================ */
+const skyscraperFactsQuiz = new MultipleChoiceQuiz({
+  id: 'skyscraperfacts',
+  pairs: SURPRISING_SKYSCRAPER_FACTS_QUIZ,   // [{ label, prompt, answer, distractors: [3] }, ...]
+  questionCount: 10,
+  optionCount: 4,
+  duration: 8*60,
+  promptLabel: "surprising skyscraper facts — which answer?",
+  finalRollLabel: 'Full roll — the 10 questions in this round',
+  rulesHTML: `
+    &middot; 10 questions, picked at random from a pool of ${SURPRISING_SKYSCRAPER_FACTS_QUIZ.length}, on lesser-known skyscrapers and surprising facts about famous ones<br>
+    &middot; Includes the CN Tower, which isn't in the tallest-building quizzes because it isn't habitable<br>
+    &middot; Pick the correct answer from 4 options<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 10 or time runs out
+  `
+});
