@@ -1615,5 +1615,120 @@
       "Queen to e3"
     ]
   }
+],
+  "FAMOUS_CHESS_GAMES_3": [
+  {
+    "name": "Rxh3",
+    "image": "images/chess/levitsky-marshall-1.svg",
+    "game": "Gold Coins Game (22nd move) — Levitsky vs. Marshall, Breslau 1912",
+    "aliases": [
+      "Rxh3!",
+      "Rxh3!!",
+      "Rh6xh3",
+      "Rh6-h3",
+      "Rh3",
+      "Rook takes h3"
+    ]
+  },
+  {
+    "name": "Qg3",
+    "image": "images/chess/levitsky-marshall-2.svg",
+    "game": "Gold Coins Game (23rd move) — Levitsky vs. Marshall, Breslau 1912",
+    "aliases": [
+      "Qg3!",
+      "Qg3!!",
+      "Qg3!!!",
+      "Qc3-g3",
+      "Qc3g3",
+      "Queen g3",
+      "Queen to g3"
+    ]
+  },
+  {
+    "name": "Qb4",
+    "image": "images/chess/zukertort-blackburne-1.svg",
+    "game": "Zukertort's Immortal (28th move) — Zukertort vs. Blackburne, London 1883",
+    "aliases": [
+      "Qb4!",
+      "Qb4!!",
+      "Qd2-b4",
+      "Qd2b4",
+      "Queen b4",
+      "Queen to b4"
+    ]
+  },
+  {
+    "name": "Rf8+",
+    "image": "images/chess/zukertort-blackburne-2.svg",
+    "game": "Zukertort's Immortal (29th move) — Zukertort vs. Blackburne, London 1883",
+    "aliases": [
+      "Rf8",
+      "Rf8 check",
+      "Rf8+!",
+      "Rf8+!!",
+      "Rf1-f8",
+      "Rf1f8",
+      "Rook f8",
+      "Rook to f8"
+    ]
+  },
+  {
+    "name": "Rxe7+",
+    "image": "images/chess/steinitz-bardeleben-1.svg",
+    "game": "The Pearl of Hastings (22nd move) — Steinitz vs. von Bardeleben, Hastings 1895",
+    "aliases": [
+      "Rxe7",
+      "Rxe7 check",
+      "Rxe7+!",
+      "Rxe7+!!",
+      "Re1xe7",
+      "Re1-e7",
+      "Rook takes e7",
+      "Rook takes e7 check",
+      "Re7"
+    ]
+  },
+  {
+    "name": "Rxh7+",
+    "image": "images/chess/steinitz-bardeleben-2.svg",
+    "game": "The Pearl of Hastings (25th move) — Steinitz vs. von Bardeleben, Hastings 1895",
+    "aliases": [
+      "Rxh7",
+      "Rxh7 check",
+      "Rxh7+!",
+      "Rxh7+!!",
+      "Rg7xh7",
+      "Rg7-h7",
+      "Rook takes h7",
+      "Rook takes h7 check",
+      "Rh7"
+    ]
+  },
+  {
+    "name": "Qxf3",
+    "image": "images/chess/paulsen-morphy-1.svg",
+    "game": "Morphy's Queen Sacrifice (17th move) — Paulsen vs. Morphy, New York 1857",
+    "aliases": [
+      "Qxf3!",
+      "Qxf3!!",
+      "Qd3xf3",
+      "Qd3-f3",
+      "Queen takes f3",
+      "Qf3"
+    ]
+  },
+  {
+    "name": "Bh3",
+    "image": "images/chess/paulsen-morphy-2.svg",
+    "game": "Morphy's Queen Sacrifice (19th move) — Paulsen vs. Morphy, New York 1857",
+    "aliases": [
+      "Bh3!",
+      "Bh3!!",
+      "Bd7-h3",
+      "Bd7h3",
+      "Bishop h3",
+      "Bishop to h3"
+    ]
+  }
 ]
 }
