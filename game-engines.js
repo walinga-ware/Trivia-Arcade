@@ -3138,7 +3138,7 @@ function minefieldHTML(id, opts){
 class MinefieldQuiz{
   constructor(opts){
     this.id = opts.id;
-    this.items = opts.items; // [[name, population], ...] already sorted descending
+    this.items = opts.items; // [[name, population, tieGroup?], ...] sorted descending; adjacent items sharing a tieGroup may be guessed in either order
     this.lookup = opts.lookup; // normalized name -> canonical
     this.rulesHTML = opts.rulesHTML;
     this.fmtPop = opts.fmtPop || fmtPop; // allow a custom population formatter per instance
@@ -3172,6 +3172,26 @@ class MinefieldQuiz{
     this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.submit(); });
   }
 
+  // Rank label for item i; tied items share the rank of the first member of their group
+  rankOf(i){
+    const t = this.items[i][2];
+    if (!t) return i + 1;
+    let j = i;
+    while (j > 0 && this.items[j-1][2] === t) j--;
+    return j + 1;
+  }
+  rankLabel(i){ return this.items[i][2] ? `T-${this.rankOf(i)}` : `#${i+1}`; }
+
+  // Names accepted for the current slot: the slot's item, plus any unguessed members of its tie group
+  acceptableNames(){
+    const idx = this.nextIndex;
+    if (idx >= this.items.length) return [];
+    const t = this.items[idx][2];
+    if (!t) return [this.items[idx][0]];
+    const done = new Set(this.guessedSoFar.map(g => g.name));
+    return this.items.filter(it => it[2] === t && !done.has(it[0])).map(it => it[0]);
+  }
+
   start(){
     this.el('intro').style.display = 'none';
     this.el('game').style.display = 'block';
@@ -3189,7 +3209,8 @@ class MinefieldQuiz{
 
   updateHeader(){
     this.el('scoreValue').textContent = this.guessedSoFar.length;
-    this.el('rankValue').textContent = `#${this.nextIndex + 1}`;
+    const i = Math.min(this.nextIndex, this.items.length - 1);
+    this.el('rankValue').textContent = this.items[i][2] ? `#${this.rankOf(i)} (tied)` : `#${this.nextIndex + 1}`;
   }
 
   submit(){
@@ -3198,10 +3219,14 @@ class MinefieldQuiz{
     if (!raw.trim()) return;
     const key = normalize(raw);
     const canonical = this.lookup[key];
-    const [targetName, targetPop] = this.items[this.nextIndex];
+    const accepted = this.acceptableNames();
+    const hitItem = canonical && accepted.includes(canonical) ? this.items.find(it => it[0] === canonical) : null;
+    const targetName = accepted.join(' or ');
 
-    if (canonical === targetName){
-      this.guessedSoFar.push({ name: targetName, population: targetPop });
+    if (hitItem){
+      const targetPop = hitItem[1];
+      const targetName = hitItem[0];
+      this.guessedSoFar.push({ name: targetName, population: targetPop, label: this.rankLabel(this.items.findIndex(it => it[0] === targetName)) });
       this.nextIndex++;
       this.el('guess').value = '';
       this.el('feedback').textContent = `${targetName} — correct! (${this.fmtPop(targetPop)})`;
@@ -3220,7 +3245,7 @@ class MinefieldQuiz{
     const container = this.el('mineList');
     container.innerHTML = this.guessedSoFar.length
       ? this.guessedSoFar.map((g, i) => `
-          <div class="row"><span><span class="mine-rank-badge">#${i+1}</span>${g.name}</span><span class="pop">${this.fmtPop(g.population)}</span></div>
+          <div class="row"><span><span class="mine-rank-badge">${g.label || `#${i+1}`}</span>${g.name}</span><span class="pop">${this.fmtPop(g.population)}</span></div>
         `).join('')
       : this.emptyNoteHTML;
   }
@@ -3253,12 +3278,14 @@ class MinefieldQuiz{
     }
     this.el('finalScoreLine').textContent = line;
 
+    const hitNames = new Set(this.guessedSoFar.map(g => g.name));
+    const nextNames = reason === 'wrong' ? new Set(this.acceptableNames()) : new Set();
     this.el('finalGrid').innerHTML = this.items.map(([name, pop], i) => {
-      const hit = i < n;
-      const isMissPoint = reason === 'wrong' && i === n;
+      const hit = hitNames.has(name);
+      const isMissPoint = nextNames.has(name);
       const cls = hit ? 'hit' : (isMissPoint ? 'next' : 'miss');
       const mark = hit ? '✓' : (isMissPoint ? '✕' : '—');
-      return `<div class="item ${cls}"><span>#${i+1} ${name}</span><span>${this.fmtPop(pop)} ${mark}</span></div>`;
+      return `<div class="item ${cls}"><span>${this.rankLabel(i)} ${name}</span><span>${this.fmtPop(pop)} ${mark}</span></div>`;
     }).join('');
   }
 
