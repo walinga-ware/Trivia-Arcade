@@ -727,8 +727,9 @@ const worldPopulationMinefield = new MinefieldQuiz({
   startHint: 'most populous',
   metricLabel: 'population',
   rulesHTML: `
-    &middot; Name all 193 countries in order from most to least populous<br>
+    &middot; Name the 50 most populous countries in order from most to least populous<br>
     &middot; One wrong guess — including a right country in the wrong order — ends the round immediately<br>
+    &middot; The Philippines and DR Congo are effectively tied for 14th (estimates differ on which is larger), so you can guess those two in either order<br>
     &middot; Each correct guess shows that country's population<br>
     &middot; No clock here — just don't miss
   `
