@@ -1730,5 +1730,107 @@
       "Bishop to h3"
     ]
   }
+],
+  "FAMOUS_CHESS_GAMES_4": [
+  {
+    "name": "Rxf2",
+    "image": "images/chess/gukesh-ding-1.svg",
+    "game": "World Championship, Game 14 (55th move) — Ding Liren vs. Gukesh, Singapore 2024",
+    "aliases": [
+      "Rxf2!",
+      "Rxf2!!",
+      "Rb2xf2",
+      "Rook takes f2",
+      "Rf2"
+    ]
+  },
+  {
+    "name": "Bd5",
+    "image": "images/chess/gukesh-ding-2.svg",
+    "game": "World Championship, Game 14 (56th move) — Ding Liren vs. Gukesh, Singapore 2024",
+    "aliases": [
+      "Bd5!",
+      "Bd5!!",
+      "Be6-d5",
+      "Bishop to d5",
+      "Bishop d5"
+    ]
+  },
+  {
+    "name": "Qxf7+",
+    "image": "images/chess/fritz-kramnik-1.svg",
+    "game": "Man vs. Machine, Game 2 (24th move) — Deep Fritz vs. Kramnik, Bonn 2006",
+    "aliases": [
+      "Qxf7",
+      "Qxf7 check",
+      "Qh5xf7+",
+      "Qh5xf7",
+      "Queen takes f7",
+      "Queen takes f7 check",
+      "Qf7"
+    ]
+  },
+  {
+    "name": "Nxf8",
+    "image": "images/chess/fritz-kramnik-2.svg",
+    "game": "Man vs. Machine, Game 2 (34th move) — Deep Fritz vs. Kramnik, Bonn 2006",
+    "aliases": [
+      "Nxf8!",
+      "Nxf8!!",
+      "Ne6xf8",
+      "Knight takes f8",
+      "Nf8"
+    ]
+  },
+  {
+    "name": "Qh7#",
+    "image": "images/chess/fritz-kramnik-3.svg",
+    "game": "Man vs. Machine, Game 2 (35th move) — Deep Fritz vs. Kramnik, Bonn 2006",
+    "aliases": [
+      "Qh7",
+      "Qh7 mate",
+      "Qh7 checkmate",
+      "Qe4-h7#",
+      "Qe4-h7",
+      "Queen to h7",
+      "Queen to h7 mate",
+      "Queen h7"
+    ]
+  },
+  {
+    "name": "f5",
+    "image": "images/chess/fischer-spassky-1.svg",
+    "game": "World Championship, Game 6 (26th move) — Fischer vs. Spassky, Reykjavik 1972",
+    "aliases": [
+      "f5!",
+      "f5!!",
+      "f4-f5",
+      "Pawn to f5"
+    ]
+  },
+  {
+    "name": "Rxf6",
+    "image": "images/chess/fischer-spassky-2.svg",
+    "game": "World Championship, Game 6 (38th move) — Fischer vs. Spassky, Reykjavik 1972",
+    "aliases": [
+      "Rxf6!",
+      "Rxf6!!",
+      "Rf5xf6",
+      "Rook takes f6",
+      "Rf6"
+    ]
+  },
+  {
+    "name": "Qf4",
+    "image": "images/chess/fischer-spassky-3.svg",
+    "game": "World Championship, Game 6 (41st move) — Fischer vs. Spassky, Reykjavik 1972",
+    "aliases": [
+      "Qf4!",
+      "Qf4!!",
+      "Qe4-f4",
+      "Queen to f4",
+      "Queen f4"
+    ]
+  }
 ]
 }
