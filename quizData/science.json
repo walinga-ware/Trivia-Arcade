@@ -1038,5 +1038,322 @@
         "Flying fox"
       ]
     }
+  ],
+  "ELEMENT_REBUS": [
+    {
+      "symbol": "H",
+      "emoji": "💧 + 🧬",
+      "clue": "“Water” + “gene” minus its last letter: the lightest of them all, element #1"
+    },
+    {
+      "symbol": "He",
+      "emoji": "🎈🗣️🐿️",
+      "clue": "Inhale from a party balloon and your voice goes chipmunk"
+    },
+    {
+      "symbol": "Li",
+      "emoji": "🔋📱🎸",
+      "clue": "Rechargeable battery metal… and a Nirvana song from Nevermind"
+    },
+    {
+      "symbol": "C",
+      "emoji": "📄📄 + 💎 + ✏️",
+      "clue": "Make a ___ copy, a diamond, and pencil “lead” are all this one element"
+    },
+    {
+      "symbol": "N",
+      "emoji": "🌬️ + 🍦💨",
+      "clue": "Makes up 78% of the air, and its liquid form makes smoky “dragon’s breath” desserts"
+    },
+    {
+      "symbol": "O",
+      "emoji": "🫁 + 🔥 + 🚀",
+      "clue": "Gasp for it, fire eats it, and Apollo 13’s tank blew up"
+    },
+    {
+      "symbol": "F",
+      "emoji": "🪥😁",
+      "clue": "The cavity-fighter in your toothpaste (as an “-ide”), and the most reactive element of all"
+    },
+    {
+      "symbol": "Ne",
+      "emoji": "🌃🪧 + 🎌📺",
+      "clue": "Glows red-orange in Vegas signs, and it’s the first word of ____ Genesis Evangelion"
+    },
+    {
+      "symbol": "Na",
+      "emoji": "🧂 + 💥💦",
+      "clue": "Half of table salt, and it explodes when it hits water"
+    },
+    {
+      "symbol": "Mg",
+      "emoji": "🥛💊 + 🎇",
+      "clue": "Milk of “-ia” for your stomach, white-hot sparklers, and Epsom salts"
+    },
+    {
+      "symbol": "Al",
+      "emoji": "🥫🥤 + 🪙",
+      "clue": "Soda cans and “tin” foil (which was never actually tin)"
+    },
+    {
+      "symbol": "Si",
+      "emoji": "🌴🏙️ + 💻",
+      "clue": "The California tech Valley is named after me, and computer chips are cut from me"
+    },
+    {
+      "symbol": "P",
+      "emoji": "✨🌙 + 🔥",
+      "clue": "Its name means “light-bringer,” it glows in the dark, and it tips strike-anywhere matches"
+    },
+    {
+      "symbol": "S",
+      "emoji": "🥚💨 + 👹🔥",
+      "clue": "The stink of rotten eggs, and what “fire and brimstone” is made of"
+    },
+    {
+      "symbol": "Cl",
+      "emoji": "🏊‍♂️💦 + 🧴",
+      "clue": "That sharp pool smell that stings your eyes, and the key ingredient in bleach"
+    },
+    {
+      "symbol": "Ar",
+      "emoji": "💡 + 🎬🏆",
+      "clue": "The lazy gas in old light bulbs, plus Ben Affleck’s Best Picture winner with an “n” tacked on"
+    },
+    {
+      "symbol": "K",
+      "emoji": "🍌💪 + 🦵😖",
+      "clue": "Bananas are famous for it, and a shortage gives you leg cramps"
+    },
+    {
+      "symbol": "Ca",
+      "emoji": "🦴🦷 + 🥛",
+      "clue": "Got milk? It builds your bones and teeth"
+    },
+    {
+      "symbol": "Ti",
+      "emoji": "🦾 + 👓 + 🏛️",
+      "clue": "Super-strong, featherlight jet-engine metal for fancy eyeglass frames, named after Greek giants"
+    },
+    {
+      "symbol": "Cr",
+      "emoji": "🚗✨ + 🌐",
+      "clue": "Mirror-shiny bumper plating, and the open-source browser behind Chrome and Edge"
+    },
+    {
+      "symbol": "Fe",
+      "emoji": "🤖🦸 minus “Man” + 👔",
+      "clue": "Tony Stark’s suit without the “Man,” and what you do to wrinkled shirts"
+    },
+    {
+      "symbol": "Co",
+      "emoji": "🔵🏺",
+      "clue": "Deep blue pigment of Delft pottery, named from the German word for “goblin”"
+    },
+    {
+      "symbol": "Ni",
+      "emoji": "5️⃣¢ 🪙",
+      "clue": "The U.S. five-cent coin, even though it’s 75% copper"
+    },
+    {
+      "symbol": "Cu",
+      "emoji": "🗽🟢 + 🚓 + 🪙",
+      "clue": "Lady Liberty’s green skin, old pennies, and slang for the police"
+    },
+    {
+      "symbol": "Zn",
+      "emoji": "🧴🏖️ + 🤧",
+      "clue": "The white smear on a lifeguard’s nose, and cold-fighting lozenges"
+    },
+    {
+      "symbol": "Ga",
+      "emoji": "🫠🤲",
+      "clue": "The metal that melts in your hand, named for ancient Gaul (France)"
+    },
+    {
+      "symbol": "Se",
+      "emoji": "🌙 + 🥜🇧🇷",
+      "clue": "Named for the Greek goddess of the Moon, and found in Brazil nuts"
+    },
+    {
+      "symbol": "As",
+      "emoji": "☠️ + 🧓🪡",
+      "clue": "The poison in the Cary Grant comedy ____ and Old Lace"
+    },
+    {
+      "symbol": "Zr",
+      "emoji": "💍💎",
+      "clue": "“Cubic ___ia” the diamond impersonator: now name the element behind it"
+    },
+    {
+      "symbol": "Tc",
+      "emoji": "💻🤖",
+      "clue": "Its name sounds like “tech” and means “artificial” in Greek: the first element made by humans"
+    },
+    {
+      "symbol": "Ag",
+      "emoji": "🥈 + 🐴🤠 + 🐺",
+      "clue": "Second-place medal, the Lone Ranger’s horse (Hi-Yo, ___!), and what werewolves fear"
+    },
+    {
+      "symbol": "Cd",
+      "emoji": "🔋🟡",
+      "clue": "The “Cd” in NiCd rechargeable batteries, and artists’ bright yellow paint"
+    },
+    {
+      "symbol": "Sn",
+      "emoji": "🥫 + 🤖❤️‍🩹",
+      "clue": "What your soup can is made of, and the Wizard of Oz’s “Man” who needed a heart"
+    },
+    {
+      "symbol": "I",
+      "emoji": "🩹🟤 + 🧂",
+      "clue": "The brown antiseptic you dab on scrapes, and the thyroid-friendly addition to “-ized” salt"
+    },
+    {
+      "symbol": "Xe",
+      "emoji": "🚗💡 + 😎",
+      "clue": "The bluish-white HID headlights that blind oncoming drivers; its name means “stranger”"
+    },
+    {
+      "symbol": "Ba",
+      "emoji": "🥛🩻 + 🎆",
+      "clue": "The chalky shake you swallow before an X-ray, and the green in fireworks"
+    },
+    {
+      "symbol": "Ce",
+      "emoji": "🔥🪨 + 🪐",
+      "clue": "Lighter flints, named for the dwarf planet Ceres"
+    },
+    {
+      "symbol": "Nd",
+      "emoji": "🧲💪 + 🎧",
+      "clue": "The strongest permanent magnets, tucked inside headphones and hard drives"
+    },
+    {
+      "symbol": "Pm",
+      "emoji": "🔥🏛️ + ☢️",
+      "clue": "Named for the Titan who stole fire for humanity"
+    },
+    {
+      "symbol": "Ir",
+      "emoji": "🌈👁️ + 🦖☄️",
+      "clue": "Named for the Greek rainbow goddess Iris, and the layer left by the dinosaur-killing asteroid"
+    },
+    {
+      "symbol": "Pt",
+      "emoji": "💿 + 💍 + 👱",
+      "clue": "The record for selling a million, a pricey engagement-ring metal, and a hair color"
+    },
+    {
+      "symbol": "W",
+      "emoji": "💡🧵 + 🇩🇪",
+      "clue": "Hot filament in old bulbs; its symbol is “W” because of its German name"
+    },
+    {
+      "symbol": "Au",
+      "emoji": "🥇 + 🐠",
+      "clue": "First prize, and a pet-store fish that’s orange"
+    },
+    {
+      "symbol": "Hg",
+      "emoji": "🎤👑 + ☀️🪐 + 🌡️",
+      "clue": "Freddie’s last name, the planet closest to the Sun, and old-school thermometer liquid"
+    },
+    {
+      "symbol": "Pb",
+      "emoji": "✏️ + 🧑‍✈️ + 🚰",
+      "clue": "The “pencil” that isn’t, what a leader does, and Flint’s poisoned water"
+    },
+    {
+      "symbol": "Bi",
+      "emoji": "🌸🤢 + 🌈🪜",
+      "clue": "The “Bis” in Pepto-Bismol, plus rainbow staircase crystals"
+    },
+    {
+      "symbol": "Po",
+      "emoji": "🇵🇱 + ☢️ + ☕",
+      "clue": "Marie Curie’s homeland honored, and the poison in a spy’s tea in London"
+    },
+    {
+      "symbol": "Fr",
+      "emoji": "🇫🇷 + 🔬",
+      "clue": "Named after the country, one of the rarest natural elements"
+    },
+    {
+      "symbol": "Rn",
+      "emoji": "🏠⚠️ + 🧪",
+      "clue": "The invisible basement gas that home test kits hunt for"
+    },
+    {
+      "symbol": "Ra",
+      "emoji": "☢️✨ + 👩‍🎨",
+      "clue": "Marie Curie’s glowing find, painted on clock dials by the ____ Girls"
+    },
+    {
+      "symbol": "Th",
+      "emoji": "🔨⚡ + 🦸",
+      "clue": "Chris Hemsworth’s Marvel hero, plus “ium”: a possible future reactor fuel"
+    },
+    {
+      "symbol": "U",
+      "emoji": "🪐7️⃣ + ☢️ + 💣",
+      "clue": "Named for the seventh planet; fuel for reactors and Little Boy"
+    },
+    {
+      "symbol": "Pu",
+      "emoji": "🐶 + 🪐 + 💣",
+      "clue": "Mickey Mouse’s dog, the demoted dwarf planet, and the core of the Fat Man bomb"
+    },
+    {
+      "symbol": "Am",
+      "emoji": "🚨🔥 + 🇺🇸",
+      "clue": "The hidden radioactive bit in your smoke detector, named for a continent"
+    },
+    {
+      "symbol": "Cm",
+      "emoji": "👩‍🔬👨‍🔬 + ☢️",
+      "clue": "Named for the Nobel-winning married duo Marie and Pierre"
+    },
+    {
+      "symbol": "Es",
+      "emoji": "🧠 + 😛",
+      "clue": "E = mc², and the genius famous for sticking his tongue out in a photo"
+    },
+    {
+      "symbol": "Cf",
+      "emoji": "🌴🏄 + 🌉",
+      "clue": "Named for the Golden State, where Berkeley’s lab first made it in 1950"
+    },
+    {
+      "symbol": "Kr",
+      "emoji": "🦸🪐💥",
+      "clue": "Superman’s doomed home planet"
+    },
+    {
+      "symbol": "Ta",
+      "emoji": "🍇💦 + 📱",
+      "clue": "The mythic king forever just out of reach of food (“tantalizing”), and phone capacitors"
+    },
+    {
+      "symbol": "Nh",
+      "emoji": "🗾🌸",
+      "clue": "The first element discovered in Asia, named for Japan’s own word for itself, “Nihon”"
+    },
+    {
+      "symbol": "Ts",
+      "emoji": "🎸🤠",
+      "clue": "Nashville’s home state, plus an “-ine” halogen"
+    },
+    {
+      "symbol": "Mc",
+      "emoji": "🇷🇺🏙️",
+      "clue": "Named for the capital of Russia"
+    },
+    {
+      "symbol": "Cn",
+      "emoji": "🪐☀️🔭",
+      "clue": "Named for the astronomer who put the Sun at the center"
+    }
   ]
 }

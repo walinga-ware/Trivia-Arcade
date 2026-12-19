@@ -1022,7 +1022,7 @@ class PresidentsRecallGame{
    PROMPTED QUIZ ENGINE (generic: state->abbreviation, country->capital, etc.)
    ============================================================ */
 
-function quizHTML(id, promptLabel, mode, maxLength=2){
+function quizHTML(id, promptLabel, mode, maxLength=2, hasHints=false){
   const inputAttrs = mode === 'short' ? `maxlength="${maxLength}"` : '';
   const rowClass = mode === 'short' ? 'quiz-input-row short' : 'quiz-input-row text';
   const isImage = mode === 'flag' || mode === 'image';
@@ -1066,8 +1066,10 @@ function quizHTML(id, promptLabel, mode, maxLength=2){
       <div class="${rowClass}">
         <input type="text" id="${id}-guess" ${inputAttrs} ${placeholder} autocomplete="off">
       </div>
+      ${hasHints ? `<div class="prompt-hint" id="${id}-hint" aria-live="polite"></div>` : ''}
       <div class="feedback" id="${id}-feedback" style="text-align:center;"></div>
       <div style="text-align:center;">
+        ${hasHints ? `<button id="${id}-hintBtn" title="Show the first letter and the symbol">Hint</button>` : ''}
         <button id="${id}-skipBtn">Skip</button>
         <button id="${id}-endBtn" title="End the round now">End round</button>
       </div>
@@ -1095,6 +1097,11 @@ class PromptQuiz{
     // Optional: ask only this many items per round, drawn at random from `pairs`
     // (so a big pool stays fresh across plays). Omit to ask every pair, as before.
     this.sampleSize = opts.sampleSize || null;
+    // Optional pair fields (used by rebus-style quizzes):
+    //   sub  - a smaller line of text shown under the main prompt
+    //   hint - text revealed by the Hint button (the button only exists when
+    //          at least one pair has a hint). Hints never affect the score.
+    this.hasHints = this.pairs.some(p => p.hint);
 
     this.queue = [];    // remaining pair-indices still to answer correctly
     this.roundIdx = []; // indices into `pairs` used in the current round
@@ -1106,7 +1113,7 @@ class PromptQuiz{
 
     initScreen(this.id);
     registerQuiz(this);
-    document.getElementById(`${this.id}-mount`).innerHTML = quizHTML(this.id, this.promptLabel, this.mode, this.maxLength);
+    document.getElementById(`${this.id}-mount`).innerHTML = quizHTML(this.id, this.promptLabel, this.mode, this.maxLength, this.hasHints);
     document.getElementById(`${this.id}-rules`).innerHTML = `
       &middot; ${minutesLabel(this.duration)} on the clock, starting when you hit begin<br>
       ${this.rulesHTML}
@@ -1119,6 +1126,7 @@ class PromptQuiz{
     this.el('startBtn').addEventListener('click', () => this.start());
     this.el('endBtn').addEventListener('click', () => this.end());
     this.el('skipBtn').addEventListener('click', () => this.skip());
+    if (this.hasHints) this.el('hintBtn').addEventListener('click', () => this.showHint());
     this.el('resetBtn').addEventListener('click', () => this.reset());
     wireShare(this);
     this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.checkAnswer(true); });
@@ -1172,11 +1180,25 @@ class PromptQuiz{
 
   showPrompt(){
     if (this.queue.length === 0){ this.end(); return; }
-    const { prompt } = this.currentPair();
+    const { prompt, sub } = this.currentPair();
     if (this.mode === 'flag' || this.mode === 'image'){
       this.el('promptValue').src = prompt;
+    } else if (sub){
+      const pv = this.el('promptValue');
+      pv.textContent = '';
+      const main = document.createElement('span');
+      main.className = 'prompt-main';
+      main.textContent = prompt;
+      const subEl = document.createElement('span');
+      subEl.className = 'prompt-sub';
+      subEl.textContent = sub;
+      pv.append(main, subEl);
     } else {
       this.el('promptValue').textContent = prompt;
+    }
+    if (this.hasHints){
+      this.el('hint').textContent = '';
+      this.el('hintBtn').disabled = !this.currentPair().hint;
     }
     this.el('progressValue').textContent = this.queue.length;
     this.el('guess').value = '';
@@ -1205,6 +1227,13 @@ class PromptQuiz{
     }
   }
 
+  showHint(){
+    if (!this.running || !this.hasHints) return;
+    const { hint } = this.currentPair();
+    if (hint) this.el('hint').textContent = hint;
+    this.el('guess').focus();
+  }
+
   skip(){
     if (!this.running) return;
     // Send the current item to the back of the queue so it comes back around
@@ -1223,6 +1252,7 @@ class PromptQuiz{
     this.el('guess').disabled = true;
     this.el('endBtn').disabled = true;
     this.el('skipBtn').disabled = true;
+    if (this.hasHints) this.el('hintBtn').disabled = true;
     this.el('game').style.display = 'none';
     this.el('results').style.display = 'block';
 
@@ -1255,6 +1285,7 @@ class PromptQuiz{
     this.el('guess').disabled = false;
     this.el('endBtn').disabled = false;
     this.el('skipBtn').disabled = false;
+    if (this.hasHints){ this.el('hintBtn').disabled = false; this.el('hint').textContent = ''; }
     this.el('scoreValue').textContent = '0';
     this.el('results').style.display = 'none';
     this.el('intro').style.display = 'block';
