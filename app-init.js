@@ -1643,12 +1643,15 @@ const modernInventionsQuiz = new TriviaQuiz({
 
 /* ============================================================
    SKYSCRAPERS — TALLEST BUILDINGS IN NYC (world quiz follows below)
-   Free recall: name the 10 tallest buildings in New York City, in any
+   Free recall: name the 15 tallest buildings in New York City, in any
    order. Ranked by architectural height (spires count, antennas don't),
    completed buildings only. Data lives in quizData/skyscrapers.json
    (NYC_TALLEST_BUILDINGS), already ordered tallest -> shortest, as
-   { name, heightFt, year, aliases }. To update the ranking (e.g. when a
-   new supertall opens), edit that array and the "10 items" tag on the
+   { name, heightFt, year, aliases }. The Chrysler Building and New York Times
+   Building tie for 12th (1,046 ft); #16 (One57, 1,004 ft) is a clear 27 ft
+   behind the cut-off. Each name is the building's best-known name, not its
+   street address — addresses live in aliases and are still accepted. To update the ranking (e.g. when a
+   new supertall opens), edit that array and the "15 items" tag on the
    home-page card; the rules and score total follow the array length.
    ============================================================ */
 const NYC_TALLEST_NAMES = NYC_TALLEST_BUILDINGS.map(b => b.name);
