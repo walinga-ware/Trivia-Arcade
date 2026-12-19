@@ -1084,6 +1084,21 @@ function quizHTML(id, promptLabel, mode, maxLength=2, hasHints=false){
   `;
 }
 
+// True when a and b differ by at most one inserted, deleted or substituted
+// letter, or by one swapped adjacent pair (the usual typing slips).
+function withinOneEdit(a, b){
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0;
+  while (i < la && i < lb && a[i] === b[i]) i++;
+  if (la === lb){
+    return a.slice(i + 1) === b.slice(i + 1)
+      || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
 class PromptQuiz{
   constructor(opts){
     this.id = opts.id;
@@ -1097,7 +1112,11 @@ class PromptQuiz{
     // Optional: ask only this many items per round, drawn at random from `pairs`
     // (so a big pool stays fresh across plays). Omit to ask every pair, as before.
     this.sampleSize = opts.sampleSize || null;
-    // Optional pair fields (used by rebus-style quizzes):
+    // Optional: forgive a single typo (one wrong/missing/extra letter, or two
+    // swapped letters) in answers of 7+ letters. Only applied when the player
+    // presses Enter, so the auto-submit-as-you-type check stays exact.
+    this.fuzzy = !!opts.fuzzy;
+    // Optional pair fields (used by emoji-puzzle quizzes such as Elemoji):
     //   sub  - a smaller line of text shown under the main prompt
     //   hint - text revealed by the Hint button (the button only exists when
     //          at least one pair has a hint). Hints never affect the score.
@@ -1212,7 +1231,9 @@ class PromptQuiz{
     const typed = this.el('guess').value.trim();
     if (!typed) return;
     const key = normalize(typed);
-    if (this.acceptedKeys().includes(key)){
+    const typoOk = fromEnter && this.fuzzy
+      && this.acceptedKeys().some(k => k.length >= 7 && withinOneEdit(key, k));
+    if (this.acceptedKeys().includes(key) || typoOk){
       this.results[prompt] = true;
       this.score++;
       this.el('scoreValue').textContent = this.score;

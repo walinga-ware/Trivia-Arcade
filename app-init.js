@@ -75,7 +75,7 @@ const {
   ELEMENTS,
   ELEMENT_NAMES,
   ELEMENT_HINTS,
-  ELEMENT_REBUS,
+  ELEMOJI_PUZZLES,
   PLANETS,
   PLANET_BONUS,
   JUPITER_MOONS,
@@ -1006,31 +1006,38 @@ const elementGuessQuiz = new MultipleChoiceQuiz({
   `
 });
 
-// Element Rebus — each puzzle is a line of emoji plus a short wordplay /
-// pop-culture clue (ELEMENT_REBUS in science.json), and the player types the
-// element's name. Answers and accepted spellings come from ELEMENT_NAMES, so
-// "Aluminium", "Sulphur" etc. are accepted automatically. Each round draws 15
-// random puzzles; the Hint button reveals the first letter and the symbol.
-// To add a puzzle, append { symbol, emoji, clue } to ELEMENT_REBUS.
-const ELEMENT_REBUS_PER_ROUND = 15;
-const elementRebusQuiz = new PromptQuiz({
-  id: 'elementrebus',
-  pairs: ELEMENT_REBUS.map(({ symbol, emoji, clue }) => ({
-    prompt: emoji,
-    sub: clue,
-    answer: ELEMENT_NAMES[symbol].answer,
-    aliases: ELEMENT_NAMES[symbol].aliases || [],
-    hint: `Starts with \u201C${ELEMENT_NAMES[symbol].answer[0]}\u201D \u00B7 symbol ${symbol}`
-  })),
-  sampleSize: ELEMENT_REBUS_PER_ROUND,
+// Elemoji — wordplay / emoji puzzles for the elements. Each puzzle is a line of
+// emoji plus a short clue (ELEMOJI_PUZZLES in science.json) that mixes wordplay,
+// science, geography, history and pop culture; the player types the element's
+// name. Answers and accepted spellings come from ELEMENT_NAMES, so "Aluminium",
+// "Sulphur" etc. are accepted automatically, and one typo is forgiven on long
+// names (fuzzy). Each round draws 15 random puzzles; the Hint button reveals the
+// first letter, the length and the symbol.
+// To add a puzzle, append { symbol, emoji, clue } to ELEMOJI_PUZZLES. Keep the
+// element's own name out of the clue.
+const ELEMOJI_PER_ROUND = 15;
+const elemojiQuiz = new PromptQuiz({
+  id: 'elemoji',
+  pairs: ELEMOJI_PUZZLES.map(({ symbol, emoji, clue }) => {
+    const { answer } = ELEMENT_NAMES[symbol];
+    return {
+      prompt: emoji,
+      sub: clue,
+      answer,
+      aliases: ELEMENT_NAMES[symbol].aliases || [],
+      hint: `Starts with \u201C${answer[0]}\u201D \u00B7 ${answer.length} letters \u00B7 symbol ${symbol}`
+    };
+  }),
+  sampleSize: ELEMOJI_PER_ROUND,
   duration: 6*60,
   mode: 'text',
-  promptLabel: "which element does this rebus spell out?",
-  finalRollLabel: `Full roll \u2014 the ${ELEMENT_REBUS_PER_ROUND} puzzles in this round`,
+  fuzzy: true,
+  promptLabel: "which element hides in this puzzle?",
+  finalRollLabel: `Full roll \u2014 the ${ELEMOJI_PER_ROUND} puzzles in this round`,
   rulesHTML: `
-    &middot; A rebus appears \u2014 emoji plus a wordplay or pop-culture clue \u2014 ${ELEMENT_REBUS_PER_ROUND} puzzles per round, drawn from a pool of ${ELEMENT_REBUS.length}<br>
-    &middot; Type the name of the element it describes<br>
-    &middot; Stuck? Hint reveals the first letter and the element's symbol (no penalty), or Skip and it comes back around later<br>
+    &middot; An emoji puzzle appears with a clue \u2014 wordplay, science, geography, history or pop culture \u2014 ${ELEMOJI_PER_ROUND} puzzles per round, drawn from a pool of ${ELEMOJI_PUZZLES.length}<br>
+    &middot; Type the name of the element it points to (a single typo is forgiven on long names)<br>
+    &middot; Stuck? Hint reveals the first letter, the length and the element's symbol (no penalty), or Skip and it comes back around later<br>
     &middot; The round ends when you've solved them all or time runs out
   `
 });
