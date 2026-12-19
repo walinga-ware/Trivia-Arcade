@@ -1267,7 +1267,7 @@ const fastestAnimalsQuiz = new MultipleChoiceQuiz({
 });
 
 /* ============================================================
-   SCIENCE — ANIMALS: PUN SAFARI
+   SCIENCE — ANIMALS: EMOJI SAFARI
    Wordplay puzzles for animals, built on the same engine as Elementary
    Puzzles. Each puzzle is a line of emoji plus a short clue (ANIMAL_PUZZLES in
    science.json) that mixes rebuses, puns/homophones and references to pop
