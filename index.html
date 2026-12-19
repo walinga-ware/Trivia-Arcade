@@ -191,6 +191,10 @@
   }
   .quiz-prompt .prompt-label{ font-size:12px; color:var(--paper-dim); margin-bottom:10px; }
   .quiz-prompt .prompt-value{ font-family:'IBM Plex Sans', sans-serif; font-size:clamp(26px,6vw,38px); color:var(--paper); white-space:pre-line; line-height:1.5; }
+  /* rebus-style prompts: big emoji line, smaller clue line underneath */
+  .quiz-prompt .prompt-value .prompt-main{ display:block; letter-spacing:2px; overflow-wrap:anywhere; }
+  .quiz-prompt .prompt-value .prompt-sub{ display:block; margin:14px auto 0; max-width:34em; font-size:clamp(15px,3.6vw,18px); line-height:1.55; color:var(--paper-dim); }
+  .prompt-hint{ min-height:20px; text-align:center; font-size:14px; color:var(--brass); margin:0 2px 6px; }
   .flag-prompt .flag-image{
     display:block; margin:0 auto; max-width:280px; width:100%; height:auto;
     border:1px solid var(--line); border-radius:3px; box-shadow:0 4px 14px rgba(0,0,0,0.35);
@@ -831,7 +835,7 @@
 
     <!-- ============ PERIODIC TABLE ============ -->
     <details class="section">
-      <summary class="section-summary"><span><span class="chevron">▸</span>Periodic Table ⚛️</span><span class="quiz-count">5 quizzes</span></summary>
+      <summary class="section-summary"><span><span class="chevron">▸</span>Periodic Table ⚛️</span><span class="quiz-count">6 quizzes</span></summary>
     <div class="card-grid">
       <div class="card">
         <div class="tag">Free recall &middot; 118 items</div>
@@ -850,6 +854,12 @@
         <h3>Guess the Element</h3>
         <div class="meta" id="elementguess-meta"></div>
         <button class="btn-primary" onclick="showScreen('elementguess')">Play</button>
+      </div>
+      <div class="card">
+        <div class="tag">Prompted quiz &middot; 15 puzzles</div>
+        <h3>Element Rebus</h3>
+        <div class="meta" id="elementrebus-meta"></div>
+        <button class="btn-primary" onclick="showScreen('elementrebus')">Play</button>
       </div>
       <div class="card">
         <div class="tag">Map quiz &middot; 118 items</div>
