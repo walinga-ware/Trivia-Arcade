@@ -1400,5 +1400,1104 @@
       "emoji": "🪐☀️🔭",
       "clue": "Named for the astronomer who put the Sun at the center"
     }
+  ],
+  "ANIMAL_PUZZLES": [
+    {
+      "answer": "Moose",
+      "kind": "mammal",
+      "emoji": "🍫🍮 & 🐿️🤝📺",
+      "clue": "Rocky the Flying Squirrel’s antlered sidekick Bullwinkle, and a sound-alike of a fluffy chocolate dessert"
+    },
+    {
+      "answer": "Lemming",
+      "kind": "mammal",
+      "emoji": "🎮🚧⛏️ & 🏔️💨🤷",
+      "clue": "Disney’s 1958 White Wilderness staged their mass cliff-dive, a 1991 puzzle game had you rescue them, and followers of the crowd get this label"
+    },
+    {
+      "answer": "Hedgehog",
+      "kind": "mammal",
+      "emoji": "🌳🐖 & 🔵💨",
+      "clue": "A rebus (garden boundary + farm animal), Sega’s speedy blue mascot, and the creature who “knows one big thing” in Isaiah Berlin’s famous essay"
+    },
+    {
+      "answer": "Platypus",
+      "kind": "mammal",
+      "emoji": "🦆🦫🥚 & 🕵️🎩",
+      "clue": "Perry, the secret-agent pet from Phineas and Ferb: a duck-billed, beaver-tailed, egg-laying mammal from Australia"
+    },
+    {
+      "answer": "Llama",
+      "kind": "mammal",
+      "emoji": "👑➡️❓ & 🏔️🇵🇪",
+      "clue": "Disney’s Emperor Kuzco gets turned into one by Yzma, and spelled with one “L” it’s the title of a Tibetan monk"
+    },
+    {
+      "answer": "Beaver",
+      "kind": "mammal",
+      "emoji": "🇨🇦🏅 & 📺👦🏽 & 🌊🪵",
+      "clue": "Canada’s national animal, the dam-builder, and the Cleaver boy’s nickname in the 1957 sitcom Leave It to ___"
+    },
+    {
+      "answer": "Bison",
+      "kind": "mammal",
+      "emoji": "🪙5️⃣¢ & 🇺🇸🏞️",
+      "clue": "The U.S. national mammal since 2016, it’s the animal on the old “Buffalo nickel”, though it isn’t a true buffalo"
+    },
+    {
+      "answer": "Mongoose",
+      "kind": "mammal",
+      "emoji": "🐍⚔️ & 🚲🛞",
+      "clue": "Kipling’s Rikki-Tikki-Tavi was one, famed for battling cobras; also a BMX bike brand (and no relation to geese)"
+    },
+    {
+      "answer": "Jaguar",
+      "kind": "mammal",
+      "emoji": "🚗🇬🇧 & 🏈🌴 & 💻2️⃣",
+      "clue": "A British luxury car, Jacksonville’s NFL team, and Mac OS X 10.2"
+    },
+    {
+      "answer": "Puma",
+      "kind": "mammal",
+      "emoji": "👟🇩🇪 & 🌎🏔️",
+      "clue": "The Dassler brothers’ feuding gave us two sportswear rivals: Adidas and this one; it also has the widest range of any big wild land mammal in the Americas"
+    },
+    {
+      "answer": "Meerkat",
+      "kind": "mammal",
+      "emoji": "🦁👑🐗 & 🇷🇺🛡️💷",
+      "clue": "Timon from The Lion King, and the Russian-accented Aleksandr Orlov who hawks price-comparison sites in British ads"
+    },
+    {
+      "answer": "Hyena",
+      "aliases": [
+        "Hyaena"
+      ],
+      "kind": "mammal",
+      "emoji": "🌍😂 & 🦁🎬",
+      "clue": "Shenzi, Banzai and Ed from The Lion King, and the scavenger famous for its “laugh”"
+    },
+    {
+      "answer": "Sloth",
+      "kind": "mammal",
+      "emoji": "🧗🏽🍫 & 😴7️⃣ & 🏢🕰️",
+      "clue": "The Goonies’ gentle giant, one of the Seven Deadly Sins, and Zootopia’s slow-talking DMV clerk Flash"
+    },
+    {
+      "answer": "Chimpanzee",
+      "aliases": [
+        "Chimp"
+      ],
+      "kind": "mammal",
+      "emoji": "🚀1️⃣9️⃣6️⃣1️⃣ & 🌿🔬🇹🇿",
+      "clue": "Jane Goodall’s lifelong research subject, and “Ham” became the first of this species in space in 1961"
+    },
+    {
+      "answer": "Gorilla",
+      "kind": "mammal",
+      "emoji": "🍫🥁🎶 & 👩‍🔬🌫️",
+      "clue": "Cadbury’s 2007 ad had one drumming to Phil Collins, and Sigourney Weaver played Dian Fossey in the 1988 film about them “in the Mist”"
+    },
+    {
+      "answer": "Orangutan",
+      "aliases": [
+        "Orang utan",
+        "Orangutang"
+      ],
+      "kind": "mammal",
+      "emoji": "🧑🌳🇲🇾 & 🍺👊🎬",
+      "clue": "Malay for “person of the forest”, and Clyde in Clint Eastwood’s Every Which Way but Loose"
+    },
+    {
+      "answer": "Panda",
+      "kind": "mammal",
+      "emoji": "🌍🔒 & 🥋🥟",
+      "clue": "The WWF’s logo, and Po in Kung Fu ___"
+    },
+    {
+      "answer": "Polar bear",
+      "aliases": [
+        "Polar"
+      ],
+      "kind": "mammal",
+      "emoji": "🥤❄️1993 & 🐻‍❄️🍼🇩🇪",
+      "clue": "Coca-Cola’s holiday mascots since 1993, and Knut, the Berlin Zoo cub who became a global celebrity"
+    },
+    {
+      "answer": "Wolf",
+      "kind": "mammal",
+      "emoji": "📈💵🎬 & 🌕🏘️ & 👩🍼🏛️",
+      "clue": "Leonardo DiCaprio’s Jordan Belfort film, Twilight’s Jacob Black, and the she-version that nursed Romulus and Remus"
+    },
+    {
+      "answer": "Fox",
+      "kind": "mammal",
+      "emoji": "🔥🌐 & 👽📂 & 📺📰",
+      "clue": "The animal on the logo of Mozilla’s flaming browser (whose name actually nods to a red panda), Special Agent Mulder’s first name, and the “Fantastic Mr.” of Roald Dahl’s book"
+    },
+    {
+      "answer": "Rabbit",
+      "aliases": [
+        "Bunny",
+        "Hare"
+      ],
+      "kind": "mammal",
+      "emoji": "🧀🍞🇬🇧 & 🕳️👗🕰️",
+      "clue": "Welsh ___ is cheese on toast, Roger was framed, and Alice followed a white one down a hole"
+    },
+    {
+      "answer": "Lynx",
+      "kind": "mammal",
+      "emoji": "🕹️🌈 & 🧴🇬🇧",
+      "clue": "Atari’s 1989 handheld, the name Axe body spray goes by in the UK and Ireland, and a tufted-eared wildcat"
+    },
+    {
+      "answer": "Impala",
+      "kind": "mammal",
+      "emoji": "🚗🕵️👱‍♂️ & 🦌🌍",
+      "clue": "Chevrolet’s classic 1967 model driven by Supernatural’s Winchester brothers, and an African antelope with a black “M” on its rump"
+    },
+    {
+      "answer": "Mustang",
+      "kind": "mammal",
+      "emoji": "🐴🇺🇸🏜️ & 🚗1️⃣9️⃣6️⃣4️⃣ & 🎶👩",
+      "clue": "Ford’s pony car debuted in 1964, Wilson Pickett’s 1966 soul hit pleaded with “Sally” to slow down, and it’s the feral horse of the American West"
+    },
+    {
+      "answer": "Skunk",
+      "kind": "mammal",
+      "emoji": "🇫🇷💘🐈 & 🦌🌸",
+      "clue": "Looney Tunes’ romantic Frenchman Pepé Le Pew, and Flower in Bambi"
+    },
+    {
+      "answer": "Raccoon",
+      "aliases": [
+        "Racoon"
+      ],
+      "kind": "mammal",
+      "emoji": "🚀🦝🔫 & 🗑️🐼 & 🏹🌿",
+      "clue": "Marvel’s Rocket, Meeko from Pocahontas, and the masked bandit nicknamed the “trash panda”"
+    },
+    {
+      "answer": "Coyote",
+      "kind": "mammal",
+      "emoji": "🏜️💣📦 & 🍺🎬🤠",
+      "clue": "Wile E., the Road Runner’s Acme-obsessed pursuer, a Southwest howler, and the “Ugly” saloon in Piper Perabo’s 2000 film"
+    },
+    {
+      "answer": "Lemur",
+      "kind": "mammal",
+      "emoji": "🏝️🇲🇬👑 & 👻🏛️",
+      "clue": "Madagascar’s King Julien, and named by Linnaeus after Roman spirits of the dead"
+    },
+    {
+      "answer": "Okapi",
+      "kind": "mammal",
+      "emoji": "🦓🦵 + 🦒 & 🌳🇨🇬",
+      "clue": "The Congo’s “zebra giraffe”: striped legs, giraffe’s only living relative, unknown to Western science until 1901"
+    },
+    {
+      "answer": "Yak",
+      "kind": "mammal",
+      "emoji": "🏔️🧈🍵 & 💬🎶 & 🗣️",
+      "clue": "Tibetan butter-tea supplier, the Coasters’ 1958 chart-topper about chores and no back-talk, and what you do when you chat on and on"
+    },
+    {
+      "answer": "Wildebeest",
+      "aliases": [
+        "Gnu"
+      ],
+      "kind": "mammal",
+      "emoji": "🦁👨‍👦💨😢 & 🐧💻🆓",
+      "clue": "Great Migration star of the Serengeti, whose stampede trampled Mufasa; its other name inspired a recursive software acronym (“___’s Not Unix”)"
+    },
+    {
+      "answer": "Warthog",
+      "aliases": [
+        "Wart hog"
+      ],
+      "kind": "mammal",
+      "emoji": "🐗🎶🐜 & 🎮🪖🚙",
+      "clue": "Pumbaa from The Lion King, and the jeep-like vehicle in Halo"
+    },
+    {
+      "answer": "Ox",
+      "kind": "mammal",
+      "emoji": "🐂+🌊🚶 = 🎓🇬🇧",
+      "clue": "A rebus: this animal + a river crossing = England’s oldest university city; also Paul Bunyan’s big blue Babe"
+    },
+    {
+      "answer": "Antelope",
+      "kind": "mammal",
+      "emoji": "🐜+💍🏃",
+      "clue": "A rebus: an insect + running off to marry. And North America’s “American” version, the pronghorn, isn’t one of them"
+    },
+    {
+      "answer": "Anteater",
+      "kind": "mammal",
+      "emoji": "🐜+🍽️ & 🎓🏖️",
+      "clue": "A rebus (insect + diner); UC Irvine’s mascot, Peter, is one"
+    },
+    {
+      "answer": "Guinea pig",
+      "aliases": [
+        "Cavy"
+      ],
+      "kind": "mammal",
+      "emoji": "🇬🇳❌🐖❌ & 🧪🔬",
+      "clue": "Neither from Guinea nor a pig; a lab subject; and Peru’s traditional “cuy” dish"
+    },
+    {
+      "answer": "Armadillo",
+      "kind": "mammal",
+      "emoji": "🤠⭐ & 🛡️🇪🇸",
+      "clue": "Texas’ official small mammal, and in Spanish its name means “little armored one”"
+    },
+    {
+      "answer": "Aardvark",
+      "kind": "mammal",
+      "emoji": "🅰️🔤1️⃣ & 📺📚🧒",
+      "clue": "“Earth pig” in Afrikaans, first in the dictionary, and PBS’s Arthur Read"
+    },
+    {
+      "answer": "Squirrel",
+      "kind": "mammal",
+      "emoji": "🌰🐿️🧊 & 🦌🐿️📺",
+      "clue": "Scrat’s endless Ice Age acorn chase, and Rocky J. of Frostbite Falls"
+    },
+    {
+      "answer": "Chipmunk",
+      "aliases": [
+        "Chipmunks"
+      ],
+      "kind": "mammal",
+      "emoji": "🎤🎄🐿️🐿️🐿️ & 🌰🌰🎬",
+      "clue": "Alvin, Simon and Theodore, or Disney’s Chip ’n’ Dale"
+    },
+    {
+      "answer": "Mole",
+      "kind": "mammal",
+      "emoji": "🧪6️⃣ & 🕵️🏢 & 🌮🍫🌶️",
+      "clue": "Chemists count in them (Avogadro’s number), spies plant one inside agencies, and Mexico’s chocolate-chili sauce shares the name"
+    },
+    {
+      "answer": "Mouse",
+      "kind": "mammal",
+      "emoji": "🏰🎩 & 🖱️1️⃣9️⃣6️⃣4️⃣ & 🕰️🏃",
+      "clue": "Disney’s mascot, Douglas Engelbart’s 1960s invention, and Hickory Dickory Dock’s clock-climber"
+    },
+    {
+      "answer": "Rat",
+      "kind": "mammal",
+      "emoji": "👨‍🍳🍲 & 🕴️🎤🎰 & 1️⃣🈳",
+      "clue": "Pixar’s Parisian chef Remy, Sinatra’s “Pack”, and the first animal in the Chinese zodiac"
+    },
+    {
+      "answer": "Otter",
+      "kind": "mammal",
+      "emoji": "🌊🤝😴 & 🎓🍻🎬",
+      "clue": "Sea ones hold hands to sleep so they don’t drift apart; “Eric Stratton” in Animal House; Tarka in Henry Williamson’s novel"
+    },
+    {
+      "answer": "Seal",
+      "kind": "marine mammal",
+      "emoji": "🌹🎤 & 🪖🌊🏝️",
+      "clue": "Heidi Klum’s ex, who sang “Kiss from a Rose”, and the elite Navy “Team Six” (Sea, Air, Land)"
+    },
+    {
+      "answer": "Walrus",
+      "kind": "marine mammal",
+      "emoji": "🍄🎶 & 🔨🥾🥬",
+      "clue": "John Lennon’s “I Am the ___” and Lewis Carroll’s big talker who spoke of cabbages and kings with the Carpenter"
+    },
+    {
+      "answer": "Camel",
+      "kind": "mammal",
+      "emoji": "🌴🗓️❓ & 🌾🛑🔙",
+      "clue": "GEICO’s “Hump Day” star, the straw that broke whose back, and Old Joe on a cigarette pack"
+    },
+    {
+      "answer": "Sheep",
+      "kind": "mammal",
+      "emoji": "🧬🇬🇧1️⃣9️⃣9️⃣6️⃣ & 🌙1️⃣2️⃣3️⃣ & 📺🧶",
+      "clue": "Dolly was cloned in Scotland in 1996, you count them to fall asleep, and Aardman’s Shaun is one"
+    },
+    {
+      "answer": "Goat",
+      "kind": "mammal",
+      "emoji": "🏆🇺🇸🏀 & ♑🌊",
+      "clue": "An acronym for “Greatest Of All Time” (Jordan, Serena, Messi), and Capricorn’s symbol is half sea ___"
+    },
+    {
+      "answer": "Pig",
+      "kind": "mammal",
+      "emoji": "🚜📖 & 🗣️🇷🇴 & 🐷🍞🥓",
+      "clue": "Napoleon and Snowball in Orwell’s Animal Farm, Latin that isn’t, and Porky’s “That’s all, folks!”"
+    },
+    {
+      "answer": "Donkey",
+      "aliases": [
+        "Ass"
+      ],
+      "kind": "mammal",
+      "emoji": "🧌🗣️ & 🏳️‍🌈🔵 & 🎠📌",
+      "clue": "Eddie Murphy’s chatty role in Shrek, Eeyore’s species, and the Democratic Party’s symbol drawn by Thomas Nast"
+    },
+    {
+      "answer": "Elephant",
+      "kind": "mammal",
+      "emoji": "🏔️⚔️🇨🇳 & 🎪🦻 & 🏛️🔴",
+      "clue": "Hannibal marched them over the Alps; Dumbo’s big ears; and the GOP mascot first drawn by Thomas Nast"
+    },
+    {
+      "answer": "Rhinoceros",
+      "aliases": [
+        "Rhino"
+      ],
+      "kind": "mammal",
+      "emoji": "🏘️📖🎭 & 🕷️🦸🇷🇺",
+      "clue": "Eugène Ionesco’s absurdist play where a town transforms into them, and Spider-Man’s armored foe Aleksei Sytsevich"
+    },
+    {
+      "answer": "Hippopotamus",
+      "aliases": [
+        "Hippo"
+      ],
+      "kind": "mammal",
+      "emoji": "🌊🐴🇬🇷 & 🎲🍽️ & 🎄🎶1️⃣9️⃣5️⃣3️⃣",
+      "clue": "Greek for “river horse”, the board game’s “Hungry Hungry” eaters, and Gayla Peevey’s 1953 Christmas wish"
+    },
+    {
+      "answer": "Giraffe",
+      "kind": "mammal",
+      "emoji": "🧸🏪🎠 & 🦷🍼🇫🇷",
+      "clue": "Toys “R” Us mascot Geoffrey, the French teether Sophie la girafe, and the tallest land animal"
+    },
+    {
+      "answer": "Zebra",
+      "kind": "mammal",
+      "emoji": "🚦🚶 & 🎬🏝️🐒🦁",
+      "clue": "A pedestrian crossing, Marty from Madagascar (voiced by Chris Rock), and a stripey pattern unique to each individual"
+    },
+    {
+      "answer": "Cheetah",
+      "kind": "mammal",
+      "emoji": "🧀🕶️🧡 & 🦸‍♀️⚔️ & 🏃💨",
+      "clue": "Chester, the sunglasses-wearing Cheetos mascot, Wonder Woman’s clawed nemesis Barbara Minerva, and the fastest land animal"
+    },
+    {
+      "answer": "Panther",
+      "kind": "mammal",
+      "emoji": "🩷🕵️ & ⬛👑🌍 & 🏈🌀",
+      "clue": "The cartoon “Pink” mascot of the Inspector Clouseau films, T’Challa’s alter ego, and Carolina’s NFL team"
+    },
+    {
+      "answer": "Dingo",
+      "kind": "mammal",
+      "emoji": "🇦🇺🏜️🪨 & 👩‍🦰🎬🍂",
+      "clue": "Meryl Streep’s 1988 A Cry in the Dark retold the 1980 loss of baby Azaria Chamberlain at Uluru, blamed on this wild Australian canine"
+    },
+    {
+      "answer": "Wombat",
+      "aliases": [
+        "Wombats"
+      ],
+      "kind": "mammal",
+      "emoji": "🧊💩 & 🎸🇬🇧💃",
+      "clue": "Its droppings are cube-shaped, and a Liverpool band took its name for “Let’s Dance to Joy Division”"
+    },
+    {
+      "answer": "Koala",
+      "kind": "marsupial",
+      "emoji": "🌿😴22⏰ & 🖐️🔍",
+      "clue": "Not a bear: sleeps up to 22 hours a day on eucalyptus and has fingerprints nearly identical to ours"
+    },
+    {
+      "answer": "Kangaroo",
+      "aliases": [
+        "Roo"
+      ],
+      "kind": "marsupial",
+      "emoji": "✈️🔴🇦🇺 & 📺🦘 & ⚖️🤠",
+      "clue": "Qantas’s flying logo, Skippy the Bush ___, and a sham “court” with no legal authority"
+    },
+    {
+      "answer": "Tasmanian devil",
+      "aliases": [
+        "Tassie devil"
+      ],
+      "kind": "marsupial",
+      "emoji": "🌀🐃🐱🥕 & 🥵🌀 & 🐾😷",
+      "clue": "Looney Tunes’ spinning Taz is based on this marsupial, now threatened by a contagious facial cancer"
+    },
+    {
+      "answer": "Tasmanian tiger",
+      "aliases": [
+        "Thylacine"
+      ],
+      "kind": "marsupial",
+      "emoji": "🐅🏝️🇦🇺 & 🕰️1️⃣9️⃣3️⃣6️⃣",
+      "clue": "Nicknamed for a big striped cat plus the Australian island state where the last known captive died at Hobart’s zoo in 1936"
+    },
+    {
+      "answer": "Opossum",
+      "aliases": [
+        "Possum"
+      ],
+      "kind": "marsupial",
+      "emoji": "💀🎭🌙 & 🇺🇸🌎",
+      "clue": "Plays dead when scared; the only marsupial native to the U.S. and Canada"
+    },
+    {
+      "answer": "Bat",
+      "aliases": [
+        "Bats"
+      ],
+      "kind": "mammal",
+      "emoji": "🏏⚾ & 🌙🧛 & 🦸‍♂️➖",
+      "clue": "What a cricketer or baseball player swings, the only mammal that truly flies, and Gotham’s hero minus “man”"
+    },
+    {
+      "answer": "Penguin",
+      "kind": "bird",
+      "emoji": "🦇☂️🎩 & 🍫🍪 & 📚🟠",
+      "clue": "Batman’s umbrella-toting foe Oswald Cobblepot, McVitie’s chocolate biscuit, and the publisher with the orange paperbacks"
+    },
+    {
+      "answer": "Kiwi",
+      "kind": "bird",
+      "emoji": "🥝🟢 & 🇳🇿🙋 & 🪽❌",
+      "clue": "A fuzzy brown-skinned fruit, a flightless bird, and the nickname for a New Zealander"
+    },
+    {
+      "answer": "Raven",
+      "aliases": [
+        "Ravens"
+      ],
+      "kind": "bird",
+      "emoji": "🏰🇬🇧👑 & 🏈🟣🏙️ & 🖤🗣️",
+      "clue": "Edgar Allan Poe’s “Nevermore” speaker, Baltimore’s NFL team, and the Tower of London’s guardians of the kingdom"
+    },
+    {
+      "answer": "Owl",
+      "kind": "bird",
+      "emoji": "⚡👓✉️ & 🟢📚🌐 & 🧸🐻🍯",
+      "clue": "Harry Potter’s Hedwig, the Duolingo mascot, and Winnie-the-Pooh’s pedantic friend"
+    },
+    {
+      "answer": "Dove",
+      "aliases": [
+        "Doves"
+      ],
+      "kind": "bird",
+      "emoji": "🧼🕊️ & 🍫🇺🇸 & 🏊‍♂️⬇️",
+      "clue": "Noah’s olive-branch carrier, a Unilever soap, Mars’s American chocolate, and, in American English, what you did off the high board"
+    },
+    {
+      "answer": "Swan",
+      "kind": "bird",
+      "emoji": "🩰🌊🎶 & 🖤🎬🏆 & 🦆➡️",
+      "clue": "Tchaikovsky’s lake, Natalie Portman’s Oscar-winning 2010 thriller (Black ___), and the Ugly Duckling’s destiny"
+    },
+    {
+      "answer": "Flamingo",
+      "aliases": [
+        "Flamingos"
+      ],
+      "kind": "bird",
+      "emoji": "🎰🏨🕴️ & 🏑👸🕳️ & 🩷🏡🌱",
+      "clue": "Bugsy Siegel’s Las Vegas hotel, the mallets in Alice’s Wonderland croquet, and the pink lawn ornament"
+    },
+    {
+      "answer": "Pelican",
+      "kind": "bird",
+      "emoji": "📚⚖️🎬 & 🏀🎷🏙️ & ⚜️🟤",
+      "clue": "John Grisham’s legal thriller (The ___ Brief), New Orleans’ NBA team, and Louisiana’s state bird"
+    },
+    {
+      "answer": "Puffin",
+      "kind": "bird",
+      "emoji": "🐧📚🧒 & 🇮🇸🤡🐦",
+      "clue": "Penguin Books’ children’s imprint, and Iceland’s clown-faced seabird"
+    },
+    {
+      "answer": "Albatross",
+      "kind": "bird",
+      "emoji": "⚓🧓📜 & ⛳3️⃣⬇️",
+      "clue": "Coleridge’s Ancient Mariner shot one and wore it round his neck; in golf, three under par"
+    },
+    {
+      "answer": "Condor",
+      "kind": "bird",
+      "emoji": "🕵️🎬1️⃣9️⃣7️⃣5️⃣ & 🎶🇵🇪🏔️",
+      "clue": "Robert Redford’s Three Days of the ___, and Simon & Garfunkel’s “El ___ Pasa”, the Andes’ giant soarer"
+    },
+    {
+      "answer": "Mockingbird",
+      "aliases": [
+        "Mocking bird"
+      ],
+      "kind": "bird",
+      "emoji": "🚫🔫⚖️📖 & 🏹🔥🎀",
+      "clue": "Atticus Finch says it’s a sin to kill one, and Katniss’s pin shows a relative’s name"
+    },
+    {
+      "answer": "Woodpecker",
+      "kind": "bird",
+      "emoji": "🪵🐦 & 🔴🤪🪓",
+      "clue": "A rebus, and Walter Lantz’s red-crested cartoon star named Woody"
+    },
+    {
+      "answer": "Roadrunner",
+      "aliases": [
+        "Road runner"
+      ],
+      "kind": "bird",
+      "emoji": "🛣️🏃 & 💨🥜📦",
+      "clue": "A rebus, Looney Tunes’ “Beep! Beep!” speedster, and New Mexico’s state bird"
+    },
+    {
+      "answer": "Magpie",
+      "aliases": [
+        "Magpies"
+      ],
+      "kind": "bird",
+      "emoji": "⚫⚪⚽🏙️ & 1️⃣😢2️⃣😄 & ✨💍🧺",
+      "clue": "Newcastle United’s nickname, the counting rhyme “one for sorrow”, and a thief of shiny things"
+    },
+    {
+      "answer": "Cuckoo",
+      "kind": "bird",
+      "emoji": "🏥🏆1️⃣9️⃣7️⃣5️⃣ & 🕰️🇩🇪🌲 & 🥣🍫🤪",
+      "clue": "One Flew Over the ___’s Nest, the Black Forest clock, and “for Cocoa Puffs”"
+    },
+    {
+      "answer": "Rooster",
+      "aliases": [
+        "Cockerel"
+      ],
+      "kind": "bird",
+      "emoji": "🤠👁️‍🗨️🏆 & 1️⃣0️⃣🐉🀄 & 🌅🔔",
+      "clue": "John Wayne’s eye-patched marshal Cogburn, the tenth sign of the Chinese zodiac, and the one that crows at dawn"
+    },
+    {
+      "answer": "Toucan",
+      "aliases": [
+        "Toucans"
+      ],
+      "kind": "bird",
+      "emoji": "🥣🌈👃 & 🍺🎩 & 2️⃣🥫",
+      "clue": "Froot Loops’ Sam, Guinness’s old ad mascot, and a pun on “two can”"
+    },
+    {
+      "answer": "Ostrich",
+      "kind": "bird",
+      "emoji": "👶🥚🏜️ & 🙈🏖️",
+      "clue": "The largest living bird, and the one that supposedly buries its head in the sand (it doesn’t)"
+    },
+    {
+      "answer": "Peacock",
+      "aliases": [
+        "Peafowl"
+      ],
+      "kind": "bird",
+      "emoji": "🕵️🏠🕯️ & 📺🌈🅽 & 💃🪶",
+      "clue": "Mrs. ___ in the board game Clue, NBC’s colorful network logo, and a male fanning his “eyes”"
+    },
+    {
+      "answer": "Turkey",
+      "kind": "bird",
+      "emoji": "🇹🇷🕌 & 🧓🇺🇸🏛️ & 🎳🎳🎳",
+      "clue": "Istanbul’s country, Benjamin Franklin’s alleged pick for the national bird, and three bowling strikes in a row"
+    },
+    {
+      "answer": "Vulture",
+      "kind": "bird",
+      "emoji": "🕸️🦸🛠️ & 🎬1️⃣7️⃣ & 💀🍖",
+      "clue": "Michael Keaton’s winged villain in Spider-Man: Homecoming, and a bald-headed carrion eater"
+    },
+    {
+      "answer": "Eagle",
+      "aliases": [
+        "Eagles"
+      ],
+      "kind": "bird",
+      "emoji": "🌕🛬1️⃣9️⃣6️⃣9️⃣ & 🎸🏨🌴 & ⛳2️⃣⬇️",
+      "clue": "“The ___ has landed” (Apollo 11’s lunar module), the Hotel California band, and two under par in golf"
+    },
+    {
+      "answer": "Falcon",
+      "kind": "bird",
+      "emoji": "🚀🌌🕹️ & 🕵️🏆🖤 & 🚀🛰️♻️",
+      "clue": "Han Solo’s Millennium ___, Sam Spade’s Maltese ___, and SpaceX’s reusable rocket"
+    },
+    {
+      "answer": "Parrot",
+      "aliases": [
+        "Parrots"
+      ],
+      "kind": "bird",
+      "emoji": "🇳🇴🔵💀🛒 & 🏴‍☠️🦜🗣️",
+      "clue": "Monty Python’s Norwegian Blue was declared an ex-___, and a pirate’s shoulder buddy that repeats everything"
+    },
+    {
+      "answer": "Duck",
+      "kind": "bird",
+      "emoji": "🇨🇳🍽️ & 🦆🛡️📞 & 🎯⬇️",
+      "clue": "Peking ___, Aflac’s quacking mascot, and what you do when a ball is flying at your head"
+    },
+    {
+      "answer": "Dodo",
+      "kind": "bird",
+      "emoji": "🏝️🇲🇺💀1️⃣6️⃣6️⃣2️⃣ & 👧🐰🏃🌀",
+      "clue": "Mauritius’s extinct flightless bird, last widely accepted sighting in 1662, and the Caucus-Race referee in Alice in Wonderland"
+    },
+    {
+      "answer": "Seagull",
+      "aliases": [
+        "Gull",
+        "Sea gull"
+      ],
+      "kind": "bird",
+      "emoji": "🎭🇷🇺1️⃣8️⃣9️⃣6️⃣ & 📖🏖️🛫 & 🐠🏝️😤",
+      "clue": "Anton Chekhov’s play, Jonathan Livingston ___, and Nemo’s “Mine! Mine!” pests"
+    },
+    {
+      "answer": "Sparrow",
+      "kind": "bird",
+      "emoji": "🏴‍☠️🧢🍾 & 🎤🇫🇷🌹",
+      "clue": "Johnny Depp’s Captain Jack, and the Paris-slang meaning of Édith Piaf’s stage name"
+    },
+    {
+      "answer": "Robin",
+      "kind": "bird",
+      "emoji": "🦇👦🟥🟢 & 🏹🌲🏰 & 🌸🥇🇺🇸",
+      "clue": "Batman’s Boy Wonder, Sherwood’s Hood, and a harbinger of spring in America"
+    },
+    {
+      "answer": "Canary",
+      "kind": "bird",
+      "emoji": "⛏️💨⚠️ & 🏝️🐕🇪🇸",
+      "clue": "The miner’s early-warning pet, and the Atlantic islands named from the Latin for “dogs”, not for this yellow songbird"
+    },
+    {
+      "answer": "Kookaburra",
+      "kind": "bird",
+      "emoji": "🌳😂🇦🇺 & 🎶🐦",
+      "clue": "Australia’s laughing kingfisher, famed from the old Girl Guides campfire song about sitting in a gum tree"
+    },
+    {
+      "answer": "Emu",
+      "kind": "bird",
+      "emoji": "🪖🔫1️⃣9️⃣3️⃣2️⃣🇦🇺 & 🦤🏃",
+      "clue": "Australia’s army fought and lost a 1932 “war” against this flightless bird in Western Australia"
+    },
+    {
+      "answer": "Pigeon",
+      "kind": "bird",
+      "emoji": "🐖+⏳ & 📩✈️🏠 & 🏙️🍞",
+      "clue": "A rebus (farm animal + a very long age), a homing messenger, and the passenger kind went extinct with Martha in 1914"
+    },
+    {
+      "answer": "Hummingbird",
+      "aliases": [
+        "Hummingbirds"
+      ],
+      "kind": "bird",
+      "emoji": "🐦⬅️ & 🎵🌺🪽",
+      "clue": "The only birds that can fly backwards, named for the sound of their rapid wings"
+    },
+    {
+      "answer": "Chameleon",
+      "kind": "reptile",
+      "emoji": "🎤🌈1️⃣9️⃣8️⃣3️⃣ & 🌿🎨 & 👸🏰💇",
+      "clue": "Boy George’s “Karma ___”, Pascal from Tangled, and a master of colour-changing camouflage"
+    },
+    {
+      "answer": "Gecko",
+      "kind": "reptile",
+      "emoji": "🛡️🚗💷 & 💼🤑📈",
+      "clue": "GEICO’s Cockney mascot, whose spelling swaps a letter with Wall Street’s Gordon"
+    },
+    {
+      "answer": "Cobra",
+      "kind": "reptile",
+      "emoji": "🥋🐍🏆 & 🪖🎖️🔴 & 👑🏺🇪🇬",
+      "clue": "Karate Kid’s villainous dojo “___ Kai”, G.I. Joe’s villains, and the rearing symbol on pharaohs’ crowns"
+    },
+    {
+      "answer": "Python",
+      "kind": "reptile",
+      "emoji": "🎪✈️🎭 & 💻👨‍💻🐍 & 🌴🐊🇺🇸",
+      "clue": "Monty’s Flying Circus, the programming language named after them, and the invasive Burmese one in Florida’s Everglades"
+    },
+    {
+      "answer": "Viper",
+      "aliases": [
+        "Vipers"
+      ],
+      "kind": "reptile",
+      "emoji": "🐍🔴👑🏜️ & 🚗🔟 & ✈️🎖️🎬",
+      "clue": "Oberyn Martell’s Game of Thrones nickname (the Red ___), Dodge’s V10 sports car, and Top Gun’s Mike Metcalf’s call sign"
+    },
+    {
+      "answer": "Anaconda",
+      "kind": "reptile",
+      "emoji": "🎬🌴🇧🇷💃1️⃣9️⃣9️⃣7️⃣ & 🎤🍑2️⃣0️⃣1️⃣4️⃣",
+      "clue": "Jennifer Lopez’s Amazon horror film, Nicki Minaj’s 2014 hit built on “Baby Got Back”, and the heaviest snake"
+    },
+    {
+      "answer": "Komodo dragon",
+      "aliases": [
+        "Komodo"
+      ],
+      "kind": "reptile",
+      "emoji": "🏝️🇮🇩 + 🐲🔥",
+      "clue": "An Indonesian island plus a mythical fire-breather: the world’s heaviest lizard"
+    },
+    {
+      "answer": "Tortoise",
+      "aliases": [
+        "Tortoises"
+      ],
+      "kind": "reptile",
+      "emoji": "🏝️🇪🇨🐢 & 🐇🏁🐌 & 🇪🇸🗣️",
+      "clue": "Galápagos is old Spanish for them, Aesop’s slow-but-steady winner against a hare, and Lonesome George (died 2012)"
+    },
+    {
+      "answer": "Crocodile",
+      "aliases": [
+        "Croc"
+      ],
+      "kind": "reptile",
+      "emoji": "👕🐊🎾 & ⏰👨‍✈️🪝 & 😭💧",
+      "clue": "The Lacoste logo, Captain Hook’s Tick-Tock pursuer, and what a hypocrite cries"
+    },
+    {
+      "answer": "Frog",
+      "aliases": [
+        "Frogs"
+      ],
+      "kind": "amphibian",
+      "emoji": "🟢🎭🎤 & 🕹️🚗🌊 & 😘👑",
+      "clue": "Kermit’s species, the arcade game that dodges traffic, and what you supposedly must kiss to find a prince"
+    },
+    {
+      "answer": "Axolotl",
+      "aliases": [
+        "Axolotls"
+      ],
+      "kind": "amphibian",
+      "emoji": "🇲🇽🚶🐟 & ⛏️🩷🟦 & 🦎🔄🦵",
+      "clue": "The “Mexican walking fish” that is actually a salamander, a pink Minecraft mob, and a champion limb-regrower"
+    },
+    {
+      "answer": "Clownfish",
+      "aliases": [
+        "Clown fish",
+        "Anemonefish",
+        "Anemone fish"
+      ],
+      "kind": "fish",
+      "emoji": "🎬🔍🐠 & 🌺🌊 & ♂️➡️♀️",
+      "clue": "Pixar’s Nemo and Marlin, which live in anemones, and where every one starts life male and can switch"
+    },
+    {
+      "answer": "Catfish",
+      "kind": "fish",
+      "emoji": "🐱🐟 & 📱🎭📺",
+      "clue": "A rebus, a whiskered bottom-feeder, and the 2010 documentary and MTV series about online fake identities"
+    },
+    {
+      "answer": "Shark",
+      "kind": "fish",
+      "emoji": "🎬🌊🎻1️⃣9️⃣7️⃣5️⃣ & 👶🎶 & 💳🎱💰",
+      "clue": "Jaws, the “doo doo doo” kids’ hit, and a card or pool hustler or a predatory lender"
+    },
+    {
+      "answer": "Barracuda",
+      "kind": "fish",
+      "emoji": "🎸👭1️⃣9️⃣7️⃣7️⃣ & 🐠😢🎬",
+      "clue": "Heart’s hard-rock single, and the toothy predator who takes Nemo’s mother in the opening of Finding Nemo"
+    },
+    {
+      "answer": "Stingray",
+      "aliases": [
+        "Sting ray"
+      ],
+      "kind": "fish",
+      "emoji": "🚗🌊1️⃣9️⃣6️⃣3️⃣ & 🏝️🇰🇾🤿",
+      "clue": "Corvette’s “Sting ___”, and the Cayman Islands’ famous sandbar city"
+    },
+    {
+      "answer": "Eel",
+      "aliases": [
+        "Eels"
+      ],
+      "kind": "fish",
+      "emoji": "🥘🇬🇧🥧 & ⚡🐟❌ & 🪱🌊",
+      "clue": "Cockney London’s jellied dish, and the “electric” one is really a knifefish"
+    },
+    {
+      "answer": "Octopus",
+      "aliases": [
+        "Octopuses",
+        "Octopi"
+      ],
+      "kind": "mollusc",
+      "emoji": "⚽🏆🔮2️⃣0️⃣1️⃣0️⃣ & 🥁🎶🌊🌺",
+      "clue": "Paul the oracle of the 2010 World Cup, and Ringo’s “___’s Garden”"
+    },
+    {
+      "answer": "Jellyfish",
+      "aliases": [
+        "Jelly fish",
+        "Jelly",
+        "Jellies"
+      ],
+      "kind": "sea creature",
+      "emoji": "🍇🐟❌ & 🧠❌❤️❌",
+      "clue": "Neither a toast spread nor a vertebrate: no brain, heart or bones, and it stings with its tentacles"
+    },
+    {
+      "answer": "Seahorse",
+      "aliases": [
+        "Sea horse"
+      ],
+      "kind": "fish",
+      "emoji": "🌊🐴 & 👨🤰👶 & 🧠📍",
+      "clue": "A rebus; the dads give birth; and its Latin name “Hippocampus” is also where your brain files memories"
+    },
+    {
+      "answer": "Starfish",
+      "aliases": [
+        "Star fish",
+        "Sea star"
+      ],
+      "kind": "sea creature",
+      "emoji": "🧽🟡🤝🌟 & 🦾🔁",
+      "clue": "SpongeBob’s best pal Patrick is one, though it’s not a fish; it regrows lost arms"
+    },
+    {
+      "answer": "Orca",
+      "aliases": [
+        "Killer whale"
+      ],
+      "kind": "marine mammal",
+      "emoji": "🎣🚤🦈🎬 & 🐋🇺🇸🎬 & 🐬👑",
+      "clue": "Quint’s Jaws boat, Free Willy’s star, and the largest member of the dolphin family"
+    },
+    {
+      "answer": "Narwhal",
+      "aliases": [
+        "Narwhale"
+      ],
+      "kind": "marine mammal",
+      "emoji": "🦄🌊 & 🧊🇬🇱🦷",
+      "clue": "Vikings traded its tusk as “unicorn horn”; it is actually a very long left canine of this Arctic whale"
+    },
+    {
+      "answer": "Dolphin",
+      "kind": "marine mammal",
+      "emoji": "📺🐬1️⃣9️⃣6️⃣4️⃣ & 🏈🏖️🟠 & 🌍🛸👋🐟",
+      "clue": "Flipper, Miami’s NFL team, and Douglas Adams’s Earth-leavers saying “So long and thanks for all the fish”"
+    },
+    {
+      "answer": "Crab",
+      "kind": "crustacean",
+      "emoji": "♋️🦀 & 🌊🎶🧜‍♀️ & 💰🍔🧽",
+      "clue": "Cancer’s zodiac symbol, Sebastian in The Little Mermaid, and Eugene Krabs of SpongeBob"
+    },
+    {
+      "answer": "Lobster",
+      "kind": "crustacean",
+      "emoji": "👩‍🦳🎸💍 & 🍽️🔴🇺🇸 & 🎬🧍🐾",
+      "clue": "Phoebe on Friends said “He’s her ___”, Maine’s signature roll, and Colin Farrell’s 2015 dating dystopia"
+    },
+    {
+      "answer": "Spider",
+      "kind": "arachnid",
+      "emoji": "🕷️🕸️🐷💬 & 🧑‍🎤🕸️ & 🧔🏾🇬🇭",
+      "clue": "Charlotte spelled “Some Pig” in her web, West Africa’s trickster Anansi, and Peter Parker’s superhero name"
+    },
+    {
+      "answer": "Scorpion",
+      "kind": "arachnid",
+      "emoji": "🥷🟡🔗 & 🐸🌊💀 & ♏️",
+      "clue": "Mortal Kombat’s “Get over here!” ninja, the stinger who couldn’t resist the frog, and the Zodiac’s Scorpio"
+    },
+    {
+      "answer": "Ant",
+      "kind": "insect",
+      "emoji": "🍂🥾🎻 & 🦸‍♂️🔬 & 🎤🎩",
+      "clue": "Aesop’s hard-working winter planner, Paul Rudd’s Marvel hero (___-Man), and ’80s pop star Adam"
+    },
+    {
+      "answer": "Bee",
+      "aliases": [
+        "Bees"
+      ],
+      "kind": "insect",
+      "emoji": "📚🔤🏆 & 🎬👔 & 👑🍯",
+      "clue": "The spelling kind, Jerry Seinfeld’s Barry B. Benson, and the “Queen” of a hive"
+    },
+    {
+      "answer": "Butterfly",
+      "kind": "insect",
+      "emoji": "🧈+🪰 & 🌪️🇧🇷🇺🇸 & 🏊",
+      "clue": "A rebus; the chaos-theory effect that a flap in Brazil sets off a tornado in Texas; also a swimming stroke"
+    },
+    {
+      "answer": "Moth",
+      "kind": "insect",
+      "emoji": "🔥💡 & 🦇🔮🤐 & 🐉🦋🇯🇵",
+      "clue": "Drawn to a flame; the death’s-head kind is hidden in victims’ throats in Silence of the Lambs; and Godzilla’s winged kaiju pal"
+    },
+    {
+      "answer": "Firefly",
+      "aliases": [
+        "Fireflies",
+        "Lightning bug"
+      ],
+      "kind": "insect",
+      "emoji": "🚀🤠📺2️⃣0️⃣0️⃣2️⃣ & ✨🌌🪰",
+      "clue": "Joss Whedon’s short-lived space Western about Captain Reynolds and his ship Serenity, and a bioluminescent beetle"
+    },
+    {
+      "answer": "Ladybug",
+      "aliases": [
+        "Ladybird",
+        "Lady bug"
+      ],
+      "kind": "insect",
+      "emoji": "🇬🇧🐦 & 🔴⚫️ & 🐞",
+      "clue": "Marinette’s superhero alter ego in Miraculous, Eric Carle’s “Grouchy” one, and a spotted beetle that Brits call by swapping its second half for a feathered flyer"
+    },
+    {
+      "answer": "Mosquito",
+      "kind": "insect",
+      "emoji": "🦖🧬🟠 & 🌍☠️🦟",
+      "clue": "Jurassic Park’s DNA donor trapped in amber, and the planet’s deadliest animal to humans"
+    },
+    {
+      "answer": "Beetle",
+      "aliases": [
+        "Beetles"
+      ],
+      "kind": "insect",
+      "emoji": "🚗🇩🇪1️⃣9️⃣3️⃣8️⃣ & 🎸🇬🇧🎤 & 🪲🏺🇪🇬",
+      "clue": "Volkswagen’s “Bug”, the Liverpool band’s name pun, and Egypt’s sacred scarab"
+    },
+    {
+      "answer": "Dragonfly",
+      "kind": "insect",
+      "emoji": "🐉+🪰 & 🌊🪶⏳",
+      "clue": "A rebus; its ancient relatives had wingspans over two feet"
+    },
+    {
+      "answer": "Caterpillar",
+      "aliases": [
+        "Caterpillars"
+      ],
+      "kind": "insect",
+      "emoji": "🍎🍐🍓🍰 & 🚜🟨",
+      "clue": "Eric Carle’s “Very Hungry” one eats through a Saturday’s snacks, and the yellow-bulldozer company shares its name"
+    },
+    {
+      "answer": "Mantis",
+      "aliases": [
+        "Praying mantis"
+      ],
+      "kind": "insect",
+      "emoji": "🙏🦗💀 & 🐼🥋🟢 & 🛸👁️",
+      "clue": "The “praying” insect, Kung Fu Panda’s Master of the Furious Five, and Guardians of the Galaxy’s empath"
+    },
+    {
+      "answer": "Grasshopper",
+      "kind": "insect",
+      "emoji": "🥋👴🏽🪨✋ & 🎻🍂🐜",
+      "clue": "Kung Fu’s Master Po calls Caine this nickname, and Aesop’s fiddling carefree insect"
+    },
+    {
+      "answer": "Cricket",
+      "aliases": [
+        "Crickets"
+      ],
+      "kind": "insect",
+      "emoji": "🧞‍♂️🌟🎩 & 🏏🇮🇳🇬🇧 & 🌡️🎵",
+      "clue": "Pinocchio’s conscience Jiminy, a sport with wickets, and the chirper whose rate tells you the temperature (Dolbear’s Law)"
+    },
+    {
+      "answer": "Flea",
+      "kind": "insect",
+      "emoji": "🌶️🎸🔴 & 🛍️🧸 & 🦘🔝",
+      "clue": "The Red Hot Chili Peppers’ bassist, a secondhand market, and the insect that can jump 100x its height"
+    },
+    {
+      "answer": "Snail",
+      "kind": "mollusc",
+      "emoji": "🧽🐌🔔 & 📬🐌 & 🇫🇷🍽️",
+      "clue": "SpongeBob’s meowing pet Gary, slow mail, and French escargot"
+    },
+    {
+      "answer": "Worm",
+      "aliases": [
+        "Worms"
+      ],
+      "kind": "worm",
+      "emoji": "🐦⏰🐛 & 🏜️🪱🌌 & 📖🤓",
+      "clue": "What the early bird catches, Dune’s giant sand creature, and a bookish reader"
+    },
+    {
+      "answer": "Beagle",
+      "kind": "mammal",
+      "emoji": "🚢🐢🌴1️⃣8️⃣3️⃣1️⃣ & 🐶🏠🛩️🔴🧣",
+      "clue": "Charles Darwin’s ship, HMS ___, and Snoopy’s breed"
+    },
+    {
+      "answer": "Husky",
+      "kind": "mammal",
+      "emoji": "🛷🐕🩸💉1️⃣9️⃣2️⃣5️⃣ & 🏫🔵🏀 & 😶🗣️",
+      "clue": "Balto was a Siberian one on the 1925 serum run to Nome, UConn’s mascot, and a word for a hoarse, gravelly voice"
+    },
+    {
+      "answer": "Dalmatian",
+      "kind": "mammal",
+      "emoji": "🐶🐶1️⃣0️⃣1️⃣ & 🧥💀🚬 & 🇭🇷🌊",
+      "clue": "Pongo and Perdita’s puppies, Cruella de Vil’s fur-coat target, and a coastal region of Croatia gave them their name"
+    },
+    {
+      "answer": "Poodle",
+      "kind": "mammal",
+      "emoji": "🇩🇪💦 & 🇬🇧🗞️🤝🇺🇸",
+      "clue": "Tony Blair was mocked as “Bush’s ___” in the British press, and the name comes from the German “Pudel”, “to splash”; they were bred to retrieve ducks"
+    },
+    {
+      "answer": "Bulldog",
+      "kind": "mammal",
+      "emoji": "🇬🇧🚬🎩 & 🎓🔵🏫 & 🏈🔴⚫",
+      "clue": "Churchill’s tenacious nickname, Yale’s Handsome Dan, and Georgia’s Uga"
+    },
+    {
+      "answer": "Greyhound",
+      "kind": "mammal",
+      "emoji": "🪖🌊🎬2️⃣0️⃣2️⃣0️⃣ & 🚌🏃",
+      "clue": "Tom Hanks’s 2020 WWII Atlantic convoy film, the long-distance bus line, and the fastest dog breed"
+    },
+    {
+      "answer": "Chihuahua",
+      "kind": "mammal",
+      "emoji": "🇲🇽🏜️ & 👱‍♀️👗🎀🎬 & 🌮🔔",
+      "clue": "Mexico’s largest state, Elle Woods’s dog Bruiser, and Taco Bell’s “Yo quiero” mascot"
+    },
+    {
+      "answer": "Hornet",
+      "aliases": [
+        "Hornets"
+      ],
+      "kind": "insect",
+      "emoji": "🥷👊🎬1️⃣9️⃣6️⃣6️⃣ & 🏀💜🏙️",
+      "clue": "Bruce Lee’s Kato fought alongside The Green ___, and Charlotte’s NBA team"
+    }
   ]
 }

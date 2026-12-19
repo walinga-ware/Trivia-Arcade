@@ -84,6 +84,7 @@ const {
   CACTI,
   LARGEST_ANIMALS_TRIVIA,
   FASTEST_ANIMALS_QUIZ,
+  ANIMAL_PUZZLES,
   CONNECTORS_QUIZZES,
   AIR_TRAVEL_QUIZ,
   AIRPORT_CODES_QUIZ,
@@ -1262,6 +1263,48 @@ const fastestAnimalsQuiz = new MultipleChoiceQuiz({
     &middot; Pick the matching animal from 4 options<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 10 or time runs out
+  `
+});
+
+/* ============================================================
+   SCIENCE — ANIMALS: PUN SAFARI
+   Wordplay puzzles for animals, built on the same engine as Elementary
+   Puzzles. Each puzzle is a line of emoji plus a short clue (ANIMAL_PUZZLES in
+   science.json) that mixes rebuses, puns/homophones and references to pop
+   culture, geography or history; the player types the animal's name.
+   Each round draws 15 random puzzles; typed answers are forgiven one typo on
+   long names (fuzzy), and the Hint button reveals the kind of animal, its
+   first letter and its length.
+   To add a puzzle, append { answer, aliases?, kind, emoji, clue } to
+   ANIMAL_PUZZLES. Keep the animal's own name (and any alias) out of the clue,
+   and keep every emoji line unique (results are keyed by it).
+   ============================================================ */
+const ANIMAL_PUZZLES_PER_ROUND = 15;
+const punSafariQuiz = new PromptQuiz({
+  id: 'punsafari',
+  pairs: ANIMAL_PUZZLES.map(({ answer, aliases, kind, emoji, clue }) => {
+    const lens = answer.split(' ').map(w => w.length);
+    const letters = lens.length > 1 ? `${lens.join(' + ')} letters` : `${lens[0]} letters`;
+    const article = /^[aeiou]/i.test(kind) ? 'An' : 'A';
+    return {
+      prompt: emoji,
+      sub: clue,
+      answer,
+      aliases: aliases || [],
+      hint: `${article} ${kind} \u00B7 starts with \u201C${answer[0]}\u201D \u00B7 ${letters}`
+    };
+  }),
+  sampleSize: ANIMAL_PUZZLES_PER_ROUND,
+  duration: 6*60,
+  mode: 'text',
+  fuzzy: true,
+  promptLabel: "which animal hides in this puzzle?",
+  finalRollLabel: `Full roll \u2014 the ${ANIMAL_PUZZLES_PER_ROUND} puzzles in this round`,
+  rulesHTML: `
+    &middot; An emoji puzzle appears with a clue \u2014 rebuses, puns, pop culture, geography or history \u2014 ${ANIMAL_PUZZLES_PER_ROUND} puzzles per round, drawn from a pool of ${ANIMAL_PUZZLES.length}<br>
+    &middot; Type the name of the animal it points to (a single typo is forgiven on long names)<br>
+    &middot; Stuck? Hint reveals the kind of animal, its first letter and its length (no penalty), or Skip and it comes back around later<br>
+    &middot; The round ends when you've solved them all or time runs out
   `
 });
 
