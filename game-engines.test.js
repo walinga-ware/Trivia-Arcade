@@ -17,6 +17,7 @@ const {
   sharePercent,
   shareEmoji,
   buildShareText,
+  withinOneEdit,
   FreeRecallGame,
   MinefieldQuiz,
   PromptQuiz,
@@ -317,6 +318,50 @@ describe('MinefieldQuiz', () => {
 /* ============================================================
    PromptQuiz (prompt/answer pairs, e.g. state -> abbreviation)
    ============================================================ */
+/* ============================================================
+   withinOneEdit (typo forgiveness for fuzzy PromptQuizzes)
+   ============================================================ */
+describe('withinOneEdit', () => {
+  test('identical strings match', () => {
+    expect(withinOneEdit('hydrogen', 'hydrogen')).toBe(true);
+    expect(withinOneEdit('', '')).toBe(true);
+  });
+
+  test('one substituted letter matches', () => {
+    expect(withinOneEdit('hydrogan', 'hydrogen')).toBe(true);
+  });
+
+  test('one missing or extra letter matches, in either direction', () => {
+    expect(withinOneEdit('sodim', 'sodium')).toBe(true);   // missing
+    expect(withinOneEdit('sodium', 'sodim')).toBe(true);   // extra
+    expect(withinOneEdit('heliumm', 'helium')).toBe(true); // extra at the end
+    expect(withinOneEdit('elium', 'helium')).toBe(true);   // missing at the start
+  });
+
+  test('one swapped adjacent pair matches', () => {
+    expect(withinOneEdit('cabron', 'carbon')).toBe(true);
+    expect(withinOneEdit('ba', 'ab')).toBe(true);
+  });
+
+  test('two edits do not match', () => {
+    expect(withinOneEdit('carbxx', 'carbon')).toBe(false);  // two substitutions
+    expect(withinOneEdit('nitrgn', 'nitrogen')).toBe(false); // two deletions
+  });
+
+  test('swapping letters that are not adjacent does not match', () => {
+    expect(withinOneEdit('abc', 'cba')).toBe(false);
+  });
+
+  test('strings whose lengths differ by more than one never match', () => {
+    expect(withinOneEdit('tin', 'tinny')).toBe(false);
+    expect(withinOneEdit('', 'ab')).toBe(false);
+  });
+
+  test('completely different strings do not match', () => {
+    expect(withinOneEdit('gold', 'iron')).toBe(false);
+  });
+});
+
 describe('PromptQuiz', () => {
   function makeQuiz(overrides = {}) {
     mountDiv('prompt');

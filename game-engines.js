@@ -1022,7 +1022,7 @@ class PresidentsRecallGame{
    PROMPTED QUIZ ENGINE (generic: state->abbreviation, country->capital, etc.)
    ============================================================ */
 
-function quizHTML(id, promptLabel, mode, maxLength=2){
+function quizHTML(id, promptLabel, mode, maxLength=2, hasHints=false){
   const inputAttrs = mode === 'short' ? `maxlength="${maxLength}"` : '';
   const rowClass = mode === 'short' ? 'quiz-input-row short' : 'quiz-input-row text';
   const isImage = mode === 'flag' || mode === 'image';
@@ -1066,8 +1066,10 @@ function quizHTML(id, promptLabel, mode, maxLength=2){
       <div class="${rowClass}">
         <input type="text" id="${id}-guess" ${inputAttrs} ${placeholder} autocomplete="off">
       </div>
+      ${hasHints ? `<div class="prompt-hint" id="${id}-hint" aria-live="polite"></div>` : ''}
       <div class="feedback" id="${id}-feedback" style="text-align:center;"></div>
       <div style="text-align:center;">
+        ${hasHints ? `<button id="${id}-hintBtn" title="Show the first letter and the symbol">Hint</button>` : ''}
         <button id="${id}-skipBtn">Skip</button>
         <button id="${id}-endBtn" title="End the round now">End round</button>
       </div>
@@ -1080,6 +1082,21 @@ function quizHTML(id, promptLabel, mode, maxLength=2){
       <div id="${id}-finalGrid" class="final-grid"></div>
     </div>
   `;
+}
+
+// True when a and b differ by at most one inserted, deleted or substituted
+// letter, or by one swapped adjacent pair (the usual typing slips).
+function withinOneEdit(a, b){
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0;
+  while (i < la && i < lb && a[i] === b[i]) i++;
+  if (la === lb){
+    return a.slice(i + 1) === b.slice(i + 1)
+      || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
 }
 
 class PromptQuiz{
@@ -1095,6 +1112,15 @@ class PromptQuiz{
     // Optional: ask only this many items per round, drawn at random from `pairs`
     // (so a big pool stays fresh across plays). Omit to ask every pair, as before.
     this.sampleSize = opts.sampleSize || null;
+    // Optional: forgive a single typo (one wrong/missing/extra letter, or two
+    // swapped letters) in answers of 7+ letters. Only applied when the player
+    // presses Enter, so the auto-submit-as-you-type check stays exact.
+    this.fuzzy = !!opts.fuzzy;
+    // Optional pair fields (used by emoji-puzzle quizzes such as Elemoji):
+    //   sub  - a smaller line of text shown under the main prompt
+    //   hint - text revealed by the Hint button (the button only exists when
+    //          at least one pair has a hint). Hints never affect the score.
+    this.hasHints = this.pairs.some(p => p.hint);
 
     this.queue = [];    // remaining pair-indices still to answer correctly
     this.roundIdx = []; // indices into `pairs` used in the current round
@@ -1106,7 +1132,7 @@ class PromptQuiz{
 
     initScreen(this.id);
     registerQuiz(this);
-    document.getElementById(`${this.id}-mount`).innerHTML = quizHTML(this.id, this.promptLabel, this.mode, this.maxLength);
+    document.getElementById(`${this.id}-mount`).innerHTML = quizHTML(this.id, this.promptLabel, this.mode, this.maxLength, this.hasHints);
     document.getElementById(`${this.id}-rules`).innerHTML = `
       &middot; ${minutesLabel(this.duration)} on the clock, starting when you hit begin<br>
       ${this.rulesHTML}
@@ -1119,6 +1145,7 @@ class PromptQuiz{
     this.el('startBtn').addEventListener('click', () => this.start());
     this.el('endBtn').addEventListener('click', () => this.end());
     this.el('skipBtn').addEventListener('click', () => this.skip());
+    if (this.hasHints) this.el('hintBtn').addEventListener('click', () => this.showHint());
     this.el('resetBtn').addEventListener('click', () => this.reset());
     wireShare(this);
     this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.checkAnswer(true); });
@@ -1172,11 +1199,25 @@ class PromptQuiz{
 
   showPrompt(){
     if (this.queue.length === 0){ this.end(); return; }
-    const { prompt } = this.currentPair();
+    const { prompt, sub } = this.currentPair();
     if (this.mode === 'flag' || this.mode === 'image'){
       this.el('promptValue').src = prompt;
+    } else if (sub){
+      const pv = this.el('promptValue');
+      pv.textContent = '';
+      const main = document.createElement('span');
+      main.className = 'prompt-main';
+      main.textContent = prompt;
+      const subEl = document.createElement('span');
+      subEl.className = 'prompt-sub';
+      subEl.textContent = sub;
+      pv.append(main, subEl);
     } else {
       this.el('promptValue').textContent = prompt;
+    }
+    if (this.hasHints){
+      this.el('hint').textContent = '';
+      this.el('hintBtn').disabled = !this.currentPair().hint;
     }
     this.el('progressValue').textContent = this.queue.length;
     this.el('guess').value = '';
@@ -1190,7 +1231,9 @@ class PromptQuiz{
     const typed = this.el('guess').value.trim();
     if (!typed) return;
     const key = normalize(typed);
-    if (this.acceptedKeys().includes(key)){
+    const typoOk = fromEnter && this.fuzzy
+      && this.acceptedKeys().some(k => k.length >= 7 && withinOneEdit(key, k));
+    if (this.acceptedKeys().includes(key) || typoOk){
       this.results[prompt] = true;
       this.score++;
       this.el('scoreValue').textContent = this.score;
@@ -1203,6 +1246,13 @@ class PromptQuiz{
       this.el('feedback').className = 'feedback bad';
       this.el('guess').value = '';
     }
+  }
+
+  showHint(){
+    if (!this.running || !this.hasHints) return;
+    const { hint } = this.currentPair();
+    if (hint) this.el('hint').textContent = hint;
+    this.el('guess').focus();
   }
 
   skip(){
@@ -1223,6 +1273,7 @@ class PromptQuiz{
     this.el('guess').disabled = true;
     this.el('endBtn').disabled = true;
     this.el('skipBtn').disabled = true;
+    if (this.hasHints) this.el('hintBtn').disabled = true;
     this.el('game').style.display = 'none';
     this.el('results').style.display = 'block';
 
@@ -1255,6 +1306,7 @@ class PromptQuiz{
     this.el('guess').disabled = false;
     this.el('endBtn').disabled = false;
     this.el('skipBtn').disabled = false;
+    if (this.hasHints){ this.el('hintBtn').disabled = false; this.el('hint').textContent = ''; }
     this.el('scoreValue').textContent = '0';
     this.el('results').style.display = 'none';
     this.el('intro').style.display = 'block';
@@ -3967,6 +4019,7 @@ if (typeof module !== 'undefined' && module.exports) {
     sharePercent,
     shareEmoji,
     buildShareText,
+    withinOneEdit,
     FreeRecallGame,
     HintedFreeRecallGame,
     PresidentsRecallGame,
