@@ -4019,6 +4019,7 @@ if (typeof module !== 'undefined' && module.exports) {
     sharePercent,
     shareEmoji,
     buildShareText,
+    withinOneEdit,
     FreeRecallGame,
     HintedFreeRecallGame,
     PresidentsRecallGame,

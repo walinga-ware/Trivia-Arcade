@@ -1006,7 +1006,7 @@ const elementGuessQuiz = new MultipleChoiceQuiz({
   `
 });
 
-// Elemoji — wordplay / emoji puzzles for the elements. Each puzzle is a line of
+// Elementary Puzzles (id: 'elemoji') — wordplay / emoji puzzles for the elements. Each puzzle is a line of
 // emoji plus a short clue (ELEMOJI_PUZZLES in science.json) that mixes wordplay,
 // science, geography, history and pop culture; the player types the element's
 // name. Answers and accepted spellings come from ELEMENT_NAMES, so "Aluminium",
