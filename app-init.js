@@ -1823,3 +1823,14 @@ const skyscraperFactsQuiz = new MultipleChoiceQuiz({
     &middot; The round ends when you finish all 10 or time runs out
   `
 });
+
+/* ============================================================
+   MIXED CATEGORY — Closest Call (data: quizData/mixed-category.json)
+   ============================================================ */
+const closestCallQuiz = new ClosestCallQuiz({
+  id: 'closestcall',
+  questions: QUIZ_DATA.CLOSEST_CALL_QUIZ,
+  lookups: { country: COUNTRY_LOOKUP, state: STATE_LOOKUP, president: PRESIDENT_LOOKUP },
+  rankings: { STATE_POPULATION_RANKING },
+  roundSize: 10
+});
