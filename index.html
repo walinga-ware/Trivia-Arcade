@@ -185,6 +185,10 @@
   }
 
   /* ---- quiz-specific ---- */
+  .closest-row{ border-left:3px solid var(--paper-dim); padding:4px 0 4px 14px; margin:0 0 16px; font-size:14px; line-height:1.7; }
+  .closest-row.exact{ border-color:var(--sage); }
+  .closest-row.close{ border-color:var(--brass); }
+  .closest-row.miss{ border-color:var(--rust); }
   .quiz-prompt{
     background:var(--ink-2); border:1px solid var(--line); border-radius:6px;
     padding:34px 20px; text-align:center; margin-bottom:16px;
@@ -1012,6 +1016,20 @@
     </details>
     <!-- ============ /CATEGORY CONNECTORS ============ -->
 
+    <!-- ============ MIXED CATEGORY ============ -->
+    <details class="section">
+      <summary class="section-summary"><span><span class="chevron">▸</span>Mixed Category 🎲</span><span class="quiz-count">1 quiz</span></summary>
+      <div class="card-grid">
+        <div class="card">
+          <div class="tag">Best guess &middot; 10 random questions</div>
+          <h3>Closest Call</h3>
+          <div class="meta">near misses still score</div>
+          <button class="btn-primary" onclick="showScreen('closestcall')">Play</button>
+        </div>
+      </div>
+    </details>
+    <!-- ============ /MIXED CATEGORY ============ -->
+
     <!-- ============ CANADA PROVINCE SHOWCASE ============ -->
     <!-- Cards below are generated automatically from CANADA_SHOWCASE_QUIZZES — see script at bottom of file. -->
     <details class="section">
@@ -1212,7 +1230,8 @@ const DailyBlitz = (() => {
 
   const eligible = inst => !!inst
     && !(typeof MinefieldQuiz !== 'undefined' && inst instanceof MinefieldQuiz)
-    && !(typeof Big4MapQuiz !== 'undefined' && inst instanceof Big4MapQuiz);
+    && !(typeof Big4MapQuiz !== 'undefined' && inst instanceof Big4MapQuiz)
+    && !(typeof ClosestCallQuiz !== 'undefined' && inst instanceof ClosestCallQuiz);
 
   function hash(str){                       // FNV-1a, 32-bit
     let h = 0x811c9dc5;
@@ -1432,10 +1451,11 @@ Promise.all([
   fetch('quizData/general-knowledge.json').then(r => r.json()),
   fetch('quizData/national-parks.json').then(r => r.json()),
   fetch('quizData/20th-century-events.json').then(r => r.json()),
-  fetch('quizData/skyscrapers.json').then(r => r.json())
+  fetch('quizData/skyscrapers.json').then(r => r.json()),
+  fetch('quizData/mixed-category.json').then(r => r.json())
 ])
-  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge, nationalParks, twentiethCentury, skyscrapers]) => {
-    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks, ...twentiethCentury, ...skyscrapers };
+  .then(([geography, history, stateShowcase, canadaShowcase, sports, science, connectors, generalKnowledge, nationalParks, twentiethCentury, skyscrapers, mixedCategory]) => {
+    window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks, ...twentiethCentury, ...skyscrapers, ...mixedCategory };
     const s = document.createElement('script');
     s.src = 'app-init.js';
     document.body.appendChild(s);

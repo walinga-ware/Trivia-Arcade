@@ -4032,3 +4032,167 @@ if (typeof module !== 'undefined' && module.exports) {
     RealTeamQuiz,
   };
 }
+
+/* ============================================================
+   CLOSEST CALL — guess the answer, score by how near you rank
+   Each question has a ranked list (answer first). Points depend on
+   the guess's rank; equal values share a rank. No clock.
+   ============================================================ */
+const CLOSEST_POINTS = rank => rank === 1 ? 10 : rank === 2 ? 7 : rank === 3 ? 5 : rank <= 5 ? 3 : rank <= 10 ? 1 : 0;
+
+class ClosestCallQuiz{
+  // opts: { id, questions, lookups: {type: aliasLookup}, rankings: {key: [[name, number]]}, roundSize }
+  constructor(opts){
+    Object.assign(this, opts);
+    initScreen(this.id);
+    registerQuiz(this);
+    const id = this.id;
+    this.el = key => document.getElementById(`${id}-${key}`);
+    document.getElementById(`${id}-mount`).innerHTML = `
+      <h1>Closest Call</h1>
+      <div id="${id}-intro">
+        <p class="subtitle">${this.roundSize} questions, one guess each. Exact answer: 10 points. Ranked 2nd: 7. 3rd: 5. 4th or 5th: 3. 6th to 10th: 1.</p>
+        <button id="${id}-startBtn" class="btn-primary">Begin</button>
+      </div>
+      <div id="${id}-game" style="display:none">
+        <div class="top-row">
+          <div class="plate"><div class="label">Question</div><div class="value" id="${id}-num"></div></div>
+          <div class="plate"><div class="label">Score</div><div class="value" id="${id}-score"></div></div>
+        </div>
+        <div class="quiz-prompt"><div class="prompt-label" id="${id}-cat"></div><div class="prompt-value" id="${id}-prompt"></div></div>
+        <div class="entry"><input type="text" id="${id}-guess" autocomplete="off" aria-label="Your guess"><button id="${id}-guessBtn">Guess</button></div>
+        <div class="feedback" id="${id}-feedback" aria-live="polite"></div>
+        <div id="${id}-reveal" class="reveal" aria-live="polite"></div>
+        <button id="${id}-nextBtn" class="btn-primary" style="display:none">Next question</button>
+      </div>
+      <div id="${id}-results" style="display:none">
+        ${resultsActionsHTML(id)}
+        <div class="final-score" id="${id}-final"></div>
+        <div class="section-title">Your round</div>
+        <div id="${id}-rows"></div>
+      </div>`;
+    this.el('startBtn').addEventListener('click', () => this.start());
+    this.el('resetBtn').addEventListener('click', () => this.start());
+    this.el('guessBtn').addEventListener('click', () => this.submit());
+    this.el('nextBtn').addEventListener('click', () => this.next());
+    this.el('guess').addEventListener('keydown', e => {
+      if (e.key === 'Enter'){ e.preventDefault(); this.submit(); }
+    });
+    wireShare(this);
+  }
+
+  start(){
+    this.round = shuffled(this.questions).slice(0, this.roundSize);
+    this.index = 0;
+    this.score = 0;
+    this.log = [];
+    this.el('intro').style.display = 'none';
+    this.el('results').style.display = 'none';
+    this.el('game').style.display = 'block';
+    this.show();
+  }
+
+  // Alias lookups map to a name, or (presidents) to a list of names.
+  canon(type, str){
+    const lookup = this.lookups[type];
+    return lookup ? [].concat(lookup[normalize(str)] || []) : [];
+  }
+
+  keys(type, strings){
+    return strings.flatMap(s => [s, ...this.canon(type, s)]).map(s => normalize(s).replace(/ /g, ''));
+  }
+
+  entries(q){
+    const list = q.ranking
+      ? [...this.rankings[q.ranking]].sort((a, b) => a[1] - b[1])
+          .map(([name, n]) => [name, `population ${n.toLocaleString('en-US')}`])
+      : q.list;
+    return list.map(([name, value, ...aliases]) => ({
+      name, value,
+      rank: list.findIndex(x => x[1] === value) + 1,
+      keys: this.keys(q.type, [name, ...aliases])
+    }));
+  }
+
+  show(){
+    const q = this.round[this.index];
+    this.current = this.entries(q);
+    this.answered = false;
+    this.unlisted = null;
+    this.el('num').textContent = `${this.index + 1}/${this.round.length}`;
+    this.el('score').textContent = this.score;
+    this.el('cat').textContent = q.cat;
+    this.el('prompt').textContent = q.prompt;
+    this.el('reveal').innerHTML = '';
+    this.el('feedback').textContent = '';
+    this.el('nextBtn').style.display = 'none';
+    this.el('guessBtn').disabled = false;
+    const input = this.el('guess');
+    input.disabled = false;
+    input.value = '';
+    input.focus();
+  }
+
+  submit(){
+    const typed = this.el('guess').value.trim();
+    if (!typed || this.answered) return;
+    const q = this.round[this.index];
+    const keys = this.keys(q.type, [typed]);
+    const say = msg => { this.el('feedback').textContent = msg; };
+    if ((q.exclude || []).some(x => keys.includes(normalize(x).replace(/ /g, '')))){
+      say('That one is excluded from this question. Try another.');
+      return;
+    }
+    const matches = this.current.filter(e => e.keys.some(k => keys.includes(k)));
+    if (matches.length > 1){ say('That could be more than one answer. Use the full name.'); return; }
+    const hit = matches[0];
+    // An unknown name might be a typo, so ask for a second press before it costs the question.
+    if (!hit && !this.canon(q.type, typed).length && this.unlisted !== typed){
+      this.unlisted = typed;
+      say('Not recognized. Check the spelling, or guess again to lock it in.');
+      return;
+    }
+    this.reveal(q, typed, hit);
+  }
+
+  reveal(q, typed, hit){
+    this.answered = true;
+    const points = hit ? CLOSEST_POINTS(hit.rank) : 0;
+    this.score += points;
+    const best = this.current[0];
+    const yours = hit
+      ? `${hit.name}, ${hit.value}${hit.rank <= 10 ? ` (ranked #${hit.rank})` : ''}`
+      : `${typed}, not among the ranked answers`;
+    this.log.push({ prompt: q.prompt, answer: `${best.name}, ${best.value}`, yours, points });
+    this.el('score').textContent = this.score;
+    this.el('feedback').textContent = '';
+    this.el('reveal').innerHTML = this.rowHTML(this.log[this.log.length - 1]);
+    this.el('guess').disabled = true;
+    this.el('guessBtn').disabled = true;
+    const btn = this.el('nextBtn');
+    btn.textContent = this.index + 1 < this.round.length ? 'Next question' : 'See results';
+    btn.style.display = 'inline-block';
+    btn.focus();
+  }
+
+  rowHTML(r){
+    const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+    const tone = r.points === 10 ? 'exact' : r.points ? 'close' : 'miss';
+    return `<div class="closest-row ${tone}">
+      <strong>+${r.points} ${r.points === 1 ? 'point' : 'points'}</strong>
+      <div>Answer: ${esc(r.answer)}</div>
+      <div>Your guess: ${esc(r.yours)}</div>
+    </div>`;
+  }
+
+  next(){
+    this.index++;
+    if (this.index < this.round.length){ this.show(); return; }
+    this.el('game').style.display = 'none';
+    this.el('final').textContent = `You scored ${this.score} of ${this.round.length * 10} points.`;
+    this.el('rows').innerHTML = this.log.map(r => `<p>${r.prompt}</p>${this.rowHTML(r)}`).join('');
+    this.el('results').style.display = 'block';
+  }
+
+  getShareResult(){ return { score: this.score, total: this.round.length * 10 }; }
+}
