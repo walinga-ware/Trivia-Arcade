@@ -4049,7 +4049,6 @@ class ClosestCallQuiz{
     const id = this.id;
     this.el = key => document.getElementById(`${id}-${key}`);
     document.getElementById(`${id}-mount`).innerHTML = `
-      <h1>Closest Call</h1>
       <div id="${id}-intro">
         <p class="subtitle">${this.roundSize} questions, one guess each. Exact answer: 10 points. Ranked 2nd: 7. 3rd: 5. 4th or 5th: 3. 6th to 10th: 1.</p>
         <button id="${id}-startBtn" class="btn-primary">Begin</button>
