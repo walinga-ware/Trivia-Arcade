@@ -1230,8 +1230,7 @@ const DailyBlitz = (() => {
 
   const eligible = inst => !!inst
     && !(typeof MinefieldQuiz !== 'undefined' && inst instanceof MinefieldQuiz)
-    && !(typeof Big4MapQuiz !== 'undefined' && inst instanceof Big4MapQuiz)
-    && !(typeof ClosestCallQuiz !== 'undefined' && inst instanceof ClosestCallQuiz);
+    && !(typeof Big4MapQuiz !== 'undefined' && inst instanceof Big4MapQuiz);
 
   function hash(str){                       // FNV-1a, 32-bit
     let h = 0x811c9dc5;
@@ -1339,7 +1338,7 @@ const DailyBlitz = (() => {
   function apply(inst){
     // Remember only the settings this engine actually has, so restore() can put them back.
     inst.__dailyOrig = {};
-    ['duration', 'sampleSize', 'questionCount', 'N'].forEach(k => {
+    ['duration', 'sampleSize', 'questionCount', 'N', 'roundSize'].forEach(k => {
       if (k in inst) inst.__dailyOrig[k] = inst[k];
     });
     let msg;
@@ -1357,6 +1356,7 @@ const DailyBlitz = (() => {
     } else {
       if (inst.sampleSize) inst.sampleSize = 1e9;           // StateMap sample: use the whole pool
       if (inst.places && typeof inst.N === 'number') inst.N = inst.places.length;  // FindEventQuiz
+      if (inst.roundSize) inst.roundSize = inst.questions.length;  // ClosestCallQuiz: ask every question
       inst.__dailyCleanup = addClock(inst);
       msg = `<strong>&#9889; Daily Blitz</strong> &mdash; today this quiz has a <b>5 minute</b> clock. Answer as many as you can before time runs out. Ignore any "no clock" or item-count wording below.`;
     }

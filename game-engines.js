@@ -96,7 +96,7 @@ function buildShareText(title, result, opts){
   if (opts && opts.daily){
     // Daily Blitz: how many were completed on the 5-minute clock, with a 🔥 for a strong showing.
     const fire = pct >= DAILY_FIRE_PCT ? ' \u{1F525}' : '';
-    return `\u26A1 Daily Blitz: ${title}\nCompleted ${score} in 5min${fire}\n${SHARE_URL}`;
+    return `\u26A1 Daily Blitz: ${title}\n${result.dailyText || `Completed ${score}`} in 5min${fire}\n${SHARE_URL}`;
   }
   // Optional bonus answers (only mentioned when the player actually guessed some).
   if (result.bonus > 0) scoreText += ` + ${result.bonus} bonus`;
@@ -4036,7 +4036,8 @@ if (typeof module !== 'undefined' && module.exports) {
 /* ============================================================
    CLOSEST CALL — guess the answer, score by how near you rank
    Each question has a ranked list (answer first). Points depend on
-   the guess's rank; equal values share a rank. No clock.
+   the guess's rank; equal values share a rank. No clock of its own
+   (Daily Blitz adds one, which calls end()).
    ============================================================ */
 const CLOSEST_POINTS = rank => rank === 1 ? 10 : rank === 2 ? 7 : rank === 3 ? 5 : rank <= 5 ? 3 : rank <= 10 ? 1 : 0;
 
@@ -4187,11 +4188,24 @@ class ClosestCallQuiz{
   next(){
     this.index++;
     if (this.index < this.round.length){ this.show(); return; }
+    this.end();
+  }
+
+  // Also called mid-round when the Daily Blitz clock runs out.
+  end(){
     this.el('game').style.display = 'none';
-    this.el('final').textContent = `You scored ${this.score} of ${this.round.length * 10} points.`;
+    this.el('final').textContent = `You scored ${this.score} of ${this.round.length * 10} points, with ${this.log.length} of ${this.round.length} questions answered.`;
     this.el('rows').innerHTML = this.log.map(r => `<p>${r.prompt}</p>${this.rowHTML(r)}`).join('');
     this.el('results').style.display = 'block';
   }
 
-  getShareResult(){ return { score: this.score, total: this.round.length * 10 }; }
+  reset(){
+    this.el('game').style.display = 'none';
+    this.el('results').style.display = 'none';
+    this.el('intro').style.display = 'block';
+  }
+
+  getShareResult(){
+    return { score: this.score, total: this.round.length * 10, dailyText: `Scored ${this.score} points` };
+  }
 }
