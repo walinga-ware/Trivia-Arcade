@@ -68,6 +68,7 @@ const {
   FAMOUS_CHESS_GAMES,
   FAMOUS_CHESS_GAMES_2,
   FAMOUS_CHESS_GAMES_3,
+  FAMOUS_CHESS_GAMES_4,
   BIG4_TEAM_REGIONS,
   BIG4_BONUS_REGIONS,
   BIG4_REGION_NOTES,
@@ -577,6 +578,36 @@ const famousChessGames3Quiz = new PromptQuiz({
   finalRollLabel: `Full roll — all ${FAMOUS_CHESS_GAMES_3.length} famous positions`,
   rulesHTML: `
     &middot; A board from a famous game appears one at a time in random order — ${FAMOUS_CHESS_GAMES_3.length} total<br>
+    &middot; The caption names the game and which side is to move; type the move that was actually played<br>
+    &middot; Use standard algebraic notation (e.g. Nf3, Qxd4, O-O) — check symbols (+, #) and !/? marks are optional<br>
+    &middot; Use Skip if you're stuck; the round ends when time runs out
+  `
+});
+
+/* ============================================================
+   SPORTS — CHESS: FAMOUS GAMES #4
+   Third set of picture-prompted positions, same format and engine as
+   "Famous Chess Games" above. Data lives in sports.json
+   (FAMOUS_CHESS_GAMES_4): Aronian vs. Anand (2013), Wei Yi vs. Bruzón
+   Batista (2015), Carlsen vs. Nepomniachtchi (2021, Game 6) and
+   Bai Jinshi vs. Ding Liren (2017).
+   To add a position, append { name, image, game, aliases } there and drop
+   the board SVG in images/chess/. Also update the item count on the
+   index.html card.
+   ============================================================ */
+const famousChessGames4Quiz = new PromptQuiz({
+  id: 'famouschessgames4',
+  pairs: FAMOUS_CHESS_GAMES_4.map(g => ({
+    prompt: g.image,
+    answer: g.name,
+    aliases: g.aliases || []
+  })),
+  duration: 8*60,
+  mode: 'image',
+  promptLabel: "which move was played?",
+  finalRollLabel: `Full roll — all ${FAMOUS_CHESS_GAMES_4.length} famous positions`,
+  rulesHTML: `
+    &middot; A board from a famous game appears one at a time in random order — ${FAMOUS_CHESS_GAMES_4.length} total<br>
     &middot; The caption names the game and which side is to move; type the move that was actually played<br>
     &middot; Use standard algebraic notation (e.g. Nf3, Qxd4, O-O) — check symbols (+, #) and !/? marks are optional<br>
     &middot; Use Skip if you're stuck; the round ends when time runs out
