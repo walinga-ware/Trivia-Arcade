@@ -1360,6 +1360,11 @@ const DailyBlitz = (() => {
       inst.__dailyCleanup = addClock(inst);
       msg = `<strong>&#9889; Daily Blitz</strong> &mdash; today this quiz has a <b>5 minute</b> clock. Answer as many as you can before time runs out. Ignore any "no clock" or item-count wording below.`;
     }
+    // Elementary Puzzles: no hints in Daily Blitz.
+    if (inst.id === 'elemoji'){
+      inst.el('hintBtn').style.display = 'none';
+      msg += ' Hints are turned off.';
+    }
     addBanner(inst, msg);
     inst.__daily = true;
   }
@@ -1373,6 +1378,7 @@ const DailyBlitz = (() => {
         if (typeof inst.updateTimerDisplay === 'function') inst.updateTimerDisplay();
       }
     }
+    if (inst.id === 'elemoji') inst.el('hintBtn').style.display = '';
     if (inst.__dailyCleanup){ inst.__dailyCleanup(); inst.__dailyCleanup = null; }
     const intro = document.getElementById(inst.id + '-intro');
     if (intro) intro.querySelectorAll('.daily-banner').forEach(b => b.remove());
