@@ -84,6 +84,7 @@ const {
   LARGEST_MOONS,
   CACTI,
   LARGEST_ANIMALS_TRIVIA,
+  RECORD_PLANTS_TRIVIA,
   FASTEST_ANIMALS_QUIZ,
   ANIMAL_PUZZLES,
   CONNECTORS_QUIZZES,
@@ -1268,6 +1269,23 @@ const largestAnimalsQuiz = new TriviaQuiz({
     &middot; ${LARGEST_ANIMALS_TRIVIA.length} questions, each a clue about one of the world's record-breaking animals<br>
     &middot; One question at a time — no clock, just recall<br>
     &middot; Type the animal's name and hit enter or submit — common alternate names are accepted<br>
+    &middot; You'll see the correct answer immediately after each question<br>
+    &middot; At the end, review your full scorecard
+  `
+});
+
+/* ============================================================
+   SCIENCE — BOTANY: RECORD-BREAKING PLANTS
+   Trivia quiz (RECORD_PLANTS_TRIVIA in science.json), same format as
+   Largest Living Animals.
+   ============================================================ */
+const recordPlantsQuiz = new TriviaQuiz({
+  id: 'recordplants',
+  questions: RECORD_PLANTS_TRIVIA,
+  rulesHTML: `
+    &middot; ${RECORD_PLANTS_TRIVIA.length} questions, each a clue about a record-breaking plant<br>
+    &middot; One question at a time — no clock, just recall<br>
+    &middot; Type the plant's name and hit enter or submit — common alternate names are accepted<br>
     &middot; You'll see the correct answer immediately after each question<br>
     &middot; At the end, review your full scorecard
   `

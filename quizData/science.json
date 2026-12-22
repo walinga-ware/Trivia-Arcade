@@ -937,6 +937,144 @@
       "display": "Kangaroo (red kangaroo)"
     }
   ],
+  "RECORD_PLANTS_TRIVIA": [
+    {
+      "q": "This conifer can absorb water from coastal fog directly through its needles, which helps it supply a crown that may be more than 100 metres up. What is the tallest living tree species?",
+      "accepted": [
+        "coast redwood",
+        "coastal redwood",
+        "redwood",
+        "redwoods",
+        "california redwood",
+        "sequoia sempervirens"
+      ],
+      "display": "Coast redwood"
+    },
+    {
+      "q": "Many of this tree’s cones stay sealed for years until the heat of a fire helps them release their seeds. Its most famous specimen is named after a Civil War general. Which species includes the largest single-trunk tree on Earth by volume?",
+      "accepted": [
+        "giant sequoia",
+        "sequoia",
+        "sequoias",
+        "giant redwood",
+        "sierra redwood",
+        "sequoiadendron giganteum",
+        "wellingtonia"
+      ],
+      "display": "Giant sequoia"
+    },
+    {
+      "q": "This plant has been recorded growing about 91 cm in a single day. Despite its woody stems, it is actually a member of the grass family. What is it?",
+      "accepted": [
+        "bamboo",
+        "giant bamboo",
+        "moso bamboo"
+      ],
+      "display": "Bamboo"
+    },
+    {
+      "q": "This Southeast Asian parasite has no visible stem, leaves or roots, and spends most of its life as threads inside a vine. Then it produces the largest single flower in the world. What is it?",
+      "accepted": [
+        "rafflesia",
+        "rafflesia arnoldii"
+      ],
+      "display": "Rafflesia (Rafflesia arnoldii)"
+    },
+    {
+      "q": "This Sumatran plant warms itself up to help spread its stench of rotting flesh. What holds the record for the largest unbranched flower cluster (inflorescence)?",
+      "accepted": [
+        "titan arum",
+        "corpse flower",
+        "corpse plant",
+        "amorphophallus titanum",
+        "amorphophallus",
+        "bunga bangkai"
+      ],
+      "display": "Titan arum (corpse flower)"
+    },
+    {
+      "q": "Sailors once found its huge nuts floating at sea and imagined they grew on trees underwater. Native to just a couple of islands in the Seychelles, which palm produces the largest seed in the world?",
+      "accepted": [
+        "coco de mer",
+        "sea coconut",
+        "double coconut",
+        "lodoicea",
+        "lodoicea maldivica",
+        "seychelles palm"
+      ],
+      "display": "Coco de mer"
+    },
+    {
+      "q": "The ribbed underside of its enormous leaf helped inspire the design of London’s Crystal Palace. Which aquatic plant has the largest undivided floating leaves?",
+      "accepted": [
+        "giant water lily",
+        "giant waterlily",
+        "water lily",
+        "waterlily",
+        "victoria water lily",
+        "victoria lily",
+        "victoria amazonica",
+        "victoria boliviana",
+        "amazon water lily"
+      ],
+      "display": "Giant water lily (Victoria)"
+    },
+    {
+      "q": "Growing slowly in harsh, dry mountains of the western United States, some of these gnarled trees were already alive when the Egyptian pyramids were built. Which tree is the oldest known non-clonal tree species?",
+      "accepted": [
+        "bristlecone pine",
+        "bristlecone",
+        "great basin bristlecone pine",
+        "great basin bristlecone",
+        "pinus longaeva"
+      ],
+      "display": "Great Basin bristlecone pine"
+    },
+    {
+      "q": "In Utah, a “forest” of some 47,000 trunks is really one genetically identical organism sharing a root system, nicknamed Pando. Which tree is it, often considered the heaviest known living thing?",
+      "accepted": [
+        "quaking aspen",
+        "aspen",
+        "trembling aspen",
+        "aspens",
+        "populus tremuloides"
+      ],
+      "display": "Quaking aspen"
+    },
+    {
+      "q": "This fig often begins life high on another tree, then sends down roots that thicken into new trunks. A single specimen in India covers several acres. Which tree holds the record for the widest canopy?",
+      "accepted": [
+        "banyan",
+        "banyan tree",
+        "indian banyan",
+        "ficus benghalensis"
+      ],
+      "display": "Banyan"
+    },
+    {
+      "q": "Botanically this fruit is a type of berry, and champion growers have raised specimens weighing more than a tonne. Which plant produces the heaviest fruit ever grown?",
+      "accepted": [
+        "pumpkin",
+        "giant pumpkin",
+        "pumpkins",
+        "atlantic giant pumpkin",
+        "cucurbita maxima",
+        "squash"
+      ],
+      "display": "Giant pumpkin"
+    },
+    {
+      "q": "The world’s smallest flowering plant is a rootless green speck, several of which could sit on the head of a pin. It belongs to a group of pond plants named after a water bird. What is it commonly called?",
+      "accepted": [
+        "duckweed",
+        "wolffia",
+        "watermeal",
+        "water meal",
+        "rootless duckweed"
+      ],
+      "display": "Duckweed (Wolffia, or watermeal)"
+    }
+  ],
   "FASTEST_ANIMALS_QUIZ": [
     {
       "label": "Fastest animal alive",
