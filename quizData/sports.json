@@ -1730,5 +1730,106 @@
       "Bishop to h3"
     ]
   }
-]
+],
+  "FAMOUS_CHESS_GAMES_4": [
+    {
+      "name": "Nde5",
+      "image": "images/chess/aronian-anand-1.svg",
+      "game": "Anand's Immortal (16th move) — Aronian vs. Anand, Wijk aan Zee 2013",
+      "aliases": [
+        "Nde5!",
+        "Nd7-e5",
+        "Nd7e5",
+        "N7e5",
+        "Knight d7 e5",
+        "Knight d to e5"
+      ]
+    },
+    {
+      "name": "Be3",
+      "image": "images/chess/aronian-anand-2.svg",
+      "game": "Anand's Immortal (23rd move) — Aronian vs. Anand, Wijk aan Zee 2013",
+      "aliases": [
+        "Be3!",
+        "Bd4-e3",
+        "Bd4e3",
+        "Bishop e3",
+        "Bishop to e3"
+      ]
+    },
+    {
+      "name": "Rxf7",
+      "image": "images/chess/wei-bruzon-1.svg",
+      "game": "Wei Yi's King Hunt (22nd move) — Wei Yi vs. Bruzón Batista, Danzhou 2015",
+      "aliases": [
+        "Rxf7!",
+        "Rf1xf7",
+        "Rf1-f7",
+        "Rf7",
+        "Rook takes f7"
+      ]
+    },
+    {
+      "name": "Qf7",
+      "image": "images/chess/wei-bruzon-2.svg",
+      "game": "Wei Yi's King Hunt (26th move) — Wei Yi vs. Bruzón Batista, Danzhou 2015",
+      "aliases": [
+        "Qf7!",
+        "Qh7-f7",
+        "Qh7f7",
+        "Queen f7",
+        "Queen to f7"
+      ]
+    },
+    {
+      "name": "Rxf7+",
+      "image": "images/chess/carlsen-nepo-1.svg",
+      "game": "The 136-Move Marathon (80th move) — Carlsen vs. Nepomniachtchi, Dubai 2021 (Game 6)",
+      "aliases": [
+        "Rxf7+!",
+        "Rxf7",
+        "Rf5xf7",
+        "R5xf7",
+        "Rfxf7",
+        "Rook takes f7"
+      ]
+    },
+    {
+      "name": "e6",
+      "image": "images/chess/carlsen-nepo-2.svg",
+      "game": "The 136-Move Marathon (133rd move) — Carlsen vs. Nepomniachtchi, Dubai 2021 (Game 6)",
+      "aliases": [
+        "e6!",
+        "e5-e6",
+        "e5e6",
+        "Pawn e6",
+        "Pawn to e6"
+      ]
+    },
+    {
+      "name": "Rd4",
+      "image": "images/chess/bai-ding-1.svg",
+      "game": "Ding's Immortal (20th move) — Bai Jinshi vs. Ding Liren, Chinese League 2017",
+      "aliases": [
+        "Rd4!",
+        "Rd8-d4",
+        "Rd8d4",
+        "Rook d4",
+        "Rook to d4"
+      ]
+    },
+    {
+      "name": "Be7+",
+      "image": "images/chess/bai-ding-2.svg",
+      "game": "Ding's Immortal (25th move) — Bai Jinshi vs. Ding Liren, Chinese League 2017",
+      "aliases": [
+        "Be7+!",
+        "Be7",
+        "Bf8-e7",
+        "Bf8e7",
+        "Bishop e7",
+        "Bishop to e7"
+      ]
+    }
+  ]
 }
