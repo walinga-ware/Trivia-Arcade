@@ -1873,6 +1873,12 @@ const skyscraperFactsQuiz = new MultipleChoiceQuiz({
   `
 });
 
+const findConstellationQuiz = new FindConstellationQuiz({
+  id: 'findconstellation',
+  constellations: QUIZ_DATA.CONSTELLATIONS,
+  stars: QUIZ_DATA.SKY_STARS
+});
+
 /* ============================================================
    MIXED CATEGORY — Closest Call (data: quizData/mixed-category.json)
    ============================================================ */
