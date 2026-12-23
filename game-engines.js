@@ -96,12 +96,12 @@ function buildShareText(title, result, opts){
   if (opts && opts.daily){
     // Daily Blitz: how many were completed on the 5-minute clock, with a 🔥 for a strong showing.
     const fire = pct >= DAILY_FIRE_PCT ? ' \u{1F525}' : '';
-    return `\u26A1 Daily Blitz: ${title}\n${result.dailyText || `Completed ${score}`} in 5min${fire}\n${SHARE_URL}`;
+    return `(\u26A1 Daily Blitz) ${title}\n${result.dailyText || `Completed ${score}`} in 5min${fire}\n${SHARE_URL}`;
   }
   // Optional bonus answers (only mentioned when the player actually guessed some).
   if (result.bonus > 0) scoreText += ` + ${result.bonus} bonus`;
   const emoji = shareEmoji(pct, opts && opts.minefield ? 'minefield' : undefined);
-  return `${title}\n${emoji ? emoji + ' ' : ''}${scoreText}\n${SHARE_URL}`;
+  return `${title}\n${emoji ? emoji + ' ' : ''}${scoreText}\n\n${SHARE_URL}`;
 }
 
 // Some quiz titles carry a star emoji; it doesn't belong in the copied text.
