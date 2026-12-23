@@ -912,17 +912,17 @@ describe('shareEmoji', () => {
 describe('buildShareText', () => {
   test('standard result: title, emoji + score/total (pct), then the arcade link', () => {
     expect(buildShareText('US States', { score: 40, total: 50 }))
-      .toBe(`US States\n${FIRE} 40/50 (80%)\n${SHARE_URL}`);
+      .toBe(`US States\n${FIRE} 40/50 (80%)\n\n${SHARE_URL}`);
   });
 
   test('a poor result gets the ❌ and a 0% is still well-formed', () => {
     expect(buildShareText('US States', { score: 0, total: 50 }))
-      .toBe(`US States\n${CROSS} 0/50 (0%)\n${SHARE_URL}`);
+      .toBe(`US States\n${CROSS} 0/50 (0%)\n\n${SHARE_URL}`);
   });
 
   test('a perfect result gets 💯🎉 and 100%', () => {
     expect(buildShareText('US States', { score: 50, total: 50 }))
-      .toBe(`US States\n${HUNDRED} 50/50 (100%)\n${SHARE_URL}`);
+      .toBe(`US States\n${HUNDRED} 50/50 (100%)\n\n${SHARE_URL}`);
   });
 
   test('near-perfect results never display as 100%', () => {
@@ -938,14 +938,14 @@ describe('buildShareText', () => {
 
   test('bonus answers are mentioned only when there are some', () => {
     expect(buildShareText('Planets', { score: 8, total: 8, bonus: 1 }))
-      .toBe(`Planets\n${HUNDRED} 8/8 (100%) + 1 bonus\n${SHARE_URL}`);
+      .toBe(`Planets\n${HUNDRED} 8/8 (100%) + 1 bonus\n\n${SHARE_URL}`);
     expect(buildShareText('Planets', { score: 8, total: 8, bonus: 0 })).not.toMatch(/bonus/);
     expect(buildShareText('Planets', { score: 8, total: 8 })).not.toMatch(/bonus/);
   });
 
   test('minefield: no emoji at all for a weak run', () => {
     expect(buildShareText('Minefield', { score: 10, total: 50 }, { minefield: true }))
-      .toBe(`Minefield\n10/50 (20%)\n${SHARE_URL}`);
+      .toBe(`Minefield\n10/50 (20%)\n\n${SHARE_URL}`);
   });
 
   test('minefield: 🔥 once half the board is cleared, 💯🎉 for a perfect run', () => {
@@ -957,20 +957,20 @@ describe('buildShareText', () => {
 
   test('open-ended results (total: null) use scoreText, with the ratio only picking the emoji', () => {
     expect(buildShareText('Real Team', { score: 20, total: null, ratio: 0.8, scoreText: '20 real teams spotted' }, { minefield: true }))
-      .toBe(`Real Team\n${FIRE} 20 real teams spotted\n${SHARE_URL}`);
+      .toBe(`Real Team\n${FIRE} 20 real teams spotted\n\n${SHARE_URL}`);
     expect(buildShareText('Real Team', { score: 25, total: null, ratio: 1, scoreText: '25 real teams spotted' }, { minefield: true }))
       .toContain(HUNDRED);
   });
 
   test('open-ended results fall back to the raw score when there is no scoreText', () => {
     expect(buildShareText('Open', { score: 7, total: null, ratio: 0.1 }))
-      .toBe(`Open\n${CROSS} 7\n${SHARE_URL}`);
+      .toBe(`Open\n${CROSS} 7\n\n${SHARE_URL}`);
   });
 
   describe('Daily Blitz', () => {
     test('replaces the emoji line with "Completed N in 5min" and labels the quiz', () => {
       expect(buildShareText('US States', { score: 10, total: 50 }, { daily: true }))
-        .toBe(`\u26A1 Daily Blitz: US States\nCompleted 10 in 5min\n${SHARE_URL}`);
+        .toBe(`(\u26A1 Daily Blitz) US States\nCompleted 10 in 5min\n\n${SHARE_URL}`);
     });
 
     test('adds a 🔥 from 60% of the quiz and not below', () => {
@@ -986,7 +986,7 @@ describe('buildShareText', () => {
 
     test('strips stars from the title here too', () => {
       expect(buildShareText('\u2B50 Q', { score: 1, total: 10 }, { daily: true }))
-        .toMatch(/^\u26A1 Daily Blitz: Q\n/);
+        .toMatch(/^\(\u26A1 Daily Blitz\) Q\n/);
     });
   });
 });
@@ -1058,7 +1058,7 @@ describe('share button', () => {
     await clickShare(game);
 
     expect(writeText).toHaveBeenCalledTimes(1);
-    expect(writeText).toHaveBeenCalledWith(`Countries of Europe\n${FIRE} 4/5 (80%)\n${SHARE_URL}`);
+    expect(writeText).toHaveBeenCalledWith(`Countries of Europe\n${FIRE} 4/5 (80%)\n\n${SHARE_URL}`);
   });
 
   test('shares the live result at click time, not a snapshot from when the page loaded', async () => {
@@ -1090,7 +1090,7 @@ describe('share button', () => {
     await clickShare(game);
 
     expect(writeText).toHaveBeenCalledWith(
-      `\u26A1 Daily Blitz: Walinga Trivia Arcade\nCompleted 3 in 5min ${FIRE}\n${SHARE_URL}`
+      `(\u26A1 Daily Blitz) Walinga Trivia Arcade\nCompleted 3 in 5min ${FIRE}\n\n${SHARE_URL}`
     );
   });
 
