@@ -1696,6 +1696,13 @@ class StateMapQuiz{
       .classed('target',false)
       .classed('correct',d=>this.answers.some(a=>a.state===d.properties.name && a.isCorrect))
       .classed('wrong',d=>d.properties.name===target && !isCorrect);
+    if(isCorrect){
+      // Correct guess: go straight to the next item (no Next button), keeping the "correct" message up.
+      const {textContent,className}=this.el('feedback');
+      this.next();
+      Object.assign(this.el('feedback'),{textContent,className});
+      return;
+    }
     this.el('nextBtn').textContent=this.idx===this.N-1 ? 'See results →' : `Next ${this.noun} →`; this.el('nextBtn').style.display='inline-block'; this.el('nextBtn').focus();
   }
 
