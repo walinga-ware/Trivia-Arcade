@@ -321,6 +321,22 @@
   .country-pt:not(.marker) circle{ display:none; }
   @media(max-width:600px){ .map-answer-row{ flex-direction:column; } .map-answer-row button{ width:100%; } .state-map-wrap{ padding:5px; } }
 
+  /* ---- Find the Constellations: circular star chart ---- */
+  .sky-toggle{ display:flex; justify-content:center; gap:8px; margin:0 0 10px; }
+  .sky-toggle button{ padding:10px 16px; }
+  .sky-toggle button[aria-pressed="true"]{ background:var(--brass); color:var(--ink); }
+  .sky-map{ display:block; width:100%; max-width:680px; margin:0 auto; aspect-ratio:1; touch-action:none; cursor:grab; user-select:none; }
+  .sky-map .sky-disc{ fill:#060d16; stroke:var(--paper-dim); stroke-width:1px; }
+  .sky-map .sky-grid{ fill:none; stroke:var(--line); stroke-width:1px; vector-effect:non-scaling-stroke; }
+  .sky-map .sky-star{ fill:var(--paper); }
+  .sky-map .figure{ fill:none; stroke:rgba(201,154,82,0.7); stroke-width:1.6px; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+  .sky-map.pointing{ cursor:pointer; }
+  .sky-map .figure.hover{ stroke:var(--paper); stroke-width:3px; }
+  .sky-map .figure.correct{ stroke:var(--sage); stroke-width:2.2px; }
+  .sky-map .figure.wrong{ stroke:var(--rust); stroke-width:3.5px; }
+  .sky-map .figure.target{ stroke:#f2c46d; stroke-width:4px; }
+  .sky-map .sky-label{ font-family:'IBM Plex Sans', sans-serif; font-weight:600; fill:var(--paper); stroke:#060d16; stroke-width:3px; paint-order:stroke; text-anchor:middle; pointer-events:none; }
+
   /* ---- big 4 map minefield ---- */
   .state-map.big4-map{ overflow:hidden; touch-action:pan-y; }
   .state-map.big4-map.zoomed{ touch-action:none; cursor:grab; }
@@ -863,7 +879,7 @@
 
     <!-- ============ OUTER SPACE ============ -->
     <details class="section">
-      <summary class="section-summary"><span><span class="chevron">▸</span>Outer Space 🪐</span><span class="quiz-count">3 quizzes</span></summary>
+      <summary class="section-summary"><span><span class="chevron">▸</span>Outer Space 🪐</span><span class="quiz-count">4 quizzes</span></summary>
     <div class="card-grid">
       <div class="card">
         <div class="tag">Free recall &middot; 8 items</div>
@@ -882,6 +898,12 @@
         <h3>Largest Moons</h3>
         <div class="meta" id="largestmoons-meta"></div>
         <button class="btn-primary" onclick="showScreen('largestmoons')">Play</button>
+      </div>
+      <div class="card">
+        <div class="tag">Map quiz &middot; 32 items</div>
+        <h3>Find the Constellations ⭐</h3>
+        <div class="meta">click the named constellation in the night sky</div>
+        <button class="btn-primary" onclick="showScreen('findconstellation')">Play</button>
       </div>
     </div>
     </details>

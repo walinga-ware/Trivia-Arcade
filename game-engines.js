@@ -2889,6 +2889,270 @@ class FindCountryQuiz{
 }
 
 /* ============================================================
+   Find the Constellations
+   Two circular star charts (one centred on each celestial pole), each
+   reaching 35° past the equator. A constellation is drawn on a chart
+   only if all of it fits, so equatorial ones appear on both.
+   Star positions and figure lines: d3-celestial by Olaf Frohn (BSD-3).
+   ============================================================ */
+function findConstellationHTML(id, N){
+  return `
+    <div id="${id}-intro">
+      <div class="plate" style="margin-bottom:18px;">
+        <div class="label">rules</div>
+        <div style="font-size:14px; line-height:1.7; color:var(--paper);">
+          &middot; ${N} constellations appear one at a time in random order<br>
+          &middot; You're given a name — click its figure on the star chart<br>
+          &middot; Switch between the northern and southern sky; constellations near the equator are on both<br>
+          &middot; Zoom with the + / − buttons (or pinch / Ctrl+scroll) and drag to pan<br>
+          &middot; One click per constellation; the correct one is revealed either way<br>
+          &middot; No clock — take your time and see how many you can get
+        </div>
+      </div>
+      <button class="btn-primary" id="${id}-startBtn">Begin</button>
+    </div>
+
+    <div class="game map-quiz" id="${id}-game" style="display:none;">
+      <div class="top-row">
+        <div class="plate"><div class="label">score</div><div class="value" id="${id}-scoreValue">0</div></div>
+        <div class="plate"><div class="label">progress</div><div class="value" id="${id}-progressValue">0 / ${N}</div></div>
+      </div>
+      <div class="map-question">
+        <div class="label">click this constellation</div>
+        <h3 id="${id}-promptValue"></h3>
+      </div>
+      <div class="map-feedback" id="${id}-feedback" aria-live="polite"></div>
+      <div class="map-next-row"><button id="${id}-nextBtn" style="display:none;">Next constellation &rarr;</button></div>
+      <div class="sky-toggle">
+        <button id="${id}-north">Northern sky</button>
+        <button id="${id}-south">Southern sky</button>
+      </div>
+      <div class="state-map-wrap map-zoom-wrap">
+        <svg class="sky-map" id="${id}-map" viewBox="0 0 600 600" role="img" aria-label="Star chart — click the named constellation"></svg>
+      </div>${zoomControlsHTML(id)}
+    </div>
+
+    <div class="results" id="${id}-results" style="display:none;">
+      ${resultsActionsHTML(id)}
+      <div class="final-score" id="${id}-finalScoreLine"></div>
+      <div class="section-title"><span>All ${N} constellations</span><span>Your hits in green</span></div>
+      <div id="${id}-finalGrid" class="final-grid"></div>
+    </div>
+  `;
+}
+
+class FindConstellationQuiz{
+  // opts.constellations : [{ name, lines: [[[raDeg, decDeg], …], …] }]
+  // opts.stars          : [[raDeg, decDeg, magnitude], …]
+  constructor(opts){
+    this.id=opts.id; this.cons=opts.constellations; this.stars=opts.stars;
+    this.N=this.cons.length; this.R=292; this.REACH=125; this.k=1; this.hemi='north';
+    this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false; this.hover=null;
+    initScreen(this.id);
+    registerQuiz(this);
+    document.getElementById(`${this.id}-mount`).innerHTML=findConstellationHTML(this.id, this.N);
+    this.el=key=>document.getElementById(`${this.id}-${key}`);
+    this.el('startBtn').addEventListener('click',()=>this.start());
+    this.el('nextBtn').addEventListener('click',()=>this.next());
+    this.el('resetBtn').addEventListener('click',()=>this.reset());
+    this.el('north').addEventListener('click',()=>this.setHemisphere('north'));
+    this.el('south').addEventListener('click',()=>this.setHemisphere('south'));
+    wireShare(this);
+    document.addEventListener('keydown',e=>{
+      const screen=document.getElementById(`screen-${this.id}`);
+      if(e.key==='Enter' && this.answered && screen.classList.contains('active') && this.el('game').style.display!=='none'){
+        e.preventDefault(); this.next();
+      }
+    });
+    this.buildMap();
+  }
+
+  // Azimuthal equidistant projection around the current pole, drawn as seen
+  // from Earth (right ascension runs anticlockwise in the north, clockwise in the south).
+  project(ra, dec){
+    const north=this.hemi==='north';
+    const r=(north ? 90-dec : 90+dec)/this.REACH*this.R;
+    const a=ra*Math.PI/180;
+    return [300+(north?1:-1)*r*Math.sin(a), 300+r*Math.cos(a)];
+  }
+
+  inReach(dec){ return (this.hemi==='north' ? 90-dec : 90+dec) <= this.REACH; }
+  isVisible(c){ return c.lines.every(l=>l.every(p=>this.inReach(p[1]))); }
+
+  buildMap(){
+    const svg=d3.select(this.el('map'));
+    this.layer=svg.append('g');
+    this.zoom=d3.zoom().scaleExtent([1,6])
+      .extent([[0,0],[600,600]]).translateExtent([[0,0],[600,600]])
+      .filter(e=>e.type==='wheel' ? (e.ctrlKey||e.metaKey) : !e.button)
+      .on('zoom',e=>{ this.k=e.transform.k; this.layer.attr('transform',e.transform); this.scaleMarks(); });
+    svg.call(this.zoom).on('dblclick.zoom',null)
+      .on('click',e=>{ const c=this.pick(e); if(c) this.handleClick(c.name); })
+      .on('pointermove',e=>{ if(e.pointerType==='mouse') this.setHover(this.answered ? null : this.pick(e)); })
+      .on('pointerleave',()=>this.setHover(null));
+    this.el('zoomIn').addEventListener('click',()=>svg.transition().duration(200).call(this.zoom.scaleBy,1.6));
+    this.el('zoomOut').addEventListener('click',()=>svg.transition().duration(200).call(this.zoom.scaleBy,1/1.6));
+    this.el('zoomReset').addEventListener('click',()=>this.resetZoom(true));
+    this.drawSky();
+  }
+
+  drawSky(){
+    const L=this.layer; L.selectAll('*').remove();
+    L.append('circle').attr('class','sky-disc').attr('cx',300).attr('cy',300).attr('r',this.R+4);
+    [30,60,90].forEach(d=>L.append('circle').attr('class','sky-grid').attr('cx',300).attr('cy',300)
+      .attr('r',d/this.REACH*this.R).style('stroke-dasharray',d===90?'6 5':null));   // dashed = celestial equator
+    this.starDots=L.append('g').selectAll('circle').data(this.stars.filter(s=>this.inReach(s[1]))).join('circle')
+      .attr('class','sky-star')
+      .attr('cx',s=>this.project(s[0],s[1])[0]).attr('cy',s=>this.project(s[0],s[1])[1])
+      .attr('opacity',s=>Math.max(0.45,Math.min(1,1.15-s[2]*0.14)));
+    this.visible=this.cons.filter(c=>this.isVisible(c)).map(c=>{
+      const lines=c.lines.map(l=>l.map(p=>this.project(p[0],p[1])));
+      const all=lines.flat(), xs=all.map(p=>p[0]), ys=all.map(p=>p[1]);
+      return { name:c.name, lines, x:(Math.min(...xs)+Math.max(...xs))/2, y:(Math.min(...ys)+Math.max(...ys))/2 };
+    });
+    this.figures=L.append('g').selectAll('path').data(this.visible).join('path')
+      .attr('class','figure')
+      .attr('d',c=>c.lines.map(l=>'M'+l.map(p=>p.join(',')).join('L')).join(''));
+    this.labels=L.append('g').selectAll('text').data(this.visible).join('text')
+      .attr('class','sky-label').attr('x',c=>c.x).attr('y',c=>c.y).text(c=>c.name);
+    this.hover=null;
+    this.el('north').setAttribute('aria-pressed',this.hemi==='north');
+    this.el('south').setAttribute('aria-pressed',this.hemi==='south');
+    this.scaleMarks();
+    this.paint();
+  }
+
+  // Stars grow only gently with zoom; labels keep a constant on-screen size.
+  scaleMarks(){
+    if(!this.starDots) return;
+    const width=this.el('map').clientWidth || 600, unit=600/width;
+    this.starDots.attr('r',s=>Math.max(0.7,(5.4-s[2])*0.7)/Math.pow(this.k,0.6));
+    this.labels.style('font-size',`${13*unit/this.k}px`);
+  }
+
+  // The figure whose nearest line is closest to the pointer (within ~18 screen px),
+  // so thin lines are still easy to hit with a finger.
+  pick(event){
+    const [x,y]=d3.pointer(event,this.layer.node());
+    const width=this.el('map').clientWidth || 600;
+    let best=null, bestD=18*(600/width)/this.k;
+    this.visible.forEach(c=>c.lines.forEach(line=>{
+      for(let i=1;i<line.length;i++){
+        const [ax,ay]=line[i-1], [bx,by]=line[i], dx=bx-ax, dy=by-ay;
+        const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1)));
+        const d=Math.hypot(x-ax-t*dx, y-ay-t*dy);
+        if(d<bestD){ bestD=d; best=c; }
+      }
+    }));
+    return best;
+  }
+
+  setHover(c){
+    this.hover=c && !this.isFound(c.name) ? c.name : null;
+    this.el('map').classList.toggle('pointing',!!this.hover);
+    this.figures.classed('hover',d=>d.name===this.hover);
+  }
+
+  isFound(name){ return this.answers.some(a=>a.isCorrect && a.target===name); }
+
+  paint(){
+    const last=this.answered ? this.answers[this.answers.length-1] : null;
+    const missed=last && !last.isCorrect ? last : null;
+    const is=(d,key)=>!!missed && d.name===missed[key];
+    this.figures
+      .classed('hover',false)
+      .classed('correct',d=>this.isFound(d.name))
+      .classed('wrong',d=>is(d,'yourClick'))
+      .classed('target',d=>is(d,'target'));
+    this.figures.filter(d=>is(d,'target')||is(d,'yourClick')).raise();
+    this.labels.style('display',d=>this.isFound(d.name)||is(d,'target')||is(d,'yourClick') ? null : 'none');
+  }
+
+  setHemisphere(hemi){
+    if(hemi===this.hemi) return;
+    this.hemi=hemi; this.drawSky(); this.resetZoom(false);
+  }
+
+  resetZoom(animate){
+    const svg=d3.select(this.el('map'));
+    (animate ? svg.transition().duration(250) : svg).call(this.zoom.transform,d3.zoomIdentity);
+  }
+
+  // After a miss, make sure the right answer is on screen.
+  reveal(name){
+    let c=this.visible.find(v=>v.name===name);
+    if(!c){ this.setHemisphere(this.hemi==='north'?'south':'north'); c=this.visible.find(v=>v.name===name); }
+    const [tx,ty]=d3.zoomTransform(this.el('map')).apply([c.x,c.y]);
+    if(tx<60||tx>540||ty<60||ty>540) this.resetZoom(true);
+  }
+
+  start(){
+    this.el('intro').style.display='none'; this.el('results').style.display='none'; this.el('game').style.display='block';
+    this.queue=shuffled(this.cons.map(c=>c.name)); this.idx=0; this.score=0; this.answers=[]; this.answered=false;
+    this.el('scoreValue').textContent='0';
+    this.hemi='north'; this.drawSky(); this.resetZoom(false);
+    this.showQuestion();
+  }
+
+  showQuestion(){
+    this.answered=false;
+    this.el('progressValue').textContent=`${this.idx} / ${this.N}`;
+    this.el('promptValue').textContent=this.queue[this.idx];
+    this.el('feedback').textContent=''; this.el('feedback').className='map-feedback';
+    this.el('nextBtn').style.display='none';
+    this.paint();
+  }
+
+  handleClick(name){
+    if(this.answered || !this.queue.length || this.isFound(name)) return;
+    const target=this.queue[this.idx], isCorrect=name===target;
+    this.answered=true; if(isCorrect) this.score++;
+    this.answers.push({target,yourClick:name,isCorrect});
+    this.el('scoreValue').textContent=this.score;
+    this.el('map').classList.remove('pointing');
+    if(isCorrect){
+      // Correct: straight on to the next one, like the other map quizzes.
+      this.idx++;
+      if(this.idx>=this.N){ this.end(); return; }
+      this.showQuestion();
+      this.el('feedback').textContent=`Correct — that's ${target}.`;
+      this.el('feedback').className='map-feedback good';
+      return;
+    }
+    this.el('feedback').textContent=`Not quite — you clicked ${name}. ${target} is highlighted in gold.`;
+    this.el('feedback').className='map-feedback bad';
+    this.paint();
+    this.reveal(target);
+    this.el('nextBtn').textContent=this.idx===this.N-1 ? 'See results →' : 'Next constellation →';
+    this.el('nextBtn').style.display='inline-block'; this.el('nextBtn').focus({preventScroll:true});
+  }
+
+  next(){
+    if(!this.answered) return;
+    this.idx++;
+    if(this.idx>=this.N){ this.end(); return; }
+    this.showQuestion();
+  }
+
+  getShareResult(){ return { score: this.score, total: this.N }; }
+
+  end(){
+    this.el('game').style.display='none'; this.el('results').style.display='block';
+    this.el('finalScoreLine').textContent=`You found ${this.score} of ${this.N} constellations (${Math.round(this.score/this.N*100)}%).`;
+    this.el('finalGrid').innerHTML=this.cons.map(c=>c.name).sort((a,b)=>a.localeCompare(b)).map(name=>{
+      const hit=this.isFound(name);
+      return `<div class="item ${hit?'hit':'miss'}"><span>${name}</span><span>${hit?'✓':'—'}</span></div>`;
+    }).join('');
+  }
+
+  reset(){
+    this.el('results').style.display='none'; this.el('intro').style.display='block'; this.el('game').style.display='none';
+    this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false;
+    this.hemi='north'; this.drawSky(); this.resetZoom(false);
+  }
+}
+
+/* ============================================================
    Build lookups & instantiate games
    ============================================================ */
 
