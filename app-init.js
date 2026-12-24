@@ -154,6 +154,9 @@ CANADA_PROVINCE_LOOKUP[normalize("PEI")] = "Prince Edward Island";
 CANADA_PROVINCE_LOOKUP[normalize("Newfoundland")] = "Newfoundland and Labrador";
 CANADA_PROVINCE_LOOKUP[normalize("NWT")] = "Northwest Territories";
 
+/* ============================================================
+  GEOGRAPHY
+============================================================ */
 const countriesGame = new FreeRecallGame({
   id: 'countries',
   title: 'Countries of the World',
@@ -319,6 +322,130 @@ const provinceCodesQuiz = new PromptQuiz({
   `
 });
 
+const populationMinefield = new MinefieldQuiz({
+  id: 'popmine',
+  items: STATE_POPULATION_RANKING,
+  lookup: STATE_LOOKUP,
+  itemNoun: 'state',
+  itemNounPlural: 'states',
+  startHint: 'most populous',
+  metricLabel: 'population',
+  rulesHTML: `
+    &middot; Name all 50 US states in order from most to least populous<br>
+    &middot; One wrong guess — including a right state in the wrong order — ends the round immediately<br>
+    &middot; Each correct guess shows that state's population, rounded to the nearest million<br>
+    &middot; No clock here — just don't miss
+  `
+});
+
+const worldPopulationMinefield = new MinefieldQuiz({
+  id: 'worldpopmine',
+  items: WORLD_POPULATION_RANKING,
+  lookup: COUNTRY_LOOKUP,
+  fmtPop: fmtPopWorld,
+  itemNoun: 'country',
+  itemNounPlural: 'countries',
+  startHint: 'most populous',
+  metricLabel: 'population',
+  rulesHTML: `
+    &middot; Name the 50 most populous countries in order from most to least populous<br>
+    &middot; One wrong guess — including a right country in the wrong order — ends the round immediately<br>
+    &middot; Each correct guess shows that country's population<br>
+    &middot; No clock here — just don't miss
+  `
+});
+
+const provincePopulationMinefield = new MinefieldQuiz({
+  id: 'provpopmine',
+  items: CANADA_POPULATION_RANKING,
+  lookup: CANADA_PROVINCE_LOOKUP,
+  fmtPop: fmtPopCA,
+  itemNoun: 'province or territory',
+  itemNounPlural: 'provinces and territories',
+  startHint: 'most populous',
+  metricLabel: 'population',
+  rulesHTML: `
+    &middot; Name all 10 provinces and 3 territories in order from most to least populous<br>
+    &middot; One wrong guess — including a right one in the wrong order — ends the round immediately<br>
+    &middot; Each correct guess shows that province or territory's population<br>
+    &middot; No clock here — just don't miss
+  `
+});
+
+const mountainsByContinentQuiz = new PromptQuiz({
+  id: 'mountaincont',
+  pairs: CONTINENTS.map(name => ({
+    prompt: name,
+    answer: CONTINENT_HIGHEST_MOUNTAINS[name].answer,
+    aliases: CONTINENT_HIGHEST_MOUNTAINS[name].aliases || []
+  })),
+  duration: 5*60,
+  mode: 'text',
+  promptLabel: "what's the highest mountain in",
+  finalRollLabel: 'Full roll — all 7 continents',
+  rulesHTML: `
+    &middot; Continents appear one at a time in random order — 7 total<br>
+    &middot; Type that continent's highest mountain<br>
+    &middot; Use Skip if you're stuck; the round ends when time runs out
+  `
+});
+
+const riverGame = new FreeRecallGame({
+  id: 'rivermine',
+  title: 'Name the Longest Rivers',
+  items: RIVER_NAMES,
+  lookup: RIVER_LOOKUP,
+  duration: 5*60,
+  preserveOrder: true,
+  itemDetail: name => `${RIVER_CONTINENTS[name]} &middot; ${fmtLen(RIVER_LENGTHS[name])}`,
+  finalTitle: 'Full ranking — the 15 longest rivers, by length',
+  rulesHTML: `
+    &middot; Name the world's 15 longest rivers (or river systems) — any order<br>
+    &middot; Common alternate names are accepted<br>
+    &middot; When time expires, the full ranking is revealed with each river's continent and length
+  `
+});
+
+const oceansGame = new FreeRecallGame({
+  id: 'oceans',
+  title: 'Name the Oceans',
+  items: OCEANS,
+  lookup: OCEAN_LOOKUP,
+  duration: 1*60,
+  finalTitle: 'Full roll — all 5 oceans',
+  rulesHTML: `
+    &middot; Every ocean counts once — 5 total<br>
+    &middot; Common short forms are accepted<br>
+    &middot; When time expires, the full roll is revealed with your hits marked
+  `
+});
+
+const ISLAND_LOOKUP = {};
+const ISLAND_NAMES = ISLAND_RANKING.map(([name]) => name);
+const ISLAND_AREAS = Object.fromEntries(ISLAND_RANKING);
+ISLAND_NAMES.forEach(name => { ISLAND_LOOKUP[normalize(name)] = name; });
+Object.keys(ISLAND_ALIASES).forEach(k => { ISLAND_LOOKUP[normalize(k)] = ISLAND_ALIASES[k]; });
+
+const islandGame = new FreeRecallGame({
+  id: 'islandmine',
+  title: 'Name the Largest Islands',
+  items: ISLAND_NAMES,
+  lookup: ISLAND_LOOKUP,
+  duration: 5*60,
+  preserveOrder: true,
+  itemDetail: name => `${ISLAND_CONTINENTS[name]} &middot; ${ISLAND_AREAS[name].toLocaleString('en-US')} km&sup2;`,
+  finalTitle: 'Full ranking — the 15 largest islands, by area',
+  rulesHTML: `
+    &middot; Name the world's 15 largest islands — any order<br>
+    &middot; Australia and Antarctica don't count — they're continental landmasses<br>
+    &middot; Common alternate names are accepted<br>
+    &middot; When time expires, the full ranking is revealed with each island's continent and area
+  `
+});
+
+/* ============================================================
+  SPORTS
+============================================================ */
 const NBA_TEAM_LOOKUP = {};
 NBA_TEAMS.forEach(name => { NBA_TEAM_LOOKUP[normalize(name)] = name; });
 Object.keys(NBA_TEAM_ALIASES).forEach(k => { NBA_TEAM_LOOKUP[normalize(k)] = NBA_TEAM_ALIASES[k]; });
@@ -562,6 +689,9 @@ const realTeamQuiz = new RealTeamQuiz({
   `
 });
 
+/* ============================================================
+  STATE SHOWCASE / PROVINCE SHOWCASE
+============================================================ */
 // To add a state quiz: add its questions to us-state-showcase.json, list the
 // constant in the QUIZ_DATA destructuring above, and add an entry here.
 const STATE_SHOWCASE_QUIZZES = [
@@ -589,127 +719,10 @@ const CANADA_SHOWCASE_QUIZZES = [
 ];
 
 const canadaShowcaseQuizInstances = initCanadaShowcase(CANADA_SHOWCASE_QUIZZES);
-const populationMinefield = new MinefieldQuiz({
-  id: 'popmine',
-  items: STATE_POPULATION_RANKING,
-  lookup: STATE_LOOKUP,
-  itemNoun: 'state',
-  itemNounPlural: 'states',
-  startHint: 'most populous',
-  metricLabel: 'population',
-  rulesHTML: `
-    &middot; Name all 50 US states in order from most to least populous<br>
-    &middot; One wrong guess — including a right state in the wrong order — ends the round immediately<br>
-    &middot; Each correct guess shows that state's population, rounded to the nearest million<br>
-    &middot; No clock here — just don't miss
-  `
-});
 
-const worldPopulationMinefield = new MinefieldQuiz({
-  id: 'worldpopmine',
-  items: WORLD_POPULATION_RANKING,
-  lookup: COUNTRY_LOOKUP,
-  fmtPop: fmtPopWorld,
-  itemNoun: 'country',
-  itemNounPlural: 'countries',
-  startHint: 'most populous',
-  metricLabel: 'population',
-  rulesHTML: `
-    &middot; Name the 50 most populous countries in order from most to least populous<br>
-    &middot; One wrong guess — including a right country in the wrong order — ends the round immediately<br>
-    &middot; Each correct guess shows that country's population<br>
-    &middot; No clock here — just don't miss
-  `
-});
-
-const provincePopulationMinefield = new MinefieldQuiz({
-  id: 'provpopmine',
-  items: CANADA_POPULATION_RANKING,
-  lookup: CANADA_PROVINCE_LOOKUP,
-  fmtPop: fmtPopCA,
-  itemNoun: 'province or territory',
-  itemNounPlural: 'provinces and territories',
-  startHint: 'most populous',
-  metricLabel: 'population',
-  rulesHTML: `
-    &middot; Name all 10 provinces and 3 territories in order from most to least populous<br>
-    &middot; One wrong guess — including a right one in the wrong order — ends the round immediately<br>
-    &middot; Each correct guess shows that province or territory's population<br>
-    &middot; No clock here — just don't miss
-  `
-});
-
-const mountainsByContinentQuiz = new PromptQuiz({
-  id: 'mountaincont',
-  pairs: CONTINENTS.map(name => ({
-    prompt: name,
-    answer: CONTINENT_HIGHEST_MOUNTAINS[name].answer,
-    aliases: CONTINENT_HIGHEST_MOUNTAINS[name].aliases || []
-  })),
-  duration: 5*60,
-  mode: 'text',
-  promptLabel: "what's the highest mountain in",
-  finalRollLabel: 'Full roll — all 7 continents',
-  rulesHTML: `
-    &middot; Continents appear one at a time in random order — 7 total<br>
-    &middot; Type that continent's highest mountain<br>
-    &middot; Use Skip if you're stuck; the round ends when time runs out
-  `
-});
-
-const riverGame = new FreeRecallGame({
-  id: 'rivermine',
-  title: 'Name the Longest Rivers',
-  items: RIVER_NAMES,
-  lookup: RIVER_LOOKUP,
-  duration: 5*60,
-  preserveOrder: true,
-  itemDetail: name => `${RIVER_CONTINENTS[name]} &middot; ${fmtLen(RIVER_LENGTHS[name])}`,
-  finalTitle: 'Full ranking — the 15 longest rivers, by length',
-  rulesHTML: `
-    &middot; Name the world's 15 longest rivers (or river systems) — any order<br>
-    &middot; Common alternate names are accepted<br>
-    &middot; When time expires, the full ranking is revealed with each river's continent and length
-  `
-});
-
-const oceansGame = new FreeRecallGame({
-  id: 'oceans',
-  title: 'Name the Oceans',
-  items: OCEANS,
-  lookup: OCEAN_LOOKUP,
-  duration: 1*60,
-  finalTitle: 'Full roll — all 5 oceans',
-  rulesHTML: `
-    &middot; Every ocean counts once — 5 total<br>
-    &middot; Common short forms are accepted<br>
-    &middot; When time expires, the full roll is revealed with your hits marked
-  `
-});
-
-const ISLAND_LOOKUP = {};
-const ISLAND_NAMES = ISLAND_RANKING.map(([name]) => name);
-const ISLAND_AREAS = Object.fromEntries(ISLAND_RANKING);
-ISLAND_NAMES.forEach(name => { ISLAND_LOOKUP[normalize(name)] = name; });
-Object.keys(ISLAND_ALIASES).forEach(k => { ISLAND_LOOKUP[normalize(k)] = ISLAND_ALIASES[k]; });
-
-const islandGame = new FreeRecallGame({
-  id: 'islandmine',
-  title: 'Name the Largest Islands',
-  items: ISLAND_NAMES,
-  lookup: ISLAND_LOOKUP,
-  duration: 5*60,
-  preserveOrder: true,
-  itemDetail: name => `${ISLAND_CONTINENTS[name]} &middot; ${ISLAND_AREAS[name].toLocaleString('en-US')} km&sup2;`,
-  finalTitle: 'Full ranking — the 15 largest islands, by area',
-  rulesHTML: `
-    &middot; Name the world's 15 largest islands — any order<br>
-    &middot; Australia and Antarctica don't count — they're continental landmasses<br>
-    &middot; Common alternate names are accepted<br>
-    &middot; When time expires, the full ranking is revealed with each island's continent and area
-  `
-});
-
+/* ============================================================
+  HISTORY
+============================================================ */
 const presidentsGame = new PresidentsRecallGame({
   id: 'presidents',
   title: 'US Presidents',
@@ -807,6 +820,9 @@ const ancientEgyptQuiz = new MultipleChoiceQuiz({
   `
 });
 
+/* ============================================================
+  SCIENCE + NATURE
+============================================================ */
 const periodicTableQuiz = new PromptQuiz({
   id: 'periodic',
   pairs: ELEMENTS.map(symbol => ({
