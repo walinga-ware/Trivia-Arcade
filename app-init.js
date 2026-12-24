@@ -57,50 +57,18 @@ const {
   NHL_TEAM_ALIASES,
   MLB_TEAMS,
   MLB_TEAM_ALIASES,
-  NBA_BONUS_TEAMS,
-  NFL_BONUS_TEAMS,
-  NHL_BONUS_TEAMS,
-  MLB_BONUS_TEAMS,
-  CHESS_CHAMPION_TERMS,
-  CHESS_CHAMPION_FLAGS,
-  CHESS_CHAMPION_ALIASES,
-  CHESS_RECORDS_QUIZ,
-  FAMOUS_CHESS_GAMES,
-  FAMOUS_CHESS_GAMES_2,
-  FAMOUS_CHESS_GAMES_3,
-  FAMOUS_CHESS_GAMES_4,
-  BIG4_TEAM_REGIONS,
-  BIG4_BONUS_REGIONS,
-  BIG4_REGION_NOTES,
-  REAL_TEAM_QUIZ,
   ELEMENTS,
   ELEMENT_NAMES,
   ELEMENT_HINTS,
-  ELEMOJI_PUZZLES,
   PLANETS,
   PLANET_BONUS,
   JUPITER_MOONS,
   JUPITER_MOON_HINTS,
   LARGEST_MOONS,
   CACTI,
-  LARGEST_ANIMALS_TRIVIA,
-  RECORD_PLANTS_TRIVIA,
-  FASTEST_ANIMALS_QUIZ,
-  ANIMAL_PUZZLES,
   CONNECTORS_QUIZZES,
   AIR_TRAVEL_QUIZ,
-  AIRPORT_CODES_QUIZ,
-  FAMOUS_AIRPORTS_QUIZ,
-  EXTREME_REGIONS,
-  ANCIENT_AMERICAS_TRIVIA,
-  ANCIENT_WONDERS,
-  GUESS_THE_DECADE_QUIZ,
-  MODERN_INVENTIONS_TRIVIA,
-  WW2_BATTLES_QUIZ,
-  NYC_TALLEST_BUILDINGS,
-  WORLD_TALLEST_BUILDINGS,
-  WORLD_TALLEST_BONUS,
-  SURPRISING_SKYSCRAPER_FACTS_QUIZ
+  EXTREME_REGIONS
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -122,18 +90,45 @@ const PM_LOOKUP = {};
 PM_NAMES.forEach(name => { PM_LOOKUP[normalize(name)] = [name]; });
 Object.keys(PM_ALIASES).forEach(k => { PM_LOOKUP[normalize(k)] = PM_ALIASES[k]; });
 
+/* ============================================================
+   Data: English monarchs from the Norman Conquest, followed by monarchs
+   of Great Britain from the Acts of Union through the present day (1066–present),
+   in chronological order. William III and Mary II are listed separately because
+   both were sovereign monarchs.
+   ============================================================ */
 const ENGLISH_MONARCH_NAMES = [...new Set(ENGLISH_MONARCH_TERMS.map(t => t[0]))];
 const ENGLISH_MONARCH_LOOKUP = {};
 ENGLISH_MONARCH_NAMES.forEach(name => { ENGLISH_MONARCH_LOOKUP[normalize(name)] = [name]; });
 Object.keys(ENGLISH_MONARCH_ALIASES).forEach(k => { ENGLISH_MONARCH_LOOKUP[normalize(k)] = ENGLISH_MONARCH_ALIASES[k]; });
 
+/* ============================================================
+   Data: Roman emperors from Augustus through Constantine the Great
+   (27 BC–AD 337), in chronological order. ROMAN_EMPEROR_NAMES is the
+   full roster of 50 and serves as the distractor pool for the multiple-
+   choice quiz; ROMAN_EMPEROR_CLUES holds a clue for each of the most
+   famous emperors (the quiz's question pool).
+   ============================================================ */
 const ROMAN_EMPEROR_NAMES = [...new Set(ROMAN_EMPEROR_TERMS.map(t => t[0]))];
 
+/* ============================================================
+   Data: the major Chinese dynasties/periods in chronological order,
+   from the Xia (traditional date) through the Qing (1912). Reuses the
+   PresidentsRecallGame engine (ordered list + years), like the monarchs.
+   ============================================================ */
 const CHINESE_DYNASTY_NAMES = [...new Set(CHINESE_DYNASTY_TERMS.map(t => t[0]))];
 const CHINESE_DYNASTY_LOOKUP = {};
 CHINESE_DYNASTY_NAMES.forEach(name => { CHINESE_DYNASTY_LOOKUP[normalize(name)] = [name]; });
 Object.keys(CHINESE_DYNASTY_ALIASES).forEach(k => { CHINESE_DYNASTY_LOOKUP[normalize(k)] = CHINESE_DYNASTY_ALIASES[k]; });
 
+/* ============================================================
+   FREE-RECALL GAME ENGINE — US PRESIDENTS VARIANT
+   Like FreeRecallGame, but:
+   - results stay in chronological order (not alphabetical) and show years served
+   - a guess can resolve to more than one canonical name (shared last names),
+     crediting every not-yet-guessed match
+   - Cleveland and Trump each occupy two chronological slots but only need
+     to be guessed once
+   ============================================================ */
 const COUNTRY_LOOKUP = {};
 COUNTRIES.forEach(c => { COUNTRY_LOOKUP[normalize(c)] = c; });
 Object.keys(COUNTRY_ALIASES).forEach(k => {
@@ -215,6 +210,8 @@ const worldCapitalsQuiz = new PromptQuiz({
   `
 });
 
+// Reverse of COUNTRY_ALIASES (alias -> canonical) into canonical -> [aliases],
+// so each flag's pair can list every accepted nickname/abbreviation.
 const COUNTRY_ALIASES_BY_NAME = {};
 Object.keys(COUNTRY_ALIASES).forEach(alias => {
   const canonical = COUNTRY_ALIASES[alias];
@@ -240,6 +237,7 @@ const flagsQuiz = new PromptQuiz({
   `
 });
 
+// Extra accepted spellings for state capitals (state -> [aliases]).
 // normalize() already drops periods, so "St. Paul" and "st paul" both match.
 const STATE_CAPITAL_ALIASES = {
   'Minnesota': ['St Paul']
@@ -319,6 +317,9 @@ const provinceCodesQuiz = new PromptQuiz({
   `
 });
 
+/* ============================================================
+   SPORTS — PRO LEAGUE TEAM FREE RECALL QUIZZES
+   ============================================================ */
 const NBA_TEAM_LOOKUP = {};
 NBA_TEAMS.forEach(name => { NBA_TEAM_LOOKUP[normalize(name)] = name; });
 Object.keys(NBA_TEAM_ALIASES).forEach(k => { NBA_TEAM_LOOKUP[normalize(k)] = NBA_TEAM_ALIASES[k]; });
@@ -335,23 +336,11 @@ const MLB_TEAM_LOOKUP = {};
 MLB_TEAMS.forEach(name => { MLB_TEAM_LOOKUP[normalize(name)] = name; });
 Object.keys(MLB_TEAM_ALIASES).forEach(k => { MLB_TEAM_LOOKUP[normalize(k)] = MLB_TEAM_ALIASES[k]; });
 
-/* Bonus teams don't count toward the total and only appear if guessed. */
-function buildTeamBonus(list){
-  const bonusItems = [], bonusLookup = {}, bonusNotes = {};
-  list.forEach(t => {
-    bonusItems.push(t.name);
-    bonusNotes[t.name] = t.note;
-    [t.name, ...(t.aliases || [])].forEach(k => { bonusLookup[normalize(k)] = t.name; });
-  });
-  return { bonusItems, bonusLookup, bonusNotes };
-}
-
 const nbaGame = new FreeRecallGame({
   id: 'nba',
   title: 'NBA Teams',
   items: NBA_TEAMS,
   lookup: NBA_TEAM_LOOKUP,
-  ...buildTeamBonus(NBA_BONUS_TEAMS),
   duration: 10*60,
   finalTitle: 'Full roll — all 30 NBA teams',
   rulesHTML: `
@@ -366,7 +355,6 @@ const mlbGame = new FreeRecallGame({
   title: 'MLB Teams',
   items: MLB_TEAMS,
   lookup: MLB_TEAM_LOOKUP,
-  ...buildTeamBonus(MLB_BONUS_TEAMS),
   duration: 10*60,
   finalTitle: 'Full roll — all 30 MLB teams',
   rulesHTML: `
@@ -381,7 +369,6 @@ const nhlGame = new FreeRecallGame({
   title: 'NHL Teams',
   items: NHL_TEAMS,
   lookup: NHL_TEAM_LOOKUP,
-  ...buildTeamBonus(NHL_BONUS_TEAMS),
   duration: 12*60,
   finalTitle: 'Full roll — all 32 NHL teams',
   rulesHTML: `
@@ -396,7 +383,6 @@ const nflGame = new FreeRecallGame({
   title: 'NFL Teams',
   items: NFL_TEAMS,
   lookup: NFL_TEAM_LOOKUP,
-  ...buildTeamBonus(NFL_BONUS_TEAMS),
   duration: 12*60,
   finalTitle: 'Full roll — all 32 NFL teams',
   rulesHTML: `
@@ -406,164 +392,26 @@ const nflGame = new FreeRecallGame({
   `
 });
 
-// When a new champion is crowned, update the terms, aliases and flags (FIDE
-// federation) in sports.json, plus the counts on the index.html card.
-const CHESS_CHAMPION_NAMES = [...new Set(CHESS_CHAMPION_TERMS.map(t => t[0]))];
-const CHESS_CHAMPION_LOOKUP = {};
-CHESS_CHAMPION_NAMES.forEach(name => { CHESS_CHAMPION_LOOKUP[normalize(name)] = [name]; });
-Object.keys(CHESS_CHAMPION_ALIASES).forEach(k => { CHESS_CHAMPION_LOOKUP[normalize(k)] = CHESS_CHAMPION_ALIASES[k]; });
+/* ============================================================
+   US STATES SHOWCASE — REGISTRY
+   ============================================================
+   To add a new state quiz:
+     1. Add a `const XYZ_TRIVIA = [ {q, accepted, display}, ... ]`
+        array above (or anywhere before this block) — same JSON-array
+        shape as the existing ones.
+     2. Add ONE entry to STATE_SHOWCASE_QUIZZES below.
+   That's it. The home-page card, its alphabetical position, the
+   screen markup, the mount point, the rules text, and the
+   TriviaQuiz instance are all generated automatically just below.
 
-const chessChampionsGame = new PresidentsRecallGame({
-  id: 'chesschampions',
-  title: 'Chess World Champions',
-  terms: CHESS_CHAMPION_TERMS,
-  flags: CHESS_CHAMPION_FLAGS,
-  lookup: CHESS_CHAMPION_LOOKUP,
-  duration: 6*60,
-  peopleLabel: 'champions',
-  termLabel: 'reigns',
-  finalTitle: 'Full roster — every World Chess Champion from Steinitz to the present',
-  rulesHTML: `
-    &middot; Name all ${CHESS_CHAMPION_NAMES.length} World Chess Champions since the title was first awarded in 1886, in any order<br>
-    &middot; Some world champions won the title back, so they appear more than once — guess them once to get credit for every reign<br>
-    &middot; Follows the traditional lineage of the title (through the 1993&ndash;2006 split)<br>
-    &middot; Full name or last name is accepted<br>
-    &middot; When time expires, the full roster is revealed in chronological order with years held
-  `
-});
-
-const chessRecordsQuiz = new MultipleChoiceQuiz({
-  id: 'chessrecords',
-  pairs: CHESS_RECORDS_QUIZ,
-  questionCount: 10,
-  optionCount: 4,
-  duration: 8*60,
-  promptLabel: "chess records — which answer?",
-  finalRollLabel: 'Full roll — the 10 questions in this round',
-  rulesHTML: `
-    &middot; 10 questions, picked at random from a pool of ${CHESS_RECORDS_QUIZ.length}, on top-level chess records, milestones and famous matches<br>
-    &middot; Pick the correct answer from 4 options<br>
-    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 10 or time runs out
-  `
-});
-
-// Famous Chess Games #1-4: to add a position, append { name (SAN move), image,
-// game, aliases } in sports.json, put the board SVG in images/chess/, and update
-// the item count on the index.html card.
-const famousChessGamesQuiz = new PromptQuiz({
-  id: 'famouschessgames',
-  pairs: FAMOUS_CHESS_GAMES.map(g => ({
-    prompt: g.image,
-    answer: g.name,
-    aliases: g.aliases || []
-  })),
-  duration: 8*60,
-  mode: 'image',
-  promptLabel: "which move was played?",
-  finalRollLabel: `Full roll — all ${FAMOUS_CHESS_GAMES.length} famous positions`,
-  rulesHTML: `
-    &middot; A board from a famous game appears one at a time in random order — ${FAMOUS_CHESS_GAMES.length} total<br>
-    &middot; The caption names the game and which side is to move; type the move that was actually played<br>
-    &middot; Use standard algebraic notation (e.g. Nf3, Qxd4, O-O) — check symbols (+, #) and !/? marks are optional<br>
-    &middot; Use Skip if you're stuck; the round ends when time runs out
-  `
-});
-
-const famousChessGames2Quiz = new PromptQuiz({
-  id: 'famouschessgames2',
-  pairs: FAMOUS_CHESS_GAMES_2.map(g => ({
-    prompt: g.image,
-    answer: g.name,
-    aliases: g.aliases || []
-  })),
-  duration: 8*60,
-  mode: 'image',
-  promptLabel: "which move was played?",
-  finalRollLabel: `Full roll — all ${FAMOUS_CHESS_GAMES_2.length} famous positions`,
-  rulesHTML: `
-    &middot; A board from a famous game appears one at a time in random order — ${FAMOUS_CHESS_GAMES_2.length} total<br>
-    &middot; The caption names the game and which side is to move; type the move that was actually played<br>
-    &middot; Use standard algebraic notation (e.g. Nf3, Qxd4, O-O) — check symbols (+, #) and !/? marks are optional<br>
-    &middot; Use Skip if you're stuck; the round ends when time runs out
-  `
-});
-
-const famousChessGames3Quiz = new PromptQuiz({
-  id: 'famouschessgames3',
-  pairs: FAMOUS_CHESS_GAMES_3.map(g => ({
-    prompt: g.image,
-    answer: g.name,
-    aliases: g.aliases || []
-  })),
-  duration: 8*60,
-  mode: 'image',
-  promptLabel: "which move was played?",
-  finalRollLabel: `Full roll — all ${FAMOUS_CHESS_GAMES_3.length} famous positions`,
-  rulesHTML: `
-    &middot; A board from a famous game appears one at a time in random order — ${FAMOUS_CHESS_GAMES_3.length} total<br>
-    &middot; The caption names the game and which side is to move; type the move that was actually played<br>
-    &middot; Use standard algebraic notation (e.g. Nf3, Qxd4, O-O) — check symbols (+, #) and !/? marks are optional<br>
-    &middot; Use Skip if you're stuck; the round ends when time runs out
-  `
-});
-
-const famousChessGames4Quiz = new PromptQuiz({
-  id: 'famouschessgames4',
-  pairs: FAMOUS_CHESS_GAMES_4.map(g => ({
-    prompt: g.image,
-    answer: g.name,
-    aliases: g.aliases || []
-  })),
-  duration: 8*60,
-  mode: 'image',
-  promptLabel: "which move was played?",
-  finalRollLabel: `Full roll — all ${FAMOUS_CHESS_GAMES_4.length} famous positions`,
-  rulesHTML: `
-    &middot; A board from a famous game appears one at a time in random order — ${FAMOUS_CHESS_GAMES_4.length} total<br>
-    &middot; The caption names the game and which side is to move; type the move that was actually played<br>
-    &middot; Use standard algebraic notation (e.g. Nf3, Qxd4, O-O) — check symbols (+, #) and !/? marks are optional<br>
-    &middot; Use Skip if you're stuck; the round ends when time runs out
-  `
-});
-
-const big4MapQuiz = new Big4MapQuiz({
-  id: 'big4map',
-  regions: BIG4_TEAM_REGIONS,
-  bonus: BIG4_BONUS_REGIONS,
-  notes: BIG4_REGION_NOTES,
-  canadaShown: ['British Columbia','Alberta','Saskatchewan','Manitoba','Ontario','Quebec','New Brunswick','Prince Edward Island'],
-  rulesHTML: `
-    &middot; The map shows the lower 48 US states plus eight southern Canadian provinces<br>
-    &middot; Click every state or province where at least one NBA, NFL, MLB or NHL team plays — ${Object.keys(BIG4_TEAM_REGIONS).length} in all<br>
-    &middot; A team counts where it plays its home games (the New York Giants and Jets play in New Jersey)<br>
-    &middot; Minefield: one wrong click ends the game immediately<br>
-    &middot; Zoom with + / − (or pinch/scroll) and drag to pan; no clock, but you can give up to see what you missed
-  `
-});
-
-const realTeamQuiz = new RealTeamQuiz({
-  id: 'realteam',
-  duration: 3*60,
-  questionsPerLevel: 5,
-  maxLevel: 5,
-  data: {
-    leagues: { NBA: NBA_TEAMS, NFL: NFL_TEAMS, NHL: NHL_TEAMS, MLB: MLB_TEAMS },
-    regions: BIG4_TEAM_REGIONS,
-    bonus: BIG4_BONUS_REGIONS,
-    ...REAL_TEAM_QUIZ
-  },
-  rulesHTML: `
-    &middot; Four team names appear — exactly one is a real NBA, NFL, NHL or MLB team, and the other three are fakes<br>
-    &middot; Click the real one (or press 1&ndash;4) — the real teams are drawn at random from all ${NBA_TEAMS.length + NFL_TEAMS.length + NHL_TEAMS.length + MLB_TEAMS.length} of them<br>
-    &middot; The fakes get harder every few questions: early ones are obvious, later ones are built from real cities and nicknames<br>
-    &middot; Minefield: one wrong pick ends the quiz immediately<br>
-    &middot; Otherwise the quiz ends when the clock runs out — answer as many as you can
-  `
-});
-
-// To add a state quiz: add its questions to us-state-showcase.json, list the
-// constant in the QUIZ_DATA destructuring above, and add an entry here.
+   Fields:
+     id        - unique, no spaces (used for URL-free screen id)
+     state     - state name, used for sorting + default rules text
+     subtitle  - short flavor text for the card title, e.g.
+                 state "Alaska" + subtitle "Frontier Facts"
+                 -> card reads "Alaska: Frontier Facts"
+     questions - the JSON question array (KEEP this format)
+   ============================================================ */
 const STATE_SHOWCASE_QUIZZES = [
   { id: 'alaska',     state: 'Alaska',     subtitle: 'Frontier Facts',      questions: ALASKA_TRIVIA },
   { id: 'arizona',    state: 'Arizona',    subtitle: 'Desert Discoveries',      questions: ARIZONA_TRIVIA },
@@ -576,10 +424,31 @@ const STATE_SHOWCASE_QUIZZES = [
   { id: 'newyork',   state: 'New York',  subtitle: 'Empire Smart',         questions: NEW_YORK_TRIVIA },
 ];
 
+/* ---- generator: turns the registry above into cards + screens + quizzes ---- */
 const stateShowcaseQuizInstances = initStateShowcase(STATE_SHOWCASE_QUIZZES);
 
-// To add a province/territory quiz: add its questions to
-// canada-province-showcase.json, list the constant above, and add an entry here.
+/* ============================================================
+   CANADA PROVINCES SHOWCASE — REGISTRY
+   ============================================================
+   Same pattern as the US States Showcase above. To add a new
+   province/territory quiz:
+     1. Add a `const XYZ_TRIVIA = [ {q, accepted, display}, ... ]`
+        array above (or anywhere before this block) — same JSON-array
+        shape as the existing ones.
+     2. Add ONE entry to CANADA_SHOWCASE_QUIZZES below.
+   That's it. The home-page card, its alphabetical position, the
+   screen markup, the mount point, the rules text, and the
+   TriviaQuiz instance are all generated automatically just below.
+
+   Fields:
+     id        - unique, no spaces (used for URL-free screen id)
+     state     - province/territory name, used for sorting + default
+                 rules text
+     subtitle  - short flavor text for the card title, e.g.
+                 state "Yukon" + subtitle "North of 60"
+                 -> card reads "Yukon: North of 60"
+     questions - the JSON question array (KEEP this format)
+   ============================================================ */
 const CANADA_SHOWCASE_QUIZZES = [
   { id: 'alberta',      state: 'Alberta',       subtitle: 'Wild Rose Wisdom',          questions: ALBERTA_TRIVIA },
   { id: 'newbrunswick', state: 'New Brunswick', subtitle: 'Fundy Facts',               questions: NEW_BRUNSWICK_TRIVIA },
@@ -588,6 +457,7 @@ const CANADA_SHOWCASE_QUIZZES = [
   { id: 'yukon',        state: 'Yukon',         subtitle: 'North of 60',               questions: YUKON_TRIVIA },
 ];
 
+/* ---- generator: turns the registry above into cards + screens + quizzes ---- */
 const canadaShowcaseQuizInstances = initCanadaShowcase(CANADA_SHOWCASE_QUIZZES);
 const populationMinefield = new MinefieldQuiz({
   id: 'popmine',
@@ -615,7 +485,7 @@ const worldPopulationMinefield = new MinefieldQuiz({
   startHint: 'most populous',
   metricLabel: 'population',
   rulesHTML: `
-    &middot; Name the 50 most populous countries in order from most to least populous<br>
+    &middot; Name all 193 countries in order from most to least populous<br>
     &middot; One wrong guess — including a right country in the wrong order — ends the round immediately<br>
     &middot; Each correct guess shows that country's population<br>
     &middot; No clock here — just don't miss
@@ -660,10 +530,10 @@ const mountainsByContinentQuiz = new PromptQuiz({
 const riverGame = new FreeRecallGame({
   id: 'rivermine',
   title: 'Name the Longest Rivers',
-  items: RIVER_NAMES,
+  items: RIVER_NAMES,            // already sorted longest -> shortest
   lookup: RIVER_LOOKUP,
   duration: 5*60,
-  preserveOrder: true,
+  preserveOrder: true,           // keep results sorted by length
   itemDetail: name => `${RIVER_CONTINENTS[name]} &middot; ${fmtLen(RIVER_LENGTHS[name])}`,
   finalTitle: 'Full ranking — the 15 longest rivers, by length',
   rulesHTML: `
@@ -774,6 +644,9 @@ const chineseDynastiesGame = new PresidentsRecallGame({
   `
 });
 
+// Multiple-choice quiz: 10 random clues per round, drawn from the clues for the
+// most famous emperors. Distractors come from the full roster of 50 real
+// emperors, so every option is a genuine Roman emperor.
 const romanEmperorsGame = new MultipleChoiceQuiz({
   id: 'romanemperors',
   pairs: Object.entries(ROMAN_EMPEROR_CLUES).map(([name, clue]) => ({ prompt: clue, answer: name })),
@@ -791,6 +664,11 @@ const romanEmperorsGame = new MultipleChoiceQuiz({
   `
 });
 
+// Multiple-choice quiz: 10 random questions per round, drawn from a pool in
+// history.json (ANCIENT_EGYPT_QUIZ). Unlike the quizzes above, the questions
+// span unrelated subjects (pyramids, the Sphinx, Ramesses II, Tutankhamun,
+// Cleopatra, ...), so there is no shared distractor pool — each question
+// carries its own hand-written distractors.
 const ancientEgyptQuiz = new MultipleChoiceQuiz({
   id: 'ancientegypt',
   pairs: ANCIENT_EGYPT_QUIZ,   // [{ label, prompt, answer, distractors: [3] }, ...]
@@ -801,12 +679,15 @@ const ancientEgyptQuiz = new MultipleChoiceQuiz({
   finalRollLabel: 'Full roll — the 10 questions in this round',
   rulesHTML: `
     &middot; 10 questions per round, drawn from a larger pool<br>
-    &middot; Questions cover a variety of subjects and themes related to Ancient Egypt<br>
+    &middot; Questions cover a variety of subjects and themes related to Anicent Egypt<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 10 or time runs out
   `
 });
 
+/* ============================================================
+   SCIENCE — PERIODIC TABLE
+   ============================================================ */
 const periodicTableQuiz = new PromptQuiz({
   id: 'periodic',
   pairs: ELEMENTS.map(symbol => ({
@@ -825,6 +706,9 @@ const periodicTableQuiz = new PromptQuiz({
   `
 });
 
+// Full element names, in atomic-number order (ELEMENTS is already ordered
+// H=1 through Og=118), used both as the free-recall item list and to keep
+// the results grid in atomic-number order instead of alphabetical.
 const ELEMENT_FULL_NAMES = ELEMENTS.map(symbol => ELEMENT_NAMES[symbol].answer);
 const ELEMENT_LOOKUP = {};
 // Deliberately built from full names + aliases only — atomic symbols
@@ -853,7 +737,9 @@ const elementsGame = new FreeRecallGame({
   `
 });
 
-// Skip clues that spell out their own answer.
+// Multiple-choice "Guess the element": 10 random clues per round, drawn from
+// ELEMENT_HINTS. Any clue that spells out its own answer (e.g. a Na clue that
+// says "sodium") is skipped automatically, so no question gives itself away.
 const ELEMENT_GUESS_PAIRS = Object.keys(ELEMENT_HINTS)
   .filter(symbol => ELEMENT_NAMES[symbol] &&
     !ELEMENT_HINTS[symbol].toLowerCase().includes(ELEMENT_NAMES[symbol].answer.toLowerCase()))
@@ -863,6 +749,7 @@ const elementGuessQuiz = new MultipleChoiceQuiz({
   id: 'elementguess',
   pairs: ELEMENT_GUESS_PAIRS,
   questionCount: 10,
+  // Distractors come from all 118 real elements, so every option is a genuine element.
   distractorPool: ELEMENT_FULL_NAMES,
   optionCount: 4,
   duration: 5*60,
@@ -876,104 +763,9 @@ const elementGuessQuiz = new MultipleChoiceQuiz({
   `
 });
 
-// Keep the element's own name out of its clue.
-const ELEMOJI_PER_ROUND = 15;
-const elemojiQuiz = new PromptQuiz({
-  id: 'elemoji',
-  pairs: ELEMOJI_PUZZLES.map(({ symbol, emoji, clue }) => {
-    const { answer } = ELEMENT_NAMES[symbol];
-    return {
-      prompt: emoji,
-      sub: clue,
-      answer,
-      aliases: ELEMENT_NAMES[symbol].aliases || [],
-      hint: `Starts with \u201C${answer[0]}\u201D \u00B7 ${answer.length} letters \u00B7 symbol ${symbol}`
-    };
-  }),
-  sampleSize: ELEMOJI_PER_ROUND,
-  duration: 6*60,
-  mode: 'text',
-  fuzzy: true,
-  promptLabel: "which element hides in this puzzle?",
-  finalRollLabel: `Full roll \u2014 the ${ELEMOJI_PER_ROUND} puzzles in this round`,
-  rulesHTML: `
-    &middot; An emoji puzzle appears with a clue \u2014 wordplay, science, geography, history or pop culture \u2014 ${ELEMOJI_PER_ROUND} puzzles per round, drawn from a pool of ${ELEMOJI_PUZZLES.length}<br>
-    &middot; Type the name of the element it points to (a single typo is forgiven on long names)<br>
-    &middot; Stuck? Hint reveals the first letter, the length and the element's symbol (no penalty), or Skip and it comes back around later<br>
-    &middot; The round ends when you've solved them all or time runs out
-  `
-});
-
-// Reuses StateMapQuiz, drawing each element as a rectangular map "feature".
-function buildTableCells(){
-  const out = [];
-  const add = (z, row, col) => out.push({ z, row, col });
-  const fill = (z0, z1, row, col0) => { for (let z = z0; z <= z1; z++) add(z, row, col0 + (z - z0)); };
-  add(1,1,1); add(2,1,18);
-  fill(3,4,2,1);   fill(5,10,2,13);
-  fill(11,12,3,1); fill(13,18,3,13);
-  fill(19,36,4,1);
-  fill(37,54,5,1);
-  fill(55,56,6,1); fill(72,86,6,4);
-  fill(87,88,7,1); fill(104,118,7,4);
-  fill(57,71,9,3);
-  fill(89,103,10,3);
-  return out;
-}
-function makeTableLoader(mapId){
-  return async () => {
-    const S = 54, X0 = 26, Y0 = 26, GAP = 0.5;
-    const yOf = row => Y0 + (row - 1 + (row >= 9 ? GAP : 0)) * S;
-    const xOf = col => X0 + (col - 1) * S;
-    const features = buildTableCells().map(({ z, row, col }) => ({
-      type:'Feature', properties:{ name:ELEMENT_FULL_NAMES[z - 1] }, cell:{ x:xOf(col), y:yOf(row) }
-    }));
-    const path = f => { const { x, y } = f.cell; return `M${x},${y}h${S}v${S}h${-S}z`; };
-    path.bounds = f => [[f.cell.x, f.cell.y], [f.cell.x + S, f.cell.y + S]];
-    const svg = d3.select(document.getElementById(mapId + '-map'));
-    svg.selectAll('.axis-label').remove();
-    const lab = (txt, x, y) => svg.append('text').attr('class','axis-label').attr('x',x).attr('y',y)
-      .attr('text-anchor','middle').attr('dominant-baseline','middle').text(txt);
-    for (let g = 1; g <= 18; g++) lab(g, xOf(g) + S / 2, Y0 - 12);
-    for (let p = 1; p <= 7; p++) lab(p, X0 - 13, yOf(p) + S / 2);
-    lab('La–Lu', xOf(3) - 6, yOf(9) + S / 2).attr('text-anchor','end');
-    lab('Ac–Lr', xOf(3) - 6, yOf(10) + S / 2).attr('text-anchor','end');
-    return { features, path };
-  };
-}
-const tableMapQuiz = new StateMapQuiz({
-  id:'tablemap',
-  states:ELEMENT_FULL_NAMES,
-  lookup:ELEMENT_LOOKUP,
-  cfg:{
-    noun:'element', nounPlural:'elements', regionLabel:'the periodic table', allLabel:'All 118 elements',
-    viewBox:'0 0 1010 590',
-    highlightNote:'A single element is highlighted on the periodic table — name it',
-    questionLabel:'which element is highlighted?',
-    ariaLabel:'Periodic table with one highlighted element'
-  },
-  loader: makeTableLoader('tablemap')
-});
-
-const findElementQuiz = new FindStateQuiz({
-  id:'findelement',
-  states:ELEMENT_FULL_NAMES,
-  loader: makeTableLoader('findelement'),
-  cfg:{
-    noun:'element', nounPlural:'elements', regionNoun:'periodic table',
-    viewBox:'0 0 1010 590',
-    ariaLabel:'Periodic table — click the cell for the named element',
-    revealNote:'on the table',
-    rulesHTML:`
-      &middot; ${ELEMENT_FULL_NAMES.length} elements appear one at a time in random order<br>
-      &middot; You're given an element's name — click its cell on the periodic table<br>
-      &middot; Group (1–18) and period (1–7) numbers are shown around the edge to help you navigate<br>
-      &middot; One click per element; the correct cell is revealed either way<br>
-      &middot; No clock — take your time and see how many you can get
-    `
-  }
-});
-
+/* ============================================================
+   SCIENCE — OUTER SPACE
+   ============================================================ */
 const PLANET_LOOKUP = {};
 PLANETS.forEach(name => { PLANET_LOOKUP[normalize(name)] = name; });
 const PLANET_BONUS_LOOKUP = {};
@@ -996,7 +788,10 @@ const planetsGame = new FreeRecallGame({
   `
 });
 
-// Limited to moons with well-known facts, to avoid obscure clues.
+// Trimmed to the 10 most recognizable/distinctive moons — the four Galileans,
+// the two closest inner moons, and four irregular moons with the most
+// memorable claims to fame — so every clue points to a well-known fact
+// rather than obscure trivia.
 const MOON_QUIZ_NAMES = [
   'Io', 'Europa', 'Ganymede', 'Callisto',
   'Metis', 'Amalthea',
@@ -1006,6 +801,8 @@ const MOON_QUIZ_NAMES = [
 const moonsQuiz = new MultipleChoiceQuiz({
   id: 'moons',
   pairs: MOON_QUIZ_NAMES.map(name => ({ prompt: JUPITER_MOON_HINTS[name], answer: name })),
+  // Distractors come from the full list of real Jupiter moons, so all 4
+  // options on every question are genuine moons of Jupiter.
   distractorPool: JUPITER_MOONS,
   optionCount: 4,
   duration: 5*60,
@@ -1019,8 +816,12 @@ const moonsQuiz = new MultipleChoiceQuiz({
   `
 });
 
-// Diameter and planet are baked into each display string, so FreeRecallGame
-// needs no changes to show them.
+// Each moon's canonical display string bakes in its diameter and parent
+// planet (e.g. "Ganymede — 5,268 km — orbits Jupiter"), so the same string
+// used for scoring/lookup is also what's shown in "guessed so far" and in
+// the final results grid — no changes needed to FreeRecallGame itself.
+// LARGEST_MOONS is already ordered largest to smallest; preserveOrder
+// keeps that order in both lists instead of re-sorting alphabetically.
 const LARGEST_MOONS_DISPLAY = LARGEST_MOONS.map(m => `${m.name} — ${m.diameterKm.toLocaleString()} km — orbits ${m.planet}`);
 const LARGEST_MOONS_LOOKUP = {};
 LARGEST_MOONS.forEach((m, i) => { LARGEST_MOONS_LOOKUP[normalize(m.name)] = LARGEST_MOONS_DISPLAY[i]; });
@@ -1039,6 +840,12 @@ const largestMoonsGame = new FreeRecallGame({
   `
 });
 
+/* ============================================================
+   SCIENCE — BOTANY: NAME THE CACTUS
+   Picture-prompted quiz: each item shows an illustration (image path
+   from CACTI in science.json) and the player types the cactus's name.
+   To add a cactus, append { name, image, aliases } to CACTI.
+   ============================================================ */
 const cactiQuiz = new PromptQuiz({
   id: 'cacti',
   pairs: CACTI.map(c => ({
@@ -1057,97 +864,21 @@ const cactiQuiz = new PromptQuiz({
   `
 });
 
-const largestAnimalsQuiz = new TriviaQuiz({
-  id: 'largestanimals',
-  questions: LARGEST_ANIMALS_TRIVIA,
-  rulesHTML: `
-    &middot; ${LARGEST_ANIMALS_TRIVIA.length} questions, each a clue about one of the world's record-breaking animals<br>
-    &middot; One question at a time — no clock, just recall<br>
-    &middot; Type the animal's name and hit enter or submit — common alternate names are accepted<br>
-    &middot; You'll see the correct answer immediately after each question<br>
-    &middot; At the end, review your full scorecard
-  `
-});
+/* ============================================================
+   GENERAL KNOWLEDGE — CATEGORY CONNECTORS — REGISTRY
+   ============================================================
+   Each quiz set pairs two clues from unrelated categories that both
+   point to the same unique answer (e.g. a mythology clue and a
+   business clue that both mean "Nike"). The two clues are joined
+   into one prompt string with a real line break between them.
 
-const recordPlantsQuiz = new TriviaQuiz({
-  id: 'recordplants',
-  questions: RECORD_PLANTS_TRIVIA,
-  rulesHTML: `
-    &middot; ${RECORD_PLANTS_TRIVIA.length} questions, each a clue about a record-breaking plant<br>
-    &middot; One question at a time — no clock, just recall<br>
-    &middot; Type the plant's name and hit enter or submit — common alternate names are accepted<br>
-    &middot; You'll see the correct answer immediately after each question<br>
-    &middot; At the end, review your full scorecard
-  `
-});
-
-const fastestAnimalsQuiz = new MultipleChoiceQuiz({
-  id: 'fastestanimals',
-  pairs: FASTEST_ANIMALS_QUIZ,
-  questionCount: 10,
-  optionCount: 4,
-  duration: 10*60,
-  promptLabel: "fastest animals — which animal?",
-  finalRollLabel: 'Full roll — the 10 questions in this round',
-  rulesHTML: `
-    &middot; 10 questions, each a clue about one of the fastest animals on land, in the air or in the water<br>
-    &middot; Pick the matching animal from 4 options<br>
-    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 10 or time runs out
-  `
-});
-
-// Keep each animal's name (and aliases) out of its clue, and keep every emoji
-// line unique (results are keyed by it).
-const ANIMAL_PUZZLES_PER_ROUND = 15;
-const punSafariQuiz = new PromptQuiz({
-  id: 'punsafari',
-  pairs: ANIMAL_PUZZLES.map(({ answer, aliases, kind, emoji, clue }) => {
-    const lens = answer.split(' ').map(w => w.length);
-    const letters = lens.length > 1 ? `${lens.join(' + ')} letters` : `${lens[0]} letters`;
-    const article = /^[aeiou]/i.test(kind) ? 'An' : 'A';
-    return {
-      prompt: emoji,
-      sub: clue,
-      answer,
-      aliases: aliases || [],
-      hint: `${article} ${kind} \u00B7 starts with \u201C${answer[0]}\u201D \u00B7 ${letters}`
-    };
-  }),
-  sampleSize: ANIMAL_PUZZLES_PER_ROUND,
-  duration: 6*60,
-  mode: 'text',
-  fuzzy: true,
-  promptLabel: "which animal hides in this puzzle?",
-  finalRollLabel: `Full roll \u2014 the ${ANIMAL_PUZZLES_PER_ROUND} puzzles in this round`,
-  rulesHTML: `
-    &middot; An emoji puzzle appears with a clue \u2014 rebuses, puns, pop culture, geography or history \u2014 ${ANIMAL_PUZZLES_PER_ROUND} puzzles per round, drawn from a pool of ${ANIMAL_PUZZLES.length}<br>
-    &middot; Type the name of the animal it points to (a single typo is forgiven on long names)<br>
-    &middot; Stuck? Hint reveals the kind of animal, its first letter and its length (no penalty), or Skip and it comes back around later<br>
-    &middot; The round ends when you've solved them all or time runs out
-  `
-});
-
-const ancientWondersQuiz = new PromptQuiz({
-  id: 'ancientwonders',
-  pairs: ANCIENT_WONDERS.map(w => ({
-    prompt: w.image,
-    answer: w.name,
-    aliases: w.aliases || []
-  })),
-  duration: 3*60,
-  mode: 'image',
-  promptLabel: "name this wonder",
-  finalRollLabel: `Full roll — all ${ANCIENT_WONDERS.length} wonders`,
-  rulesHTML: `
-    &middot; A picture of an ancient wonder appears one at a time in random order — ${ANCIENT_WONDERS.length} total<br>
-    &middot; Type the wonder's name — common alternate names are accepted<br>
-    &middot; Use Skip if you're stuck; the round ends when time runs out
-  `
-});
-
-// To add a Category Connectors quiz, add one entry to connectors.json; the rest
-// is generated by initConnectorsShowcase() in index.html.
+   To add a new Category Connectors quiz, add ONE entry — with any
+   id and any title — to CONNECTORS_QUIZZES in connectors.json.
+   That's it. The home-page card, the quiz-set count, the screen
+   markup, the mount point, and the PromptQuiz instance are all
+   generated automatically by initConnectorsShowcase() (defined in
+   index.html), so nothing here or in index.html needs to change.
+   ============================================================ */
 const connectorsQuizInstances = initConnectorsShowcase(CONNECTORS_QUIZZES);
 
 const stateMapQuiz = new StateMapQuiz({ id:'statemap', states:STATES.map(([name])=>name) });
@@ -1193,12 +924,17 @@ const CANADA_CITY_DOTS = [
 ];
 const findCityQuiz = new FindCityQuiz({ id:'findcity', cities:CANADA_CITY_DOTS });
 
+// On the Map: Famous Waterfalls — click the named waterfall on a world map; the country is revealed after each guess.
+// Waterfalls (with their countries) live in geography.json (FAMOUS_WATERFALLS).
 const waterfallMapQuiz = new FindWaterfallQuiz({ id:'waterfallmap', waterfalls:FAMOUS_WATERFALLS });
 
+// Ancient Greece: Where Did It Happen? — clue = historical event, answer = its location dot.
+// Places and clues live in history.json (ANCIENT_GREECE_MAP); each round asks 15 random places.
 const ancientGreeceMapQuiz = new FindEventQuiz({ id:'ancientgreecemap', places:ANCIENT_GREECE_MAP, rounds:15 });
 
-// World-atlas names differ from ours for some countries. Anything still
-// unmatched is drawn but never quizzed.
+// On the Map: World — 20 random countries per round. World-atlas names differ
+// from our canonical names for a handful of countries, so map those explicitly;
+// anything that still can't be matched is drawn but never quizzed.
 const WORLD_MAP_NAME_FIXES = {
   'United States of America':'United States', 'Bosnia and Herz.':'Bosnia and Herzegovina',
   'Central African Rep.':'Central African Republic', 'Dem. Rep. Congo':'Congo, Democratic Republic of the',
@@ -1231,8 +967,9 @@ const worldMapQuiz = new StateMapQuiz({
   }
 });
 
-// Somaliland and Northern Cyprus count as Somalia / Cyprus. Tuvalu has no shape
-// in the atlas, so it gets a dot.
+// Find the Country — quizzes every country in COUNTRIES (the same 193 as "Countries of the World").
+// The 50m atlas uses a few different names from the 110m one; Somaliland and Northern Cyprus are
+// de-facto parts of Somalia / Cyprus for this quiz. Tuvalu has no shape in the atlas, so it gets a dot.
 const FIND_COUNTRY_NAME_FIXES = {
   ...WORLD_MAP_NAME_FIXES,
   'Marshall Is.':'Marshall Islands', 'St. Vin. and Gren.':'Saint Vincent and the Grenadines',
@@ -1246,6 +983,9 @@ const findCountryQuiz = new FindCountryQuiz({
   points:{ 'Tuvalu':[179.19,-8.52] }
 });
 
+// On the Map: World — Outline. Same 20-random-country round, but only the target's outline is
+// shown, scaled to fill the same square. Reuses the 50m atlas and name fixes from Find the Country
+// (so small countries have usable detail); Somaliland / N. Cyprus are merged into Somalia / Cyprus.
 const worldOutlineQuiz = new CountryOutlineQuiz({
   id:'worldoutline',
   states:COUNTRIES,
@@ -1262,72 +1002,6 @@ const worldOutlineQuiz = new CountryOutlineQuiz({
   }
 });
 
-const usNationalParks = QUIZ_DATA.US_NATIONAL_PARKS_QUIZ;
-
-new MultipleChoiceQuiz({
-  id: 'usnationalparks',
-  pairs: usNationalParks.map(q => ({
-    prompt: q.prompt,
-    answer: q.answer
-  })),
-  distractorPool: usNationalParks.map(q => q.answer),
-  optionCount: 4,
-  questionCount: 12,
-  duration: 8 * 60,
-  promptLabel: 'which national park is described?',
-  finalRollLabel: `Full roll — all ${usNationalParks.length} national parks`,
-  rulesHTML: `
-    &middot; A clue about a US national park appears — 12 questions per round, drawn from a larger pool<br>
-    &middot; Pick the matching national park from 4 options — all four are real national parks<br>
-    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 12 or time runs out
-  `
-});
-
-const canadianNationalParks = QUIZ_DATA.CANADIAN_NATIONAL_PARKS_QUIZ;
-
-new MultipleChoiceQuiz({
-  id: 'canadiannationalparks',
-  pairs: canadianNationalParks.map(q => ({
-    prompt: q.prompt,
-    answer: q.answer
-  })),
-  distractorPool: canadianNationalParks.map(q => q.answer),
-  optionCount: 4,
-  questionCount: 12,
-  duration: 8 * 60,
-  promptLabel: 'which national park is described?',
-  finalRollLabel: `Full roll — all ${canadianNationalParks.length} national parks`,
-  rulesHTML: `
-    &middot; A clue about a Canadian national park appears — 12 questions per round, drawn from a larger pool<br>
-    &middot; Pick the matching park from 4 options — all four are real national parks or national park reserves<br>
-    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 12 or time runs out
-  `
-});
-
-const kenyanNationalParks = QUIZ_DATA.KENYAN_NATIONAL_PARKS_QUIZ;
-
-new MultipleChoiceQuiz({
-  id: 'kenyannationalparks',
-  pairs: kenyanNationalParks.map(q => ({
-    prompt: q.prompt,
-    answer: q.answer
-  })),
-  distractorPool: kenyanNationalParks.map(q => q.answer),
-  optionCount: 4,
-  questionCount: 12,
-  duration: 8 * 60,
-  promptLabel: 'which national park is described?',
-  finalRollLabel: `Full roll — all ${kenyanNationalParks.length} national parks and reserves`,
-  rulesHTML: `
-    &middot; A clue about a Kenyan national park appears — 12 questions per round, drawn from a larger pool<br>
-    &middot; Pick the matching park from 4 options — all four are real national parks, marine parks, or national reserves<br>
-    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 12 or time runs out
-  `
-});
-
 const flightTimeQuiz = new MultipleChoiceQuiz({
   id: 'airtravel',
   pairs: AIR_TRAVEL_QUIZ,
@@ -1339,38 +1013,6 @@ const flightTimeQuiz = new MultipleChoiceQuiz({
   rulesHTML: `
     &middot; Two cities are shown, you must determine the flight time between them<br>
     &middot; Pick the closest flight time from 4 options<br>
-    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 7 or time runs out
-  `
-});
-
-const airportCodesQuiz = new PromptQuiz({
-  id: 'airportcodes',
-  pairs: AIRPORT_CODES_QUIZ,
-  sampleSize: 7,
-  duration: 3*60,
-  mode: 'short',
-  maxLength: 3,
-  promptLabel: "what's the 3-letter code for",
-  finalRollLabel: 'Full roll — the 7 airports in this round',
-  rulesHTML: `
-    &middot; 7 airports, picked at random from a pool of ${AIRPORT_CODES_QUIZ.length}, appear one at a time<br>
-    &middot; Type the 3-letter IATA airport code for each (the code on a luggage tag)<br>
-    &middot; Use Skip if you're stuck; the round ends when you finish all 7 or time runs out
-  `
-});
-
-const famousAirportsQuiz = new MultipleChoiceQuiz({
-  id: 'famousairports',
-  pairs: FAMOUS_AIRPORTS_QUIZ,
-  questionCount: 10,
-  optionCount: 4,
-  duration: 8*60,
-  promptLabel: "famous airports — which airport?",
-  finalRollLabel: 'Full roll — the 10 questions in this round',
-  rulesHTML: `
-    &middot; 10 questions, picked at random from a pool of ${FAMOUS_AIRPORTS_QUIZ.length}, on airport records, quirks and historic events<br>
-    &middot; Pick the matching airport from 4 options<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 10 or time runs out
   `
@@ -1385,178 +1027,4 @@ const extremeRegionsQuiz = new TriviaQuiz({
     &middot; You'll see the correct answer immediately after each question<br>
     &middot; At the end, review your full scorecard
   `
-});
-
-const ancientAmericasQuiz = new TriviaQuiz({
-  id: 'ancientamericas',
-  questions: ANCIENT_AMERICAS_TRIVIA,
-  rulesHTML: `
-    &middot; ${ANCIENT_AMERICAS_TRIVIA.length} questions on the Maya, Aztec, Inca and other ancient peoples of the Americas<br>
-    &middot; One question at a time — no clock, just recall<br>
-    &middot; Type your answer and hit enter or submit<br>
-    &middot; You'll see the correct answer immediately after each question<br>
-    &middot; At the end, review your full scorecard
-  `
-});
-
-// The per-question distractors in 20th-century-events.json are unused:
-// fixedOptions offers all ten decades instead.
-const guessDecadeQuiz = new MultipleChoiceQuiz({
-  id: 'guessdecade',
-  pairs: GUESS_THE_DECADE_QUIZ,
-  questionCount: 10,
-  // Every question offers all ten decades, in chronological order (see .mc-grid in index.html).
-  fixedOptions: Array.from({ length: 10 }, (_, i) => `${1900 + i * 10}s`),
-  duration: 8*60,
-  promptLabel: "which decade did this happen in?",
-  finalRollLabel: 'Full roll — the 10 events in this round',
-  rulesHTML: `
-    &middot; 10 historic events, picked at random from a pool of ${GUESS_THE_DECADE_QUIZ.length}, each one from the 20th century (1900&ndash;1999)<br>
-    &middot; Pick the decade that the event happened in<br>
-    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 10 or time runs out
-  `
-});
-
-const ww2BattlesQuiz = new MultipleChoiceQuiz({
-  id: 'ww2battles',
-  pairs: WW2_BATTLES_QUIZ,
-  questionCount: 10,
-  optionCount: 4,
-  duration: 10*60,
-  promptLabel: "world war ii — what's the answer?",
-  finalRollLabel: 'Full roll — the 10 questions in this round',
-  rulesHTML: `
-    &middot; 10 questions per round, drawn from a pool of ${WW2_BATTLES_QUIZ.length}<br>
-    &middot; Questions cover important battles, turning points and lesser-known stories of World War II<br>
-    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 10 or time runs out
-  `
-});
-
-// In the JSON, `accepted` holds lowercase alternate names.
-const modernInventionsQuiz = new TriviaQuiz({
-  id: 'moderninventions',
-  questions: MODERN_INVENTIONS_TRIVIA,
-  rulesHTML: `
-    &middot; ${MODERN_INVENTIONS_TRIVIA.length} questions on important inventions of the 20th century<br>
-    &middot; Each clue gives the inventor (where there is one), the year and a lesser-known fact<br>
-    &middot; One question at a time — no clock, just recall<br>
-    &middot; Type the invention and hit enter or submit — common alternate names are accepted<br>
-    &middot; You'll see the correct answer immediately after each question<br>
-    &middot; At the end, review your full scorecard
-  `
-});
-
-// Ranked by architectural height (spires count, antennas don't), completed
-// buildings only. When updating, also change the item count on the home-page card.
-const NYC_TALLEST_NAMES = NYC_TALLEST_BUILDINGS.map(b => b.name);
-const NYC_TALLEST_INFO = Object.fromEntries(NYC_TALLEST_BUILDINGS.map(b => [b.name, b]));
-const NYC_TALLEST_LOOKUP = {};
-NYC_TALLEST_BUILDINGS.forEach(b => {
-  NYC_TALLEST_LOOKUP[normalize(b.name)] = b.name;
-  (b.aliases || []).forEach(al => { NYC_TALLEST_LOOKUP[normalize(al)] = b.name; });
-});
-
-const nycTallestGame = new FreeRecallGame({
-  id: 'nyctallest',
-  title: 'Tallest Buildings in NYC',
-  items: NYC_TALLEST_NAMES,
-  lookup: NYC_TALLEST_LOOKUP,
-  duration: 5*60,
-  preserveOrder: true,
-  itemDetail: name => `${NYC_TALLEST_INFO[name].heightFt.toLocaleString('en-US')} ft &middot; ${NYC_TALLEST_INFO[name].year}`,
-  finalTitle: `Full ranking — the ${NYC_TALLEST_NAMES.length} tallest buildings in NYC, tallest first`,
-  rulesHTML: `
-    &middot; Name the ${NYC_TALLEST_NAMES.length} tallest completed buildings in New York City — any order<br>
-    &middot; Ranked by architectural height: spires count, antennas don't<br>
-    &middot; Street addresses and common nicknames are accepted<br>
-    &middot; When time expires, the full ranking is revealed with each building's height and year completed
-  `
-});
-
-// Same ranking rules as NYC. Snapshot: CTBUH / Skyscraper Center, December 2026.
-// WORLD_TALLEST_BONUS holds near-misses that are accepted but not counted.
-// When updating, also change the item count on the home-page card.
-function withCenterSpellings(str){
-  return [...new Set([
-    str,
-    str.replace(/\bcenter\b/gi, 'centre'),
-    str.replace(/\bcentre\b/gi, 'center')
-  ])];
-}
-
-const WORLD_TALLEST_NAMES = WORLD_TALLEST_BUILDINGS.map(b => b.name);
-const WORLD_TALLEST_INFO = Object.fromEntries(WORLD_TALLEST_BUILDINGS.map(b => [b.name, b]));
-const WORLD_TALLEST_LOOKUP = {};
-WORLD_TALLEST_BUILDINGS.forEach(b => {
-  [b.name, ...(b.aliases || [])].forEach(k => {
-    withCenterSpellings(k).forEach(v => { WORLD_TALLEST_LOOKUP[normalize(v)] = b.name; });
-  });
-});
-
-const WORLD_TALLEST_BONUS_LOOKUP = {};
-const WORLD_TALLEST_BONUS_NOTES = {};
-WORLD_TALLEST_BONUS.forEach(b => {
-  WORLD_TALLEST_BONUS_NOTES[b.name] = b.note;
-  [b.name, ...(b.aliases || [])].forEach(k => {
-    withCenterSpellings(k).forEach(v => { WORLD_TALLEST_BONUS_LOOKUP[normalize(v)] = b.name; });
-  });
-});
-
-const worldTallestGame = new FreeRecallGame({
-  id: 'worldtallest',
-  title: 'Tallest Buildings in the World',
-  items: WORLD_TALLEST_NAMES,
-  lookup: WORLD_TALLEST_LOOKUP,
-  bonusItems: WORLD_TALLEST_BONUS.map(b => b.name),
-  bonusLookup: WORLD_TALLEST_BONUS_LOOKUP,
-  bonusNotes: WORLD_TALLEST_BONUS_NOTES,
-  duration: 8*60,
-  preserveOrder: true,
-  itemDetail: name => {
-    const b = WORLD_TALLEST_INFO[name];
-    return `${b.country} &middot; ${b.heightFt.toLocaleString('en-US')} ft &middot; ${b.year}`;
-  },
-  finalTitle: `Full ranking — the ${WORLD_TALLEST_NAMES.length} tallest buildings in the world, tallest first`,
-  rulesHTML: `
-    &middot; Name the ${WORLD_TALLEST_NAMES.length} tallest completed buildings in the world — any order<br>
-    &middot; Ranked by architectural height: spires count, antennas don't<br>
-    &middot; Official names, nicknames and common alternate spellings are accepted<br>
-    &middot; When time expires, the full ranking is revealed with each building's country, height and year completed
-  `
-});
-// The detail text (country + height + year) is wider than most quizzes' rows, so use the roomier results layout.
-worldTallestGame.el('finalGrid').classList.add('wide-grid');
-
-// The CN Tower appears here but not in the tallest-building quizzes because it
-// isn't habitable. Prompts must be unique.
-const skyscraperFactsQuiz = new MultipleChoiceQuiz({
-  id: 'skyscraperfacts',
-  pairs: SURPRISING_SKYSCRAPER_FACTS_QUIZ,
-  questionCount: 10,
-  optionCount: 4,
-  duration: 8*60,
-  promptLabel: "surprising skyscraper facts — which answer?",
-  finalRollLabel: 'Full roll — the 10 questions in this round',
-  rulesHTML: `
-    &middot; 10 questions, picked at random from a pool of ${SURPRISING_SKYSCRAPER_FACTS_QUIZ.length}, on lesser-known skyscrapers and surprising facts about famous ones<br>
-    &middot; Pick the correct answer from 4 options<br>
-    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
-    &middot; The round ends when you finish all 10 or time runs out
-  `
-});
-
-const findConstellationQuiz = new FindConstellationQuiz({
-  id: 'findconstellation',
-  constellations: QUIZ_DATA.CONSTELLATIONS,
-  stars: QUIZ_DATA.SKY_STARS
-});
-
-const closestCallQuiz = new ClosestCallQuiz({
-  id: 'closestcall',
-  questions: QUIZ_DATA.CLOSEST_CALL_QUIZ,
-  lookups: { country: COUNTRY_LOOKUP, state: STATE_LOOKUP, president: PRESIDENT_LOOKUP },
-  rankings: { STATE_POPULATION_RANKING },
-  roundSize: 10
 });
