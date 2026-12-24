@@ -4496,7 +4496,7 @@ class NameAnyQuiz{
     this.el = key => document.getElementById(`${id}-${key}`);
     this.el('mount').innerHTML = `
       <div id="${id}-intro">
-        <p class="subtitle">${minutesLabel(this.duration)}. Name anything in the category that starts with the letter, then press Enter. Letters run A to Z and start over. No repeat answers. Skipping moves to the next letter. Presidents go by last name; "The", "A" and book numbers don't count.</p>
+        <p class="subtitle">${minutesLabel(this.duration)}. Name anything in the category that starts with the letter, then press Enter or Guess. Letters run A to Z and start over. No repeat answers. Skipping moves to the next letter. Presidents go by last name; "The", "A" and book numbers don't count.</p>
         <button id="${id}-startBtn" class="btn-primary">Begin — start the clock</button>
       </div>
       <div id="${id}-game" style="display:none">
@@ -4505,9 +4505,12 @@ class NameAnyQuiz{
           <div class="plate"><div class="label">score</div><div class="value" id="${id}-score"></div></div>
         </div>
         <div class="quiz-prompt"><div class="prompt-value" id="${id}-prompt"></div></div>
-        <div class="entry"><input type="text" id="${id}-guess" autocomplete="off" aria-label="Your answer"><button id="${id}-skipBtn">Skip</button></div>
-        <div class="feedback" id="${id}-feedback" aria-live="polite"></div>
-        <button id="${id}-endBtn">End round</button>
+        <div class="entry"><input type="text" id="${id}-guess" autocomplete="off" aria-label="Your answer"><button id="${id}-guessBtn">Guess</button></div>
+        <div class="feedback" id="${id}-feedback" aria-live="polite" style="text-align:center;"></div>
+        <div style="text-align:center;">
+          <button id="${id}-skipBtn">Skip</button>
+          <button id="${id}-endBtn" title="End the round now">End round</button>
+        </div>
       </div>
       <div id="${id}-results" style="display:none">
         ${resultsActionsHTML(id)}
@@ -4516,6 +4519,7 @@ class NameAnyQuiz{
       </div>`;
     this.el('startBtn').addEventListener('click', () => this.start());
     this.el('resetBtn').addEventListener('click', () => this.reset());
+    this.el('guessBtn').addEventListener('click', () => { this.submit(); this.el('guess').focus(); });
     this.el('skipBtn').addEventListener('click', () => this.advance(null));
     this.el('endBtn').addEventListener('click', () => this.end());
     this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.submit(); });
