@@ -1583,7 +1583,7 @@ const closestCallQuiz = new ClosestCallQuiz({
 // "Name any ___ starting with _" (Mixed Category)
 const nameAnyQuiz = (() => {
   const key = s => normalize(s).replace(/^(pope|saint|st|a) /, '');
-  const entry = (id, k = key(id)) => ({ id, letter: k[0] });
+  const entry = (id, k = key(id), name = id) => ({ id, name, letter: k[0] });
   // Categories backed by the arcade's existing alias lookups: the typed spelling sets the letter.
   const fromLookup = (label, lookup) => ({
     label,
@@ -1592,11 +1592,15 @@ const nameAnyQuiz = (() => {
   });
   // Plain "Name|alias" lists.
   const fromList = (label, list, clean = key) => {
-    const rows = list.flatMap(row => { const names = row.split('|'); return names.map(n => [clean(n), names[0]]); });
+    // An alias is shown as itself when it starts with a different letter (Soccer, not Football).
+    const rows = list.flatMap(row => {
+      const names = row.split('|');
+      return names.map(n => [clean(n), names[0], clean(n)[0] === clean(names[0])[0] ? names[0] : n]);
+    });
     return {
       label,
-      items: rows.map(([k, id]) => entry(id, k)),
-      find: t => rows.filter(([k]) => k === clean(t)).map(([k, id]) => entry(id, k))
+      items: rows.map(([k, id, name]) => entry(id, k, name)),
+      find: t => rows.filter(([k]) => k === clean(t)).map(([k, id, name]) => entry(id, k, name))
     };
   };
   const book = s => key(s).replace(/^(1|2|3|4|i|ii|iii|1st|2nd|3rd|first|second|third) /, '');
@@ -1625,7 +1629,10 @@ const nameAnyQuiz = (() => {
       fromList('Shakespeare play', lists.plays, play),
       fromLookup('element', ELEMENT_LOOKUP),
       fromList('pope’s name', lists.popes, pope),
-      fromList('constellation', QUIZ_DATA.CONSTELLATIONS.map(c => c.name))
+      fromList('constellation', QUIZ_DATA.CONSTELLATIONS.map(c => c.name)),
+      fromList('Olympic sport', lists.olympicSports, normalize),
+      // normalize, not key: "St. Louis" must count under S
+      fromList('Olympic host city', lists.olympicCities, normalize)
     ]
   });
 })();

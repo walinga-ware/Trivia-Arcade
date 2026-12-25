@@ -4575,17 +4575,19 @@ class NameAnyQuiz{
     const found = this.category.find(typed);
     const right = found.filter(f => f.letter === this.letter);
     const hit = right.find(f => !this.used.has(this.category.label + f.id));
-    if (hit) this.advance(hit.id);
+    if (hit) this.advance(hit);
     else this.say(right.length ? 'You already used that one.'
-      : found.length ? `That doesn’t start with ${this.letter.toUpperCase()}.` : 'Not recognized. Try again or skip.', 'bad');
+      : found.length ? `That doesn’t start with ${this.letter.toUpperCase()}.` : 'Not recognized. Try again or skip.', right.length ? 'dup' : 'bad');
   }
 
   // answer is null when skipped
   advance(answer){
     if (!this.running) return;
-    const example = shuffled(this.open(this.category))[0].id;
-    this.log.push({ prompt: `${this.letter.toUpperCase()}: ${this.category.label}`, answer, example });
-    if (answer){ this.score++; this.used.add(this.category.label + answer); this.say(`${answer} — correct!`, 'good'); }
+    const pick = shuffled(this.open(this.category))[0];
+    const example = pick.name || pick.id;
+    const shown = answer && (answer.name || answer.id);
+    this.log.push({ prompt: `${this.letter.toUpperCase()}: ${this.category.label}`, answer: shown, example });
+    if (answer){ this.score++; this.used.add(this.category.label + answer.id); this.say(`${shown} — correct!`, 'good'); }
     else this.say(`Skipped. One answer: ${example}`, 'bad');
     this.turn++;
     this.show();
