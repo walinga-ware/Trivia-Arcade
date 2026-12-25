@@ -443,6 +443,116 @@ const islandGame = new FreeRecallGame({
   `
 });
 
+const stateMapQuiz = new StateMapQuiz({ id:'statemap', states:STATES.map(([name])=>name) });
+const canadaMapQuiz = new StateMapQuiz({
+  id:'canadamap',
+  states:CANADA_PROVINCES,
+  lookup:CANADA_PROVINCE_LOOKUP,
+  cfg:{ noun:'province or territory', nounPlural:'provinces and territories', regionLabel:'Canada', allLabel:'All 13 provinces & territories', viewBox:'0 0 975 610' },
+  loader: async () => {
+    const geo = await d3.json('https://cdn.jsdelivr.net/gh/codeforgermany/click_that_hood@main/public/data/canada.geojson');
+    const fix = {'Yukon Territory':'Yukon'};
+    const features = geo.features.map(f => ({ ...f, properties:{ name: fix[f.properties.name] || f.properties.name } }));
+    const projection = d3.geoConicConformal().parallels([49,77]).rotate([96,0]).center([0,63])
+      .fitExtent([[10,10],[965,600]], { type:'FeatureCollection', features });
+    return { features, path: d3.geoPath(projection) };
+  }
+});
+const findStateQuiz = new FindStateQuiz({ id:'findstate', states:STATES.map(([name])=>name) });
+const findStateHardQuiz = new FindStateQuiz({ id:'findstate-hard', states:STATES.map(([name])=>name), hardMode:true });
+
+// Find the Canadian City — target:true cities are quizzed; target:false are red-herring dots.
+const CANADA_CITY_DOTS = [
+  { name:'Vancouver',   lon:-123.1207, lat:49.2827, target:true },
+  { name:'Edmonton',    lon:-113.4938, lat:53.5461, target:true },
+  { name:'Calgary',     lon:-114.0719, lat:51.0447, target:true },
+  { name:'Winnipeg',    lon: -97.1384, lat:49.8951, target:true },
+  { name:'Ottawa',      lon: -75.6972, lat:45.4215, target:true },
+  { name:'Toronto',     lon: -79.3832, lat:43.6532, target:true },
+  { name:'Hamilton',    lon: -79.8711, lat:43.2557, target:true },
+  { name:'Montreal',    lon: -73.5673, lat:45.5017, target:true },
+  { name:'Quebec City', lon: -71.2080, lat:46.8139, target:true },
+  { name:'Halifax',     lon: -63.5752, lat:44.6488, target:true },
+  { name:'Victoria',     lon:-123.3656, lat:48.4284, target:true },
+  { name:'Kelowna',      lon:-119.4960, lat:49.8880, target:true },
+  { name:'Saskatoon',    lon:-106.6702, lat:52.1332, target:true },
+  { name:'Thunder Bay',  lon: -89.2477, lat:48.3809, target:true },
+  { name:'Sudbury',      lon: -80.9930, lat:46.4917, target:true },
+  { name:'London',       lon: -81.2453, lat:42.9849, target:true },
+  { name:'Kingston',     lon: -76.4860, lat:44.2312, target:true },
+  { name:'Fredericton',  lon: -66.6431, lat:45.9636, target:true },
+  { name:'Charlottetown',lon: -63.1311, lat:46.2382, target:true },
+  { name:'Regina',       lon:-104.6189, lat:50.4452, target:true },
+];
+const findCityQuiz = new FindCityQuiz({ id:'findcity', cities:CANADA_CITY_DOTS });
+
+const waterfallMapQuiz = new FindWaterfallQuiz({ id:'waterfallmap', waterfalls:FAMOUS_WATERFALLS });
+
+// World-atlas names differ from ours for some countries. Anything still
+// unmatched is drawn but never quizzed.
+const WORLD_MAP_NAME_FIXES = {
+  'United States of America':'United States', 'Bosnia and Herz.':'Bosnia and Herzegovina',
+  'Central African Rep.':'Central African Republic', 'Dem. Rep. Congo':'Congo, Democratic Republic of the',
+  'Congo':'Congo, Republic of the', 'Dominican Rep.':'Dominican Republic', 'Eq. Guinea':'Equatorial Guinea',
+  'Czechia':'Czech Republic', 'Macedonia':'North Macedonia', 'eSwatini':'Eswatini', 'Solomon Is.':'Solomon Islands',
+  'S. Sudan':'South Sudan'
+};
+const worldMapQuiz = new StateMapQuiz({
+  id:'worldmap',
+  states:COUNTRIES,
+  lookup:COUNTRY_LOOKUP,
+  sampleSize:20,
+  cfg:{
+    noun:'country', nounPlural:'countries', regionLabel:'the world', allLabel:'The 20 countries in this round',
+    viewBox:'0 0 975 520', ringSmall:12,
+    sampleNote:'20 randomly chosen countries appear one at a time'
+  },
+  loader: async () => {
+    const world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
+    const features = topojson.feature(world, world.objects.countries).features
+      .filter(f => f.properties.name !== 'Antarctica' && f.properties.name !== 'Fr. S. Antarctic Lands')
+      .map(f => {
+        const raw = f.properties.name;
+        const canonical = WORLD_MAP_NAME_FIXES[raw] || COUNTRY_LOOKUP[normalize(raw)] || raw;
+        return { ...f, properties:{ name: canonical } };
+      });
+    const projection = d3.geoNaturalEarth1()
+      .fitExtent([[5,5],[970,515]], { type:'FeatureCollection', features });
+    return { features, path: d3.geoPath(projection) };
+  }
+});
+
+// Somaliland and Northern Cyprus count as Somalia / Cyprus. Tuvalu has no shape
+// in the atlas, so it gets a dot.
+const FIND_COUNTRY_NAME_FIXES = {
+  ...WORLD_MAP_NAME_FIXES,
+  'Marshall Is.':'Marshall Islands', 'St. Vin. and Gren.':'Saint Vincent and the Grenadines',
+  'Antigua and Barb.':'Antigua and Barbuda', 'Somaliland':'Somalia', 'N. Cyprus':'Cyprus'
+};
+const findCountryQuiz = new FindCountryQuiz({
+  id:'findcountry',
+  countries:COUNTRIES,
+  lookup:COUNTRY_LOOKUP,
+  nameFixes:FIND_COUNTRY_NAME_FIXES,
+  points:{ 'Tuvalu':[179.19,-8.52] }
+});
+
+const worldOutlineQuiz = new CountryOutlineQuiz({
+  id:'worldoutline',
+  states:COUNTRIES,
+  lookup:COUNTRY_LOOKUP,
+  nameFixes:FIND_COUNTRY_NAME_FIXES,
+  sampleSize:20,
+  cfg:{
+    noun:'country', nounPlural:'countries', regionLabel:'the world', allLabel:'The 20 countries in this round',
+    viewBox:'0 0 400 400',
+    sampleNote:'20 randomly chosen countries appear one at a time',
+    highlightNote:'Only the country&rsquo;s outline is shown, enlarged to fill the frame — name it',
+    questionLabel:'which country has this outline?',
+    ariaLabel:'Outline of a single country, scaled to fill the frame'
+  }
+});
+
 /* ============================================================
   SPORTS
 ============================================================ */
@@ -820,6 +930,26 @@ const ancientEgyptQuiz = new MultipleChoiceQuiz({
   `
 });
 
+const ancientWondersQuiz = new PromptQuiz({
+  id: 'ancientwonders',
+  pairs: ANCIENT_WONDERS.map(w => ({
+    prompt: w.image,
+    answer: w.name,
+    aliases: w.aliases || []
+  })),
+  duration: 3*60,
+  mode: 'image',
+  promptLabel: "name this wonder",
+  finalRollLabel: `Full roll — all ${ANCIENT_WONDERS.length} wonders`,
+  rulesHTML: `
+    &middot; A picture of an ancient wonder appears one at a time in random order — ${ANCIENT_WONDERS.length} total<br>
+    &middot; Type the wonder's name — common alternate names are accepted<br>
+    &middot; Use Skip if you're stuck; the round ends when time runs out
+  `
+});
+
+const ancientGreeceMapQuiz = new FindEventQuiz({ id:'ancientgreecemap', places:ANCIENT_GREECE_MAP, rounds:15 });
+
 /* ============================================================
   SCIENCE + NATURE
 ============================================================ */
@@ -1144,139 +1274,12 @@ const punSafariQuiz = new PromptQuiz({
   `
 });
 
-const ancientWondersQuiz = new PromptQuiz({
-  id: 'ancientwonders',
-  pairs: ANCIENT_WONDERS.map(w => ({
-    prompt: w.image,
-    answer: w.name,
-    aliases: w.aliases || []
-  })),
-  duration: 3*60,
-  mode: 'image',
-  promptLabel: "name this wonder",
-  finalRollLabel: `Full roll — all ${ANCIENT_WONDERS.length} wonders`,
-  rulesHTML: `
-    &middot; A picture of an ancient wonder appears one at a time in random order — ${ANCIENT_WONDERS.length} total<br>
-    &middot; Type the wonder's name — common alternate names are accepted<br>
-    &middot; Use Skip if you're stuck; the round ends when time runs out
-  `
-});
-
+/* ============================================================
+  GENERAL KNOWLEDGE
+============================================================ */
 // To add a Category Connectors quiz, add one entry to connectors.json; the rest
 // is generated by initConnectorsShowcase() in index.html.
 const connectorsQuizInstances = initConnectorsShowcase(CONNECTORS_QUIZZES);
-
-const stateMapQuiz = new StateMapQuiz({ id:'statemap', states:STATES.map(([name])=>name) });
-const canadaMapQuiz = new StateMapQuiz({
-  id:'canadamap',
-  states:CANADA_PROVINCES,
-  lookup:CANADA_PROVINCE_LOOKUP,
-  cfg:{ noun:'province or territory', nounPlural:'provinces and territories', regionLabel:'Canada', allLabel:'All 13 provinces & territories', viewBox:'0 0 975 610' },
-  loader: async () => {
-    const geo = await d3.json('https://cdn.jsdelivr.net/gh/codeforgermany/click_that_hood@main/public/data/canada.geojson');
-    const fix = {'Yukon Territory':'Yukon'};
-    const features = geo.features.map(f => ({ ...f, properties:{ name: fix[f.properties.name] || f.properties.name } }));
-    const projection = d3.geoConicConformal().parallels([49,77]).rotate([96,0]).center([0,63])
-      .fitExtent([[10,10],[965,600]], { type:'FeatureCollection', features });
-    return { features, path: d3.geoPath(projection) };
-  }
-});
-const findStateQuiz = new FindStateQuiz({ id:'findstate', states:STATES.map(([name])=>name) });
-const findStateHardQuiz = new FindStateQuiz({ id:'findstate-hard', states:STATES.map(([name])=>name), hardMode:true });
-
-// Find the Canadian City — target:true cities are quizzed; target:false are red-herring dots.
-const CANADA_CITY_DOTS = [
-  { name:'Vancouver',   lon:-123.1207, lat:49.2827, target:true },
-  { name:'Edmonton',    lon:-113.4938, lat:53.5461, target:true },
-  { name:'Calgary',     lon:-114.0719, lat:51.0447, target:true },
-  { name:'Winnipeg',    lon: -97.1384, lat:49.8951, target:true },
-  { name:'Ottawa',      lon: -75.6972, lat:45.4215, target:true },
-  { name:'Toronto',     lon: -79.3832, lat:43.6532, target:true },
-  { name:'Hamilton',    lon: -79.8711, lat:43.2557, target:true },
-  { name:'Montreal',    lon: -73.5673, lat:45.5017, target:true },
-  { name:'Quebec City', lon: -71.2080, lat:46.8139, target:true },
-  { name:'Halifax',     lon: -63.5752, lat:44.6488, target:true },
-  { name:'Victoria',     lon:-123.3656, lat:48.4284, target:true },
-  { name:'Kelowna',      lon:-119.4960, lat:49.8880, target:true },
-  { name:'Saskatoon',    lon:-106.6702, lat:52.1332, target:true },
-  { name:'Thunder Bay',  lon: -89.2477, lat:48.3809, target:true },
-  { name:'Sudbury',      lon: -80.9930, lat:46.4917, target:true },
-  { name:'London',       lon: -81.2453, lat:42.9849, target:true },
-  { name:'Kingston',     lon: -76.4860, lat:44.2312, target:true },
-  { name:'Fredericton',  lon: -66.6431, lat:45.9636, target:true },
-  { name:'Charlottetown',lon: -63.1311, lat:46.2382, target:true },
-  { name:'Regina',       lon:-104.6189, lat:50.4452, target:true },
-];
-const findCityQuiz = new FindCityQuiz({ id:'findcity', cities:CANADA_CITY_DOTS });
-
-const waterfallMapQuiz = new FindWaterfallQuiz({ id:'waterfallmap', waterfalls:FAMOUS_WATERFALLS });
-
-const ancientGreeceMapQuiz = new FindEventQuiz({ id:'ancientgreecemap', places:ANCIENT_GREECE_MAP, rounds:15 });
-
-// World-atlas names differ from ours for some countries. Anything still
-// unmatched is drawn but never quizzed.
-const WORLD_MAP_NAME_FIXES = {
-  'United States of America':'United States', 'Bosnia and Herz.':'Bosnia and Herzegovina',
-  'Central African Rep.':'Central African Republic', 'Dem. Rep. Congo':'Congo, Democratic Republic of the',
-  'Congo':'Congo, Republic of the', 'Dominican Rep.':'Dominican Republic', 'Eq. Guinea':'Equatorial Guinea',
-  'Czechia':'Czech Republic', 'Macedonia':'North Macedonia', 'eSwatini':'Eswatini', 'Solomon Is.':'Solomon Islands',
-  'S. Sudan':'South Sudan'
-};
-const worldMapQuiz = new StateMapQuiz({
-  id:'worldmap',
-  states:COUNTRIES,
-  lookup:COUNTRY_LOOKUP,
-  sampleSize:20,
-  cfg:{
-    noun:'country', nounPlural:'countries', regionLabel:'the world', allLabel:'The 20 countries in this round',
-    viewBox:'0 0 975 520', ringSmall:12,
-    sampleNote:'20 randomly chosen countries appear one at a time'
-  },
-  loader: async () => {
-    const world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
-    const features = topojson.feature(world, world.objects.countries).features
-      .filter(f => f.properties.name !== 'Antarctica' && f.properties.name !== 'Fr. S. Antarctic Lands')
-      .map(f => {
-        const raw = f.properties.name;
-        const canonical = WORLD_MAP_NAME_FIXES[raw] || COUNTRY_LOOKUP[normalize(raw)] || raw;
-        return { ...f, properties:{ name: canonical } };
-      });
-    const projection = d3.geoNaturalEarth1()
-      .fitExtent([[5,5],[970,515]], { type:'FeatureCollection', features });
-    return { features, path: d3.geoPath(projection) };
-  }
-});
-
-// Somaliland and Northern Cyprus count as Somalia / Cyprus. Tuvalu has no shape
-// in the atlas, so it gets a dot.
-const FIND_COUNTRY_NAME_FIXES = {
-  ...WORLD_MAP_NAME_FIXES,
-  'Marshall Is.':'Marshall Islands', 'St. Vin. and Gren.':'Saint Vincent and the Grenadines',
-  'Antigua and Barb.':'Antigua and Barbuda', 'Somaliland':'Somalia', 'N. Cyprus':'Cyprus'
-};
-const findCountryQuiz = new FindCountryQuiz({
-  id:'findcountry',
-  countries:COUNTRIES,
-  lookup:COUNTRY_LOOKUP,
-  nameFixes:FIND_COUNTRY_NAME_FIXES,
-  points:{ 'Tuvalu':[179.19,-8.52] }
-});
-
-const worldOutlineQuiz = new CountryOutlineQuiz({
-  id:'worldoutline',
-  states:COUNTRIES,
-  lookup:COUNTRY_LOOKUP,
-  nameFixes:FIND_COUNTRY_NAME_FIXES,
-  sampleSize:20,
-  cfg:{
-    noun:'country', nounPlural:'countries', regionLabel:'the world', allLabel:'The 20 countries in this round',
-    viewBox:'0 0 400 400',
-    sampleNote:'20 randomly chosen countries appear one at a time',
-    highlightNote:'Only the country&rsquo;s outline is shown, enlarged to fill the frame — name it',
-    questionLabel:'which country has this outline?',
-    ariaLabel:'Outline of a single country, scaled to fill the frame'
-  }
-});
 
 const usNationalParks = QUIZ_DATA.US_NATIONAL_PARKS_QUIZ;
 
