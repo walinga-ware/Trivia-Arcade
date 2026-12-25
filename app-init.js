@@ -1560,3 +1560,53 @@ const closestCallQuiz = new ClosestCallQuiz({
   rankings: { STATE_POPULATION_RANKING },
   roundSize: 10
 });
+
+// "Name any ___ starting with _" (Mixed Category)
+const nameAnyQuiz = (() => {
+  const key = s => normalize(s).replace(/^(pope|saint|st|a) /, '');
+  const entry = (id, k = key(id)) => ({ id, letter: k[0] });
+  // Categories backed by the arcade's existing alias lookups: the typed spelling sets the letter.
+  const fromLookup = (label, lookup) => ({
+    label,
+    items: [...new Set(Object.values(lookup))].map(n => entry(n)),
+    find: t => lookup[normalize(t)] ? [entry(lookup[normalize(t)], normalize(t))] : []
+  });
+  // Plain "Name|alias" lists.
+  const fromList = (label, list, clean = key) => {
+    const rows = list.flatMap(row => { const names = row.split('|'); return names.map(n => [clean(n), names[0]]); });
+    return {
+      label,
+      items: rows.map(([k, id]) => entry(id, k)),
+      find: t => rows.filter(([k]) => k === clean(t)).map(([k, id]) => entry(id, k))
+    };
+  };
+  const book = s => key(s).replace(/^(1|2|3|4|i|ii|iii|1st|2nd|3rd|first|second|third) /, '');
+  const play = s => key(s).replace(/ (part )?(1|2|3|one|two|three|i|ii|iii)$/, m => / part /.test(m) ? '' : m)
+    .replace(/ 8$/, ' viii').replace(/ 6$/, ' vi').replace(/ 5$/, ' v').replace(/ 4$/, ' iv').replace(/ 3$/, ' iii').replace(/ 2$/, ' ii');
+  const pope = s => key(s).replace(/ ([ivx]+|\d+)(st|nd|rd|th)?$/, '');
+
+  const surname = full => /Van Buren$/.test(full) ? 'Van Buren' : full.replace(/,? Jr\.?$/, '').split(' ').pop();
+  const president = full => entry(surname(full), normalize(surname(full)));
+  const presidents = {
+    label: 'US president (last name)',
+    items: PRESIDENT_NAMES.map(president),
+    find: t => [...PRESIDENT_NAMES.filter(n => normalize(surname(n)) === normalize(t)),
+                ...(PRESIDENT_LOOKUP[normalize(t)] || [])].map(president)
+  };
+
+  const lists = QUIZ_DATA.NAME_ANY_LISTS;
+  return new NameAnyQuiz({
+    id: 'nameany',
+    duration: 5 * 60,
+    categories: [
+      fromList('book of the Bible', lists.bible, book),
+      presidents,
+      fromLookup('US state', STATE_LOOKUP),
+      fromLookup('country', COUNTRY_LOOKUP),
+      fromList('Shakespeare play', lists.plays, play),
+      fromLookup('element', ELEMENT_LOOKUP),
+      fromList('pope’s name', lists.popes, pope),
+      fromList('constellation', QUIZ_DATA.CONSTELLATIONS.map(c => c.name))
+    ]
+  });
+})();

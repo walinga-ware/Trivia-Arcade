@@ -4480,3 +4480,138 @@ class ClosestCallQuiz{
     return { score: this.score, total: this.round.length * 10, dailyText: `Scored ${this.score} points` };
   }
 }
+
+/* ============================================================
+   NAME ANY… — "Name any ___ starting with _"
+   Letters run A to Z and wrap around; the category is random.
+   An answer can't be reused within a round.
+   ============================================================ */
+class NameAnyQuiz{
+  // opts: { id, duration, categories: [{ label, items: [{id, letter}], find(typed) -> [{id, letter}] }] }
+  constructor(opts){
+    Object.assign(this, opts);
+    initScreen(this.id);
+    registerQuiz(this);
+    const id = this.id;
+    this.el = key => document.getElementById(`${id}-${key}`);
+    this.el('mount').innerHTML = `
+      <div id="${id}-intro">
+        <p class="subtitle">${minutesLabel(this.duration)}. Name anything in the category that starts with the letter, then press Enter or Guess. Letters run A to Z and start over. No repeat answers. Skipping moves to the next letter. Presidents go by last name; "The", "A" and book numbers don't count.</p>
+        <button id="${id}-startBtn" class="btn-primary">Begin — start the clock</button>
+      </div>
+      <div id="${id}-game" style="display:none">
+        <div class="top-row">
+          <div class="plate timer" id="${id}-timerPlate"><div class="label">time remaining</div><div class="value" id="${id}-timerValue"></div></div>
+          <div class="plate"><div class="label">score</div><div class="value" id="${id}-score"></div></div>
+        </div>
+        <div class="quiz-prompt"><div class="prompt-value" id="${id}-prompt"></div></div>
+        <div class="entry"><input type="text" id="${id}-guess" autocomplete="off" aria-label="Your answer"><button id="${id}-guessBtn">Guess</button></div>
+        <div class="feedback" id="${id}-feedback" aria-live="polite" style="text-align:center;"></div>
+        <div style="text-align:center;">
+          <button id="${id}-skipBtn">Skip</button>
+          <button id="${id}-endBtn" title="End the round now">End round</button>
+        </div>
+      </div>
+      <div id="${id}-results" style="display:none">
+        ${resultsActionsHTML(id)}
+        <div class="final-score" id="${id}-final"></div>
+        <div id="${id}-rows" class="final-grid"></div>
+      </div>`;
+    this.el('startBtn').addEventListener('click', () => this.start());
+    this.el('resetBtn').addEventListener('click', () => this.reset());
+    this.el('guessBtn').addEventListener('click', () => { this.submit(); this.el('guess').focus(); });
+    this.el('skipBtn').addEventListener('click', () => this.advance(null));
+    this.el('endBtn').addEventListener('click', () => this.end());
+    this.el('guess').addEventListener('keydown', e => { if (e.key === 'Enter') this.submit(); });
+    wireShare(this);
+  }
+
+  start(){
+    clearInterval(this.timerId);
+    Object.assign(this, { running: true, timeLeft: this.duration, turn: 0, score: 0, log: [], used: new Set(), category: null });
+    this.el('intro').style.display = 'none';
+    this.el('results').style.display = 'none';
+    this.el('game').style.display = 'block';
+    this.el('feedback').textContent = '';
+    this.updateTimerDisplay();
+    this.show();
+    this.timerId = setInterval(() => {
+      this.timeLeft--;
+      this.updateTimerDisplay();
+      if (this.timeLeft <= 0) this.end();
+    }, 1000);
+  }
+
+  updateTimerDisplay(){
+    this.el('timerValue').textContent = fmtTime(this.timeLeft);
+    this.el('timerPlate').classList.toggle('low', this.timeLeft <= 60);
+  }
+
+  open(cat){ return cat.items.filter(i => i.letter === this.letter && !this.used.has(cat.label + i.id)); }
+
+  show(){
+    // Only categories that still have an answer for this letter; avoid back-to-back repeats.
+    for (;; this.turn++){
+      this.letter = 'abcdefghijklmnopqrstuvwxyz'[this.turn % 26];
+      let pool = this.categories.filter(c => this.open(c).length);
+      if (pool.length > 1) pool = pool.filter(c => c !== this.category);
+      if (pool.length){ this.category = shuffled(pool)[0]; break; }
+      if (this.turn > 2000){ this.end(); return; }
+    }
+    this.el('prompt').textContent = `Name any ${this.category.label} starting with ${this.letter.toUpperCase()}`;
+    this.el('score').textContent = this.score;
+    this.el('guess').value = '';
+    this.el('guess').focus();
+  }
+
+  say(msg, tone){
+    this.el('feedback').textContent = msg;
+    this.el('feedback').className = 'feedback ' + tone;
+  }
+
+  submit(){
+    const typed = this.el('guess').value.trim();
+    if (!this.running || !typed) return;
+    const found = this.category.find(typed);
+    const right = found.filter(f => f.letter === this.letter);
+    const hit = right.find(f => !this.used.has(this.category.label + f.id));
+    if (hit) this.advance(hit.id);
+    else this.say(right.length ? 'You already used that one.'
+      : found.length ? `That doesn’t start with ${this.letter.toUpperCase()}.` : 'Not recognized. Try again or skip.', 'bad');
+  }
+
+  // answer is null when skipped
+  advance(answer){
+    if (!this.running) return;
+    const example = shuffled(this.open(this.category))[0].id;
+    this.log.push({ prompt: `${this.letter.toUpperCase()}: ${this.category.label}`, answer, example });
+    if (answer){ this.score++; this.used.add(this.category.label + answer); this.say(`${answer} — correct!`, 'good'); }
+    else this.say(`Skipped. One answer: ${example}`, 'bad');
+    this.turn++;
+    this.show();
+  }
+
+  end(){
+    if (!this.running) return;
+    this.running = false;
+    clearInterval(this.timerId);
+    this.el('game').style.display = 'none';
+    this.el('results').style.display = 'block';
+    this.el('final').textContent = `You named ${this.score}.`;
+    this.el('rows').innerHTML = this.log.map(r =>
+      `<div class="item ${r.answer ? 'hit' : 'miss'}"><span>${r.prompt}</span><span>${r.answer ? r.answer + ' ✓' : 'e.g. ' + r.example}</span></div>`).join('');
+  }
+
+  reset(){
+    this.running = false;
+    clearInterval(this.timerId);
+    this.el('game').style.display = 'none';
+    this.el('results').style.display = 'none';
+    this.el('intro').style.display = 'block';
+  }
+
+  // Open-ended score: one full alphabet counts as 100% for the share emoji.
+  getShareResult(){
+    return { score: this.score, total: null, ratio: Math.min(1, this.score / 26), scoreText: `Named ${this.score}`, dailyText: `Named ${this.score}` };
+  }
+}
