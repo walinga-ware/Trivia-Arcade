@@ -1263,6 +1263,7 @@ document.addEventListener('toggle', e => {
      - untimed quizzes (trivia, map quizzes): a 5:00 clock is added that
        ends the round when it hits zero
      - minefield quizzes (strict order / one miss ends it) are not in the pool
+     - US States and Canada showcase quizzes are not in the pool either
    Switching back to a normal launch restores the quiz's original settings.
    ============================================================ */
 const DailyBlitz = (() => {
@@ -1473,6 +1474,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const dailyBtn = document.getElementById('daily-quiz-btn');
   if (dailyBtn) dailyBtn.addEventListener('click', () => {
     const targets = [...document.querySelectorAll('#screen-home .card .btn-primary[onclick*="showScreen("]')]
+      // US States and Canada showcase quizzes are never the Daily Blitz.
+      .filter(btn => !btn.closest('#showcase-card-grid, #canada-showcase-card-grid'))
       .map(playTarget)
       .filter(t => t && !t.mode);
     DailyBlitz.launch(targets);
