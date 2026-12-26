@@ -108,6 +108,11 @@
   .card .tag{ font-size:11px; color:var(--brass); letter-spacing:0.5px; text-transform:uppercase; }
   .card h3{ font-family:'IBM Plex Sans', sans-serif; font-size:20px; margin:0; color:var(--paper); }
   .card .meta{ font-size:12px; color:var(--paper-dim); }
+  .card .new-banner{
+    margin:-22px -22px 0; padding:6px 22px; border-radius:5px 5px 0 0;
+    background:var(--sage); color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif; font-size:13px; font-weight:700;
+  }
 
   /* ---- shared controls ---- */
   button{
@@ -1253,6 +1258,45 @@ document.addEventListener('toggle', e => {
 }, true);
 
 /* ============================================================
+   Newly added quizzes
+   Dates come from QUIZ_ADDED_DATES in app-init.js. Ages are counted
+   in local calendar days, the same clock the Daily Blitz uses.
+   ============================================================ */
+const QuizDates = (() => {
+  const NEW_DAYS = 3;
+  const dates = () => typeof QUIZ_ADDED_DATES !== 'undefined' ? QUIZ_ADDED_DATES : {};
+  const dayNumber = (y, m, d) => Math.floor(Date.UTC(y, m, d) / 86400000);
+
+  // 0 on the date added, 1 the next day, and so on. Infinity if not listed.
+  function age(id){
+    const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(dates()[id] || '');
+    if (!m) return Infinity;
+    const now = new Date();
+    return dayNumber(now.getFullYear(), now.getMonth(), now.getDate()) - dayNumber(+m[1], m[2] - 1, +m[3]);
+  }
+
+  const isNew = id => age(id) < NEW_DAYS;
+  // <= 0 also covers a visitor whose local date is still behind the date added.
+  const heldFromBlitz = id => age(id) <= 0;
+
+  function markCards(){
+    Object.keys(dates()).forEach(id => {
+      const btn = document.querySelector(`#screen-home .card button[onclick="showScreen('${id}')"]`);
+      if (!btn || age(id) === Infinity){
+        console.warn(`QUIZ_ADDED_DATES: check the id and date for "${id}"`);
+        return;
+      }
+      const card = btn.closest('.card');
+      if (isNew(id) && !card.querySelector('.new-banner')){
+        card.insertAdjacentHTML('afterbegin', '<div class="new-banner">New</div>');
+      }
+    });
+  }
+
+  return { isNew, heldFromBlitz, markCards };
+})();
+
+/* ============================================================
    Daily Blitz
    One quiz is picked per calendar day (the pick depends only on the local
    date, so every click that day opens the same quiz). It is played as a
@@ -1264,6 +1308,7 @@ document.addEventListener('toggle', e => {
        ends the round when it hits zero
      - minefield quizzes (strict order / one miss ends it) are not in the pool
      - US States and Canada showcase quizzes are not in the pool either
+     - a new quiz joins the pool the day after it was added (see QuizDates)
    Switching back to a normal launch restores the quiz's original settings.
    ============================================================ */
 const DailyBlitz = (() => {
@@ -1440,7 +1485,7 @@ const DailyBlitz = (() => {
   }
 
   function launch(targets){
-    const pool = (targets || []).filter(t => eligible(QUIZ_REGISTRY[t.id]));
+    const pool = (targets || []).filter(t => eligible(QUIZ_REGISTRY[t.id]) && !QuizDates.heldFromBlitz(t.id));
     if (!pool.length) return;
     const id = todaysId(pool.map(t => t.id));
     const pick = pool.find(t => t.id === id);
@@ -1507,6 +1552,7 @@ Promise.all([
     window.QUIZ_DATA = { ...geography, ...history, ...stateShowcase, ...canadaShowcase, ...sports, ...science, ...connectors, ...generalKnowledge, ...nationalParks, ...twentiethCentury, ...skyscrapers, ...mixedCategory };
     const s = document.createElement('script');
     s.src = 'app-init.js';
+    s.onload = QuizDates.markCards;
     document.body.appendChild(s);
   })
   .catch(err => {

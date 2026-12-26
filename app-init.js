@@ -1,4 +1,19 @@
 /* All quiz data lives in quiz data JSON files (e.g. history.json, sports.json) */
+
+/* ============================================================
+   WHEN EACH QUIZ WAS ADDED
+   Every time you add a quiz, add a line here: its screen id and
+   the date you publish it, as 'YYYY-MM-DD'. This includes Category
+   Connectors and state/province showcase quizzes. It gives the quiz:
+     - a "New" banner on its home-page card for 3 days
+       (the date added and the 2 days after)
+     - no place in the Daily Blitz until the day after that date,
+       so today's Blitz doesn't change
+   Quizzes not listed count as old.
+   ============================================================ */
+const QUIZ_ADDED_DATES = {
+  // 'my-new-quiz': '2027-01-15',
+};
 const {
   COUNTRIES,
   COUNTRY_ALIASES,
