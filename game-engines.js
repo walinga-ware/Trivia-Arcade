@@ -1827,6 +1827,55 @@ class CountryOutlineQuiz extends StateMapQuiz{
 }
 
 /* ============================================================
+   NAME THE CONSTELLATION QUIZ
+   Same rules/scoring as CountryOutlineQuiz, but the picture is one
+   constellation's stars and lines, scaled to fill a square patch of sky.
+   ============================================================ */
+class ConstellationNameQuiz extends StateMapQuiz{
+  // opts.constellations / opts.stars : same data as FindConstellationQuiz
+  constructor(opts){
+    super(opts);
+    const svg=this.el('map');
+    svg.setAttribute('class','sky-map sky-portrait');
+    // Stops the Enter that submits a wrong answer from also pressing the newly focused Next button.
+    this.el('guess').addEventListener('keydown',e=>{ if(e.key==='Enter') e.preventDefault(); });
+  }
+
+  // Nothing to fetch: the star data is already loaded.
+  async loadMap(){
+    this.mapNames=new Set(this.states);
+    this.mapReady=true;
+  }
+
+  renderTarget(){
+    if(!this.mapReady || !this.queue.length) return;
+    const lines=this.opts.constellations.find(c=>c.name===this.queue[this.idx]).lines;
+    const points=lines.flat();
+    // Right ascension is negated so the figure appears as seen from Earth,
+    // centred on itself with celestial north up.
+    const flip=([ra,dec])=>[-ra,dec];
+    const cloud={type:'MultiPoint',coordinates:points.map(flip)};
+    const [lon,lat]=d3.geoCentroid(cloud);
+    const projection=d3.geoStereographic().rotate([-lon,-lat]).fitExtent([[50,50],[350,350]],cloud);
+    const xy=p=>projection(flip(p));
+    // Catalogue magnitude of the star at a line vertex (fainter default if it isn't listed).
+    const magAt=([ra,dec])=>{
+      const s=this.opts.stars.find(s=>Math.abs(s[1]-dec)<0.1 && Math.abs(s[0]-ra)<0.1);
+      return s ? s[2] : 4.8;
+    };
+    const svg=d3.select(this.el('map')); svg.selectAll('*').remove();
+    svg.append('rect').attr('class','sky-disc').attr('x',1).attr('y',1).attr('width',398).attr('height',398).attr('rx',6);
+    svg.append('path').attr('class','figure')
+      .attr('d',lines.map(l=>'M'+l.map(p=>xy(p).join(',')).join('L')).join(''));
+    svg.append('g').selectAll('circle').data(points).join('circle').attr('class','sky-star')
+      .attr('cx',p=>xy(p)[0]).attr('cy',p=>xy(p)[1])
+      .attr('r',p=>Math.max(2.2,(5.8-magAt(p))*1.4));
+  }
+
+  reset(){ super.reset(); d3.select(this.el('map')).selectAll('*').remove(); }
+}
+
+/* ============================================================
    FIND THE STATE QUIZ
    Given a state's name, click that state on the map.
    Reuses the same us-atlas boundaries as the "On the Map" quiz.
@@ -4298,6 +4347,7 @@ if (typeof module !== 'undefined' && module.exports) {
     PromptQuiz,
     StateMapQuiz,
     CountryOutlineQuiz,
+    ConstellationNameQuiz,
     Big4MapQuiz,
     FakeTeamFactory,
     RealTeamQuiz,
