@@ -1,0 +1,267 @@
+{
+ "MOST_PROFITABLE_COMPANIES": [
+  {
+   "name": "Alphabet",
+   "country": "USA",
+   "profit": 132.2,
+   "aliases": [
+    "Google",
+    "Alphabet Inc"
+   ]
+  },
+  {
+   "name": "Nvidia",
+   "country": "USA",
+   "profit": 120.1,
+   "aliases": []
+  },
+  {
+   "name": "Apple",
+   "country": "USA",
+   "profit": 112.0,
+   "aliases": [
+    "Apple Inc"
+   ]
+  },
+  {
+   "name": "Microsoft",
+   "country": "USA",
+   "profit": 101.8,
+   "aliases": []
+  },
+  {
+   "name": "Saudi Aramco",
+   "country": "Saudi Arabia",
+   "profit": 92.8,
+   "aliases": [
+    "Aramco"
+   ]
+  },
+  {
+   "name": "Amazon",
+   "country": "USA",
+   "profit": 77.7,
+   "aliases": [
+    "Amazon.com"
+   ]
+  },
+  {
+   "name": "Berkshire Hathaway",
+   "country": "USA",
+   "profit": 67.0,
+   "aliases": [
+    "Berkshire"
+   ]
+  },
+  {
+   "name": "Meta Platforms",
+   "country": "USA",
+   "profit": 60.5,
+   "aliases": [
+    "Meta",
+    "Facebook"
+   ]
+  },
+  {
+   "name": "JPMorgan Chase",
+   "country": "USA",
+   "profit": 57.0,
+   "aliases": [
+    "JPMorgan",
+    "JP Morgan",
+    "JP Morgan Chase",
+    "Chase"
+   ]
+  },
+  {
+   "name": "TSMC",
+   "country": "Taiwan",
+   "profit": 54.5,
+   "aliases": [
+    "Taiwan Semiconductor",
+    "Taiwan Semiconductor Manufacturing",
+    "Taiwan Semiconductor Manufacturing Company"
+   ]
+  },
+  {
+   "name": "ICBC",
+   "country": "China",
+   "profit": 51.3,
+   "aliases": [
+    "Industrial and Commercial Bank of China",
+    "Industrial & Commercial Bank of China"
+   ]
+  },
+  {
+   "name": "China Construction Bank",
+   "country": "China",
+   "profit": 47.2,
+   "aliases": [
+    "CCB",
+    "Construction Bank of China"
+   ]
+  },
+  {
+   "name": "Agricultural Bank of China",
+   "country": "China",
+   "profit": 40.5,
+   "aliases": [
+    "AgBank",
+    "ABC",
+    "Agricultural Bank"
+   ]
+  },
+  {
+   "name": "Bank of China",
+   "country": "China",
+   "profit": 33.8,
+   "aliases": [
+    "BOC"
+   ]
+  },
+  {
+   "name": "SoftBank",
+   "country": "Japan",
+   "profit": 33.2,
+   "aliases": [
+    "SoftBank Group",
+    "Soft Bank"
+   ]
+  },
+  {
+   "name": "Tencent",
+   "country": "China",
+   "profit": 31.3,
+   "aliases": [
+    "Tencent Holdings"
+   ]
+  },
+  {
+   "name": "Samsung Electronics",
+   "country": "South Korea",
+   "profit": 31.1,
+   "aliases": [
+    "Samsung"
+   ]
+  },
+  {
+   "name": "Bank of America",
+   "country": "USA",
+   "profit": 30.5,
+   "aliases": [
+    "BofA",
+    "BoA"
+   ]
+  },
+  {
+   "name": "SK Hynix",
+   "country": "South Korea",
+   "profit": 30.2,
+   "aliases": [
+    "Hynix"
+   ]
+  },
+  {
+   "name": "ExxonMobil",
+   "country": "USA",
+   "profit": 28.8,
+   "aliases": [
+    "Exxon",
+    "Exxon Mobil"
+   ]
+  }
+ ],
+ "MOST_PROFITABLE_BONUS": [
+  {
+   "name": "Johnson & Johnson",
+   "country": "USA",
+   "profit": 26.8,
+   "aliases": [
+    "Johnson and Johnson",
+    "J&J",
+    "JnJ"
+   ],
+   "note": "#21, $26.8B"
+  },
+  {
+   "name": "Toyota",
+   "country": "Japan",
+   "profit": 25.5,
+   "aliases": [
+    "Toyota Motor"
+   ],
+   "note": "#22, $25.5B"
+  },
+  {
+   "name": "Broadcom",
+   "country": "USA",
+   "profit": 23.1,
+   "aliases": [],
+   "note": "#23, $23.1B"
+  },
+  {
+   "name": "HSBC",
+   "country": "UK",
+   "profit": 22.3,
+   "aliases": [
+    "HSBC Holdings"
+   ],
+   "note": "#24, $22.3B"
+  },
+  {
+   "name": "AT&T",
+   "country": "USA",
+   "profit": 22.0,
+   "aliases": [
+    "ATT",
+    "AT and T"
+   ],
+   "note": "#25, $22.0B"
+  },
+  {
+   "name": "Walmart",
+   "country": "USA",
+   "profit": 21.9,
+   "aliases": [
+    "Wal Mart"
+   ],
+   "note": "#26, $21.9B"
+  },
+  {
+   "name": "Wells Fargo",
+   "country": "USA",
+   "profit": 21.3,
+   "aliases": [],
+   "note": "#27, $21.3B"
+  },
+  {
+   "name": "China National Petroleum",
+   "country": "China",
+   "profit": 21.2,
+   "aliases": [
+    "CNPC",
+    "China National Petroleum Corporation",
+    "PetroChina"
+   ],
+   "note": "#28, $21.2B"
+  },
+  {
+   "name": "China Merchants Bank",
+   "country": "China",
+   "profit": 20.9,
+   "aliases": [
+    "CMB"
+   ],
+   "note": "#29, $20.9B"
+  },
+  {
+   "name": "Eli Lilly",
+   "country": "USA",
+   "profit": 20.6,
+   "aliases": [
+    "Lilly"
+   ],
+   "note": "#30, $20.6B"
+  }
+ ]
+}
