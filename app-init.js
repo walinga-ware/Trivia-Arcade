@@ -12,7 +12,7 @@
    Quizzes not listed count as old.
    ============================================================ */
 const QUIZ_ADDED_DATES = {
-  // 'my-new-quiz': '2027-01-15',
+  'nameconstellation': '2026-12-27',
 };
 const {
   COUNTRIES,
@@ -1585,6 +1585,33 @@ const findConstellationQuiz = new FindConstellationQuiz({
   id: 'findconstellation',
   constellations: QUIZ_DATA.CONSTELLATIONS,
   stars: QUIZ_DATA.SKY_STARS
+});
+
+// Accepted alternative names for "Name the Constellation" (accents are already ignored).
+const CONSTELLATION_LOOKUP = {};
+QUIZ_DATA.CONSTELLATIONS.forEach(c => { CONSTELLATION_LOOKUP[normalize(c.name)] = c.name; });
+Object.entries({
+  'great bear':'Ursa Major', 'big dipper':'Ursa Major',
+  'little bear':'Ursa Minor', 'lesser bear':'Ursa Minor', 'little dipper':'Ursa Minor',
+  'southern cross':'Crux', 'northern crown':'Corona Borealis', 'northern cross':'Cygnus',
+  'scorpio':'Scorpius', 'capricorn':'Capricornus', 'great dog':'Canis Major', 'greater dog':'Canis Major'
+}).forEach(([alias, name]) => { CONSTELLATION_LOOKUP[normalize(alias)] = name; });
+
+const nameConstellationQuiz = new ConstellationNameQuiz({
+  id:'nameconstellation',
+  states:QUIZ_DATA.CONSTELLATIONS.map(c => c.name),
+  constellations:QUIZ_DATA.CONSTELLATIONS,
+  stars:QUIZ_DATA.SKY_STARS,
+  lookup:CONSTELLATION_LOOKUP,
+  sampleSize:10,
+  cfg:{
+    noun:'constellation', nounPlural:'constellations', allLabel:'The constellations in this round',
+    viewBox:'0 0 400 400',
+    sampleNote:'10 randomly chosen constellations appear one at a time',
+    highlightNote:'Each one is shown as its stars and connecting lines, enlarged to fill the frame, with north up',
+    questionLabel:'which constellation is this?',
+    ariaLabel:'Stars and lines of a single constellation'
+  }
 });
 
 const closestCallQuiz = new ClosestCallQuiz({
