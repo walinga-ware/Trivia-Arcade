@@ -12,8 +12,7 @@
    Quizzes not listed count as old.
    ============================================================ */
 const QUIZ_ADDED_DATES = {
-  // 'my-new-quiz': '2027-01-15',
-  'nameconstellation': '2026-12-26',
+  'nameconstellation': '2026-12-27',
 };
 const {
   COUNTRIES,
