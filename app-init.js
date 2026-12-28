@@ -15,6 +15,7 @@ const QUIZ_ADDED_DATES = {
   'nameconstellation': '2026-12-27',
   'profitable': '2026-12-27',
   'tickers': '2026-12-28',
+  'animalhabitats': '2026-12-28',
 };
 const {
   COUNTRIES,
@@ -104,6 +105,7 @@ const {
   RECORD_PLANTS_TRIVIA,
   FASTEST_ANIMALS_QUIZ,
   ANIMAL_PUZZLES,
+  ANIMAL_HABITATS,
   CONNECTORS_QUIZZES,
   AIR_TRAVEL_QUIZ,
   AIRPORT_CODES_QUIZ,
@@ -1293,6 +1295,8 @@ const punSafariQuiz = new PromptQuiz({
     &middot; The round ends when you've solved them all or time runs out
   `
 });
+
+const animalHabitatQuiz = new AnimalHabitatQuiz({ id:'animalhabitats', ...ANIMAL_HABITATS });
 
 /* ============================================================
   GENERAL KNOWLEDGE

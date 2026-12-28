@@ -2950,6 +2950,242 @@ class FindCountryQuiz{
 }
 
 /* ============================================================
+   ANIMAL HABITATS
+   Given an animal, click the region of the world where it lives.
+   Regions come from science.json (ANIMAL_HABITATS). Each one is
+   whole countries, the islands of those countries inside a lon/lat
+   "box", or a rough hand-drawn "outline". Each animal has its own
+   region; regions with no animal are decoys.
+   ============================================================ */
+function animalHabitatHTML(id, N, decoys){
+  return `
+    <div id="${id}-intro">
+      <div class="plate" style="margin-bottom:18px;">
+        <div class="label">rules</div>
+        <div style="font-size:14px; line-height:1.7; color:var(--paper);">
+          &middot; ${N} animals appear one at a time in random order<br>
+          &middot; Click the gold region where each one lives in the wild<br>
+          &middot; Each animal has a different region, and ${decoys} regions are decoys<br>
+          &middot; Zoom with the + / − buttons below the map (or pinch / Ctrl+scroll) and drag to pan<br>
+          &middot; One click per animal; the correct region is revealed either way<br>
+          &middot; No clock — take your time
+        </div>
+      </div>
+      <button class="btn-primary" id="${id}-startBtn">Begin</button>
+    </div>
+
+    <div class="game map-quiz" id="${id}-game" style="display:none;">
+      <div class="top-row">
+        <div class="plate"><div class="label">score</div><div class="value" id="${id}-scoreValue">0</div></div>
+        <div class="plate"><div class="label">progress</div><div class="value" id="${id}-progressValue">0 / ${N}</div></div>
+      </div>
+      <div class="map-question">
+        <div class="label">where does this animal live?</div>
+        <h3 id="${id}-promptValue"></h3>
+      </div>
+      <div class="state-map-wrap map-zoom-wrap">
+        <svg class="state-map find-city habitat-map clickable" id="${id}-map" viewBox="0 0 975 510" role="group" aria-label="World map with selectable habitat regions"></svg>
+      </div>
+      <div class="map-hover" id="${id}-hover"></div>${zoomControlsHTML(id)}
+      <div class="map-progress" id="${id}-progressText"></div>
+      <div class="map-feedback" id="${id}-feedback" aria-live="polite"></div>
+      <div class="map-next-row"><button id="${id}-nextBtn" style="display:none;">Next animal &rarr;</button></div>
+    </div>
+
+    <div class="results" id="${id}-results" style="display:none;">
+      ${resultsActionsHTML(id)}
+      <div class="final-score" id="${id}-finalScoreLine"></div>
+      <div class="section-title"><span>All ${N} animals and where they live</span><span>Your hits in green</span></div>
+      <div id="${id}-finalGrid" class="final-grid wide-grid"></div>
+    </div>
+  `;
+}
+
+class AnimalHabitatQuiz{
+  constructor(opts){
+    this.id=opts.id; this.regions=opts.regions; this.animals=opts.animals;
+    this.N=this.animals.length; this.W=975; this.H=510; this.k=1;
+    this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false; this.mapReady=false;
+    initScreen(this.id);
+    registerQuiz(this);
+    document.getElementById(`${this.id}-mount`).innerHTML=animalHabitatHTML(this.id, this.N, this.regions.length-this.N);
+    this.el=key=>document.getElementById(`${this.id}-${key}`);
+    this.el('startBtn').addEventListener('click',()=>this.start());
+    this.el('nextBtn').addEventListener('click',()=>this.next());
+    this.el('resetBtn').addEventListener('click',()=>this.reset());
+    wireShare(this);
+    document.addEventListener('keydown',e=>{
+      const screen=document.getElementById(`screen-${this.id}`);
+      if(e.key==='Enter' && !e.target.closest('button') && this.answered && screen.classList.contains('active') && this.el('game').style.display!=='none') this.next();
+    });
+    this.loadMap();
+  }
+
+  async loadMap(){
+    try{
+      const world=await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json');
+      const land=topojson.feature(world,world.objects.countries).features;
+      const projection=d3.geoNaturalEarth1().fitExtent([[10,6],[this.W-10,this.H-6]],{ type:'Sphere' });
+      const path=d3.geoPath(projection);
+      const smooth=d3.line().curve(d3.curveCatmullRomClosed);
+
+      this.shapes=this.regions.map(r=>{
+        let d, bounds;
+        if(r.outline){
+          const pts=r.outline.map(p=>projection(p));
+          d=smooth(pts);
+          bounds=[d3.extent(pts,p=>p[0]), d3.extent(pts,p=>p[1])];
+          bounds=[[bounds[0][0],bounds[1][0]],[bounds[0][1],bounds[1][1]]];
+        }
+        else{
+          const polys=land.filter(f=>r.countries.includes(f.properties.name))
+            .flatMap(f=>f.geometry.type==='MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates])
+            .filter(c=>{
+              if(!r.box) return true;
+              const [lon,lat]=d3.geoCentroid({type:'Polygon',coordinates:c});
+              return lon>=r.box[0] && lat>=r.box[1] && lon<=r.box[2] && lat<=r.box[3];
+            });
+          const shape={type:'MultiPolygon',coordinates:polys};
+          d=path(shape); bounds=path.bounds(shape);
+        }
+        // Measured from the geometry: the map is still hidden here, so getBBox() would be 0.
+        const [[x0,y0],[x1,y1]]=bounds;
+        return { name:r.name, d, cx:(x0+x1)/2, cy:(y0+y1)/2, size:Math.max(x1-x0,y1-y0) };
+      });
+
+      const svg=d3.select(this.el('map'));
+      const layer=svg.append('g');
+      layer.append('g').selectAll('path').data(land).join('path').attr('class','territory').attr('d',path);
+
+      this.groups=layer.append('g').selectAll('g').data(this.shapes).join('g')
+        .attr('class','region').attr('tabindex',0).attr('role','button').attr('aria-label',d=>d.name)
+        .on('click',(event,d)=>this.handleClick(d.name))
+        .on('keydown',(event,d)=>{
+          if(event.key!=='Enter' && event.key!==' ') return;
+          event.preventDefault(); event.stopPropagation(); this.handleClick(d.name);
+        })
+        .on('mouseenter focus',(event,d)=>{ this.el('hover').textContent=d.name; })
+        .on('mouseleave blur',()=>{ this.el('hover').textContent=''; });
+      this.groups.append('path').attr('d',d=>d.d);
+
+      // Small regions also get a ring, so they are easy to see and to tap.
+      const self=this;
+      this.rings=this.groups.filter(d=>d.size<28).append('circle')
+        .attr('cx',d=>d.cx).attr('cy',d=>d.cy);
+      this.sizeRings=()=>this.rings.attr('r',d=>Math.max(11/self.k, d.size/2+3/self.k));
+      this.sizeRings();
+
+      this.zoom=d3.zoom().scaleExtent([1,12])
+        .extent([[0,0],[this.W,this.H]]).translateExtent([[0,0],[this.W,this.H]])
+        .filter(e=>e.type==='wheel' ? (e.ctrlKey||e.metaKey) : !e.button)
+        .on('zoom',e=>{ this.k=e.transform.k; layer.attr('transform',e.transform); this.sizeRings(); });
+      svg.call(this.zoom).on('dblclick.zoom',null);
+      this.el('zoomIn').addEventListener('click',()=>svg.transition().duration(200).call(this.zoom.scaleBy,1.8));
+      this.el('zoomOut').addEventListener('click',()=>svg.transition().duration(200).call(this.zoom.scaleBy,1/1.8));
+      this.el('zoomReset').addEventListener('click',()=>this.resetZoom(true));
+
+      this.mapReady=true;
+      this.paint();
+    }catch(err){
+      this.el('feedback').textContent='The map could not be loaded. Please refresh and try again.';
+      this.el('feedback').className='map-feedback bad';
+      console.error(err);
+    }
+  }
+
+  resetZoom(animate){
+    if(!this.mapReady) return;
+    const svg=d3.select(this.el('map'));
+    (animate ? svg.transition().duration(250) : svg).call(this.zoom.transform,d3.zoomIdentity);
+  }
+
+  isFound(region){ return this.answers.some(a=>a.isCorrect && a.animal.region===region); }
+
+  // wrong / target are only passed right after a miss.
+  paint(wrong, target){
+    if(!this.mapReady) return;
+    this.groups
+      .classed('correct',d=>this.isFound(d.name))
+      .classed('wrong',d=>d.name===wrong)
+      .classed('target',d=>d.name===target);
+  }
+
+  start(){
+    this.el('intro').style.display='none'; this.el('results').style.display='none'; this.el('game').style.display='block';
+    this.queue=shuffled(this.animals); this.idx=0; this.score=0; this.answers=[]; this.el('scoreValue').textContent='0';
+    this.resetZoom(false);
+    this.showQuestion();
+  }
+
+  showQuestion(){
+    this.answered=false;
+    this.el('map').classList.remove('answered');
+    this.el('progressValue').textContent=`${this.idx} / ${this.N}`;
+    this.el('progressText').textContent=`Animal ${this.idx+1} of ${this.N}`;
+    this.el('promptValue').textContent=this.queue[this.idx].name;
+    this.el('hover').textContent='';
+    this.el('feedback').textContent=''; this.el('feedback').className='map-feedback';
+    this.el('nextBtn').style.display='none';
+    this.paint();
+  }
+
+  handleClick(region){
+    if(this.answered || !this.mapReady || !this.queue.length || this.isFound(region)) return;
+    const animal=this.queue[this.idx]; const isCorrect=region===animal.region;
+    this.answered=true; if(isCorrect) this.score++;
+    this.answers.push({animal,isCorrect});
+    this.el('scoreValue').textContent=this.score;
+    this.el('map').classList.add('answered');
+    const message=isCorrect
+      ? `Correct — ${animal.name}: ${animal.region}. ${animal.fact}`
+      : `Not quite — you clicked ${region}. ${animal.name}: ${animal.region}, now highlighted. ${animal.fact}`;
+    const say=()=>{ this.el('feedback').textContent=message; this.el('feedback').className=`map-feedback ${isCorrect?'good':'bad'}`; };
+    if(isCorrect){
+      // Correct guess: go straight to the next animal, as the other map quizzes do.
+      this.idx++;
+      if(this.idx>=this.queue.length){ this.end(); return; }
+      this.showQuestion();
+      say();
+      return;
+    }
+    say();
+    this.paint(region, animal.region);
+    // If the player is zoomed in elsewhere, zoom out so the answer is visible.
+    const s=this.shapes.find(x=>x.name===animal.region);
+    const [x,y]=d3.zoomTransform(this.el('map')).apply([s.cx,s.cy]);
+    if(x<0||x>this.W||y<0||y>this.H) this.resetZoom(true);
+    this.el('nextBtn').textContent=this.idx===this.N-1 ? 'See results →' : 'Next animal →';
+    this.el('nextBtn').style.display='inline-block'; this.el('nextBtn').focus();
+  }
+
+  next(){
+    if(!this.answered) return;
+    this.idx++;
+    if(this.idx>=this.queue.length){ this.end(); return; }
+    this.showQuestion();
+  }
+
+  getShareResult(){ return { score: this.score, total: this.N }; }
+
+  end(){
+    this.el('game').style.display='none'; this.el('results').style.display='block';
+    this.el('finalScoreLine').textContent=`You placed ${this.score} of ${this.N} animals (${Math.round(this.score/this.N*100)}%).`;
+    const hits=new Set(this.answers.filter(a=>a.isCorrect).map(a=>a.animal.name));
+    this.el('finalGrid').innerHTML=this.animals.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(a=>{
+      const hit=hits.has(a.name);
+      return `<div class="item ${hit?'hit':'miss'}"><span>${a.name}</span><span>${a.region} ${hit?'✓':'—'}</span></div>`;
+    }).join('');
+  }
+
+  reset(){
+    this.el('results').style.display='none'; this.el('intro').style.display='block'; this.el('game').style.display='none';
+    this.queue=[]; this.idx=0; this.score=0; this.answers=[]; this.answered=false;
+    this.paint();
+    this.resetZoom(false);
+  }
+}
+
+/* ============================================================
    Find the Constellations
    Two circular star charts (one centred on each celestial pole), each
    reaching 35° past the equator. A constellation is drawn on a chart
