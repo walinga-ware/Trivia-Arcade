@@ -1112,6 +1112,9 @@ class PromptQuiz{
     // Optional: ask only this many items per round, drawn at random from `pairs`
     // (so a big pool stays fresh across plays). Omit to ask every pair, as before.
     this.sampleSize = opts.sampleSize || null;
+    // Optional, used with sampleSize: pickRound(pairs) returns the indices to
+    // ask, in order (e.g. to fix the difficulty mix of each round).
+    this.pickRound = opts.pickRound || null;
     // Optional: forgive a single typo (one wrong/missing/extra letter, or two
     // swapped letters) in answers of 7+ letters. Only applied when the player
     // presses Enter, so the auto-submit-as-you-type check stays exact.
@@ -1171,7 +1174,9 @@ class PromptQuiz{
     this.score = 0;
     this.results = {};
     const all = shuffled(this.pairs.map((_,i)=>i));
-    this.roundIdx = this.sampleSize ? all.slice(0, this.sampleSize) : all;
+    this.roundIdx = !this.sampleSize ? all
+      : this.pickRound ? this.pickRound(this.pairs)
+      : all.slice(0, this.sampleSize);
     this.queue = this.roundIdx.slice();
     this.updateTimerDisplay();
     this.showPrompt();
