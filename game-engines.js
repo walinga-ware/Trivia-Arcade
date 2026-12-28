@@ -4773,6 +4773,181 @@ class ClosestCallQuiz{
 }
 
 /* ============================================================
+   LINE THEM UP — tap four items into order
+   Each question draws 4 items at random from its list. One point
+   for every pair left in the right relative order (6 per question).
+   No clock of its own (Daily Blitz adds one, which calls end()).
+   ============================================================ */
+class LineUpQuiz{
+  // opts: { id, questions: [{ cat, prompt, first, last, desc?, items: [[name, value, shown]] }], roundSize }
+  constructor(opts){
+    Object.assign(this, opts);
+    initScreen(this.id);
+    registerQuiz(this);
+    const id = this.id;
+    this.el = key => document.getElementById(`${id}-${key}`);
+    this.el('mount').innerHTML = `
+      <div id="${id}-intro">
+        <p class="subtitle">${this.roundSize} questions. Tap four things into order, then check. You get 1 point for every pair in the right order, so up to 6 a question.</p>
+        <button id="${id}-startBtn" class="btn-primary">Begin</button>
+      </div>
+      <div id="${id}-game" style="display:none">
+        <div class="top-row">
+          <div class="plate"><div class="label">Question</div><div class="value" id="${id}-num"></div></div>
+          <div class="plate"><div class="label">Score</div><div class="value" id="${id}-score"></div></div>
+        </div>
+        <div class="quiz-prompt"><div class="prompt-label" id="${id}-cat"></div><div class="prompt-value lineup-prompt" id="${id}-prompt"></div></div>
+        <div class="lineup-end" id="${id}-first"></div>
+        <ol class="lineup-slots" id="${id}-slots"></ol>
+        <div class="lineup-end" id="${id}-last"></div>
+        <div class="lineup-tray" id="${id}-tray"></div>
+        <div class="feedback" id="${id}-feedback" aria-live="polite" style="text-align:center;"></div>
+        <div style="text-align:center;">
+          <button id="${id}-checkBtn" class="btn-primary">Check order</button>
+          <button id="${id}-nextBtn" class="btn-primary" style="display:none"></button>
+        </div>
+      </div>
+      <div id="${id}-results" style="display:none">
+        ${resultsActionsHTML(id)}
+        <div class="final-score" id="${id}-final"></div>
+        <div class="section-title">Your round</div>
+        <div id="${id}-rows"></div>
+      </div>`;
+    this.el('startBtn').addEventListener('click', () => this.start());
+    this.el('resetBtn').addEventListener('click', () => this.start());
+    this.el('checkBtn').addEventListener('click', () => this.check());
+    this.el('nextBtn').addEventListener('click', () => this.next());
+    wireShare(this);
+  }
+
+  start(){
+    this.round = shuffled(this.questions).slice(0, this.roundSize);
+    this.index = 0;
+    this.score = 0;
+    this.log = [];
+    this.el('intro').style.display = 'none';
+    this.el('results').style.display = 'none';
+    this.el('game').style.display = 'block';
+    this.show();
+  }
+
+  show(){
+    const q = this.round[this.index];
+    // Indices into q.items (stored in correct order), so sorting them gives the answer.
+    this.tray = shuffled(q.items.map((_, i) => i)).slice(0, 4);
+    this.answer = [...this.tray].sort((a, b) => a - b);
+    this.picks = [];
+    this.answered = false;
+    this.el('num').textContent = `${this.index + 1}/${this.round.length}`;
+    this.el('score').textContent = this.score;
+    this.el('cat').textContent = q.cat;
+    this.el('prompt').textContent = q.prompt;
+    this.el('first').textContent = q.first;
+    this.el('last').textContent = q.last;
+    this.el('feedback').textContent = '';
+    this.el('nextBtn').style.display = 'none';
+    this.el('checkBtn').style.display = 'inline-block';
+    this.draw();
+  }
+
+  button(label, className, onClick){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = className;
+    b.textContent = label;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  // Slots fill from the top; tapping a filled slot sends that item back.
+  draw(focus){
+    const items = this.round[this.index].items;
+    const slots = this.el('slots'), tray = this.el('tray');
+    slots.innerHTML = '';
+    tray.innerHTML = '';
+    for (let n = 0; n < 4; n++){
+      const li = document.createElement('li');
+      const i = this.picks[n];
+      if (i === undefined) li.className = 'empty';
+      else {
+        const b = this.button(items[i][0], 'lineup-item', () => {
+          this.picks.splice(n, 1);
+          this.draw(i);
+        });
+        b.title = 'Remove';
+        li.appendChild(b);
+      }
+      slots.appendChild(li);
+    }
+    this.tray.forEach(i => {
+      const b = this.button(items[i][0], 'lineup-item', () => {
+        this.picks.push(i);
+        this.draw(this.tray.find(x => !this.picks.includes(x)));
+      });
+      b.disabled = this.picks.includes(i);
+      b.dataset.item = i;
+      tray.appendChild(b);
+    });
+    this.el('checkBtn').disabled = this.picks.length < 4;
+    // Rebuilding drops keyboard focus, so put it back on the next sensible button.
+    if (focus !== undefined) tray.querySelector(`[data-item="${focus}"]`)?.focus();
+    else if (this.picks.length === 4) this.el('checkBtn').focus();
+  }
+
+  check(){
+    if (this.answered || this.picks.length < 4) return;
+    this.answered = true;
+    const q = this.round[this.index];
+    let points = 0;
+    this.picks.forEach((a, n) => this.picks.slice(n + 1).forEach(b => { if (a < b) points++; }));
+    this.score += points;
+    const entry = { prompt: q.prompt, points, first: q.first,
+      order: this.answer.map((i, n) => ({ name: q.items[i][0], shown: q.items[i][2], right: this.picks[n] === i })) };
+    this.log.push(entry);
+    // The ladder now shows the correct order; green marks the places you had right.
+    this.el('slots').innerHTML = this.slotsHTML(entry);
+    this.el('tray').innerHTML = '';
+    this.el('score').textContent = this.score;
+    this.el('feedback').textContent = points === 6 ? 'Perfect order, +6 points.' : `+${points} ${points === 1 ? 'point' : 'points'}. The correct order is shown above.`;
+    this.el('checkBtn').style.display = 'none';
+    const btn = this.el('nextBtn');
+    btn.textContent = this.index + 1 < this.round.length ? 'Next question' : 'See results';
+    btn.style.display = 'inline-block';
+    btn.focus();
+  }
+
+  slotsHTML(entry){
+    return entry.order.map(o =>
+      `<li class="${o.right ? 'right' : 'wrong'}"><div class="lineup-item"><span>${o.name} ${o.right ? '✓' : '✗'}</span><span>${o.shown}</span></div></li>`).join('');
+  }
+
+  next(){
+    this.index++;
+    if (this.index < this.round.length){ this.show(); return; }
+    this.end();
+  }
+
+  // Also called mid-round when the Daily Blitz clock runs out.
+  end(){
+    this.el('game').style.display = 'none';
+    this.el('final').textContent = `You scored ${this.score} of ${this.round.length * 6} points, with ${this.log.length} of ${this.round.length} questions answered.`;
+    this.el('rows').innerHTML = this.log.map(e =>
+      `<p>${e.prompt} (${e.first.toLowerCase()} at the top): ${e.points}/6</p><ol class="lineup-slots">${this.slotsHTML(e)}</ol>`).join('');
+    this.el('results').style.display = 'block';
+  }
+
+  reset(){
+    this.el('game').style.display = 'none';
+    this.el('results').style.display = 'none';
+    this.el('intro').style.display = 'block';
+  }
+
+  getShareResult(){
+    return { score: this.score, total: this.round.length * 6, dailyText: `Scored ${this.score} points` };
+  }
+}
+
+/* ============================================================
    NAME ANY… — "Name any ___ starting with _"
    Letters run A to Z and wrap around; the category is random.
    An answer can't be reused within a round.

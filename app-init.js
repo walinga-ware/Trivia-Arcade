@@ -12,6 +12,7 @@
    Quizzes not listed count as old.
    ============================================================ */
 const QUIZ_ADDED_DATES = {
+  lineup: '2026-12-28',
   'nameconstellation': '2026-12-27',
   'profitable': '2026-12-27',
   'tickers': '2026-12-28',
@@ -1628,6 +1629,12 @@ const closestCallQuiz = new ClosestCallQuiz({
   questions: QUIZ_DATA.CLOSEST_CALL_QUIZ,
   lookups: { country: COUNTRY_LOOKUP, state: STATE_LOOKUP, president: PRESIDENT_LOOKUP },
   rankings: { STATE_POPULATION_RANKING },
+  roundSize: 10
+});
+
+const lineUpQuiz = new LineUpQuiz({
+  id: 'lineup',
+  questions: QUIZ_DATA.LINE_UP_QUIZ,
   roundSize: 10
 });
 
