@@ -13,6 +13,7 @@
    ============================================================ */
 const QUIZ_ADDED_DATES = {
   'nameconstellation': '2026-12-27',
+  'profitable': '2026-12-27',
 };
 const {
   COUNTRIES,
@@ -115,7 +116,9 @@ const {
   NYC_TALLEST_BUILDINGS,
   WORLD_TALLEST_BUILDINGS,
   WORLD_TALLEST_BONUS,
-  SURPRISING_SKYSCRAPER_FACTS_QUIZ
+  SURPRISING_SKYSCRAPER_FACTS_QUIZ,
+  MOST_PROFITABLE_COMPANIES,
+  MOST_PROFITABLE_BONUS
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -1678,3 +1681,40 @@ const nameAnyQuiz = (() => {
     ]
   });
 })();
+
+/* ============================================================
+  BUSINESS
+============================================================ */
+// Source: Fortune Global 500, 2026 edition (profits in US$ billions, mostly
+// fiscal 2025). MOST_PROFITABLE_BONUS holds #21-30: accepted but not counted.
+// When updating, also change the item count on the home-page card.
+const PROFITABLE_NAMES = MOST_PROFITABLE_COMPANIES.map(c => c.name);
+const PROFITABLE_INFO = Object.fromEntries(MOST_PROFITABLE_COMPANIES.map(c => [c.name, c]));
+const buildCompanyLookup = list => Object.fromEntries(
+  list.flatMap(c => [c.name, ...c.aliases].map(k => [normalize(k), c.name])));
+
+const profitableGame = new FreeRecallGame({
+  id: 'profitable',
+  title: 'Most Profitable Companies',
+  items: PROFITABLE_NAMES,
+  lookup: buildCompanyLookup(MOST_PROFITABLE_COMPANIES),
+  bonusItems: MOST_PROFITABLE_BONUS.map(c => c.name),
+  bonusLookup: buildCompanyLookup(MOST_PROFITABLE_BONUS),
+  bonusNotes: Object.fromEntries(MOST_PROFITABLE_BONUS.map(c => [c.name, c.note])),
+  duration: 8*60,
+  preserveOrder: true,
+  itemDetail: name => {
+    const c = PROFITABLE_INFO[name];
+    return `${c.country} &middot; $${c.profit.toFixed(1)}B`;
+  },
+  finalTitle: `Full ranking — the ${PROFITABLE_NAMES.length} most profitable companies, biggest profit first`,
+  rulesHTML: `
+    &middot; Name the ${PROFITABLE_NAMES.length} most profitable companies in the world — any order<br>
+    &middot; Ranked by annual profit on the 2026 Fortune Global 500 (mostly 2025 fiscal years)<br>
+    &middot; State-owned companies count; common short names such as Google are accepted<br>
+    &middot; Companies ranked #21–30 count as bonus answers<br>
+    &middot; When time expires, the full ranking is revealed with each company's country and profit
+  `
+});
+// Country + profit needs the roomier results layout.
+profitableGame.el('finalGrid').classList.add('wide-grid');
