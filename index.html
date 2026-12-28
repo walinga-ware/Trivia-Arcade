@@ -326,6 +326,21 @@
   .country-pt:not(.marker) circle{ display:none; }
   @media(max-width:600px){ .map-answer-row{ flex-direction:column; } .map-answer-row button{ width:100%; } .state-map-wrap{ padding:5px; } }
 
+  /* ---- Animal Habitats: gold = selectable region ---- */
+  .state-map.habitat-map .territory{ fill:rgba(234,230,218,0.2); }
+  .habitat-map .region{ cursor:pointer; outline:none; }
+  .habitat-map .region path{ fill:rgba(201,154,82,0.72); stroke:#f2c46d; stroke-width:1.2px; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  .habitat-map .region circle{ fill:transparent; stroke:#f2c46d; stroke-width:1.5px; vector-effect:non-scaling-stroke; }
+  .habitat-map:not(.answered) .region:not(.correct):hover path, .habitat-map .region:focus-visible path{ fill:var(--paper); }
+  .habitat-map:not(.answered) .region:not(.correct):hover circle, .habitat-map .region:focus-visible circle{ stroke:var(--paper); stroke-width:3px; }
+  .habitat-map .region.correct path{ fill:var(--sage); stroke:var(--sage); }
+  .habitat-map .region.correct circle{ stroke:var(--sage); }
+  .habitat-map .region.wrong path{ fill:var(--rust); stroke:var(--rust); }
+  .habitat-map .region.wrong circle{ stroke:var(--rust); stroke-width:3px; }
+  .habitat-map .region.target path{ fill:var(--paper); stroke:var(--paper); }
+  .habitat-map .region.target circle{ stroke:var(--paper); stroke-width:3.5px; }
+  .habitat-map.answered .region, .habitat-map .region.correct{ cursor:default; }
+
   /* ---- Find the Constellations: circular star chart ---- */
   .sky-toggle{ display:flex; justify-content:center; gap:8px; margin:0 0 10px; }
   .sky-toggle button{ padding:10px 16px; }
@@ -924,7 +939,7 @@
 
     <!-- ============ PLANTS ============ -->
     <details class="section">
-      <summary class="section-summary"><span><span class="chevron">▸</span>Plants and Animals 🐋</span><span class="quiz-count">5 quizzes</span></summary>
+      <summary class="section-summary"><span><span class="chevron">▸</span>Plants and Animals 🐋</span><span class="quiz-count">6 quizzes</span></summary>
     <div class="card-grid">
       <div class="card">
         <div class="tag">Prompted quiz &middot; picture &middot; 8 items</div>
@@ -955,6 +970,12 @@
         <h3>Emoji Safari</h3>
         <div class="meta" id="punsafari-meta"></div>
         <button class="btn-primary" onclick="showScreen('punsafari')">Play</button>
+      </div>
+      <div class="card">
+        <div class="tag">Map quiz &middot; 17 items</div>
+        <h3>Animal Habitats</h3>
+        <div class="meta">click the region where each animal lives</div>
+        <button class="btn-primary" onclick="showScreen('animalhabitats')">Play</button>
       </div>
     </div>
     </details>
