@@ -14,6 +14,7 @@
 const QUIZ_ADDED_DATES = {
   'nameconstellation': '2026-12-27',
   'profitable': '2026-12-27',
+  'tickers': '2026-12-28',
 };
 const {
   COUNTRIES,
@@ -118,7 +119,8 @@ const {
   WORLD_TALLEST_BONUS,
   SURPRISING_SKYSCRAPER_FACTS_QUIZ,
   MOST_PROFITABLE_COMPANIES,
-  MOST_PROFITABLE_BONUS
+  MOST_PROFITABLE_BONUS,
+  TICKER_SYMBOL_QUIZ
 } = QUIZ_DATA;
 
 const RIVER_LOOKUP = {};
@@ -1718,3 +1720,25 @@ const profitableGame = new FreeRecallGame({
 });
 // Country + profit needs the roomier results layout.
 profitableGame.el('finalGrid').classList.add('wide-grid');
+
+// Tickers checked December 2026. Companies get renamed, bought and delisted,
+// so re-check the list now and then.
+const TICKER_ROUND = { easy: 4, medium: 3, tricky: 3 };
+const tickerQuiz = new PromptQuiz({
+  id: 'tickers',
+  pairs: TICKER_SYMBOL_QUIZ,
+  duration: 3*60,
+  mode: 'text',
+  fuzzy: true,
+  sampleSize: Object.values(TICKER_ROUND).reduce((a, b) => a + b, 0),
+  pickRound: pairs => shuffled(Object.entries(TICKER_ROUND).flatMap(([level, n]) =>
+    shuffled(pairs.map((_, i) => i).filter(i => pairs[i].level === level)).slice(0, n))),
+  promptLabel: 'which company trades as',
+  finalRollLabel: 'This round’s tickers',
+  rulesHTML: `
+    &middot; 10 stock ticker symbols from a pool of ${TICKER_SYMBOL_QUIZ.length} appear one at a time<br>
+    &middot; Each round mixes 4 well-known, 3 guessable and 3 tricky ones<br>
+    &middot; Type the company name; common short names are accepted, and Enter forgives a small typo in longer names<br>
+    &middot; Use Skip if you're stuck; the round ends when time runs out
+  `
+});
