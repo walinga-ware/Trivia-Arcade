@@ -14,7 +14,7 @@
 const QUIZ_ADDED_DATES = {
   'nameconstellation': '2026-12-27',
   'profitable': '2026-12-27',
-  'tickers': '2026-12-27',
+  'tickers': '2026-12-28',
 };
 const {
   COUNTRIES,
