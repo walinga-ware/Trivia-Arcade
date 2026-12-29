@@ -12,11 +12,11 @@
    Quizzes not listed count as old.
    ============================================================ */
 const QUIZ_ADDED_DATES = {
-  lineup: '2026-12-28',
   'nameconstellation': '2026-12-27',
   'profitable': '2026-12-27',
   'tickers': '2026-12-28',
   'animalhabitats': '2026-12-28',
+  'lineup': '2026-12-29'
 };
 const {
   COUNTRIES,
