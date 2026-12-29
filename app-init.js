@@ -16,6 +16,7 @@ const QUIZ_ADDED_DATES = {
   'profitable': '2026-12-27',
   'tickers': '2026-12-28',
   'animalhabitats': '2026-12-28',
+  'lineup': '2026-12-29'
 };
 const {
   COUNTRIES,
@@ -1628,6 +1629,12 @@ const closestCallQuiz = new ClosestCallQuiz({
   questions: QUIZ_DATA.CLOSEST_CALL_QUIZ,
   lookups: { country: COUNTRY_LOOKUP, state: STATE_LOOKUP, president: PRESIDENT_LOOKUP },
   rankings: { STATE_POPULATION_RANKING },
+  roundSize: 10
+});
+
+const lineUpQuiz = new LineUpQuiz({
+  id: 'lineup',
+  questions: QUIZ_DATA.LINE_UP_QUIZ,
   roundSize: 10
 });
 
