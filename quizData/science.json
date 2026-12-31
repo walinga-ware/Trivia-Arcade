@@ -1177,6 +1177,208 @@
       ]
     }
   ],
+  "SPACE_FACTS_QUIZ": [
+    {
+      "label": "Longer than a year",
+      "prompt": "On which planet does one spin on its axis take longer than one trip around the Sun?",
+      "answer": "Venus",
+      "distractors": [
+        "Mercury",
+        "Mars",
+        "Neptune"
+      ]
+    },
+    {
+      "label": "Hottest planet",
+      "prompt": "Which planet has the hottest average surface temperature, even though it isn't closest to the Sun?",
+      "answer": "Venus",
+      "distractors": [
+        "Mercury",
+        "Mars",
+        "Jupiter"
+      ]
+    },
+    {
+      "label": "Would it float?",
+      "prompt": "Which planet is less dense than water on average, so it would float in a big enough bathtub?",
+      "answer": "Saturn",
+      "distractors": [
+        "Jupiter",
+        "Uranus",
+        "Neptune"
+      ]
+    },
+    {
+      "label": "Sideways planet",
+      "prompt": "Which planet is tipped so far over that it essentially orbits the Sun on its side?",
+      "answer": "Uranus",
+      "distractors": [
+        "Neptune",
+        "Saturn",
+        "Mars"
+      ]
+    },
+    {
+      "label": "Sunset colour",
+      "prompt": "On Mars, what colour does the sky around the setting Sun appear?",
+      "answer": "Blue",
+      "distractors": [
+        "Green",
+        "Purple",
+        "Deep red"
+      ]
+    },
+    {
+      "label": "Giant volcano",
+      "prompt": "Olympus Mons on Mars rises roughly how many times the height of Mount Everest above sea level?",
+      "answer": "About 2.5 times",
+      "distractors": [
+        "About 1.2 times",
+        "About 5 times",
+        "About 10 times"
+      ]
+    },
+    {
+      "label": "Heavy spoonful",
+      "prompt": "Roughly how much would a teaspoon of neutron star material weigh on Earth?",
+      "answer": "Billions of tonnes",
+      "distractors": [
+        "Thousands of tonnes",
+        "Millions of tonnes",
+        "About one tonne"
+      ]
+    },
+    {
+      "label": "Hog of the solar system",
+      "prompt": "About how much of the solar system's total mass is in the Sun?",
+      "answer": "99.8%",
+      "distractors": [
+        "75%",
+        "90%",
+        "50%"
+      ]
+    },
+    {
+      "label": "Mind the gap",
+      "prompt": "At their average distance, which of these could fit side by side between Earth and the Moon?",
+      "answer": "All seven other planets",
+      "distractors": [
+        "Only Jupiter and Saturn",
+        "Only the four rocky worlds",
+        "Barely Jupiter by itself"
+      ]
+    },
+    {
+      "label": "Slow goodbye",
+      "prompt": "What is happening to the distance between Earth and the Moon?",
+      "answer": "Growing by a few cm a year",
+      "distractors": [
+        "Shrinking by a few cm a year",
+        "Growing by a few km a year",
+        "Staying exactly the same"
+      ]
+    },
+    {
+      "label": "Lasting footprints",
+      "prompt": "Why could astronauts' footprints on the Moon last for millions of years?",
+      "answer": "No wind or rain to erase them",
+      "distractors": [
+        "The soil has frozen solid",
+        "Gravity holds the dust rigid",
+        "Sunlight bakes them hard"
+      ]
+    },
+    {
+      "label": "Smell of space",
+      "prompt": "After spacewalks, astronauts have often compared the smell clinging to their gear to what?",
+      "answer": "Seared steak or hot metal",
+      "distractors": [
+        "Fresh rain or cut grass",
+        "Rotten eggs or boiled cabbage",
+        "Vinegar or sour milk"
+      ]
+    },
+    {
+      "label": "Stretching out",
+      "prompt": "What usually happens to an astronaut's height during months in orbit?",
+      "answer": "They get a few cm taller",
+      "distractors": [
+        "They get a few cm shorter",
+        "They grow about 30 cm taller",
+        "It doesn't change at all"
+      ]
+    },
+    {
+      "label": "Busy mornings",
+      "prompt": "About how many sunrises do people on the International Space Station pass through every 24 hours?",
+      "answer": "16",
+      "distractors": [
+        "2",
+        "6",
+        "90"
+      ]
+    },
+    {
+      "label": "First birthday",
+      "prompt": "Neptune was discovered in 1846. When did it finish its first full orbit since then?",
+      "answer": "2011",
+      "distractors": [
+        "1892",
+        "1958",
+        "It hasn't yet"
+      ]
+    },
+    {
+      "label": "Still on lap one",
+      "prompt": "Which world hasn't completed a single orbit of the Sun since it was discovered?",
+      "answer": "Pluto",
+      "distractors": [
+        "Uranus",
+        "Ceres",
+        "Neptune"
+      ]
+    },
+    {
+      "label": "Shortest day",
+      "prompt": "Which planet has the shortest day, at only about 10 hours?",
+      "answer": "Jupiter",
+      "distractors": [
+        "Mercury",
+        "Earth",
+        "Mars"
+      ]
+    },
+    {
+      "label": "Precious weather",
+      "prompt": "Scientists think it may rain what deep inside Uranus and Neptune?",
+      "answer": "Diamonds",
+      "distractors": [
+        "Liquid gold",
+        "Molten iron",
+        "Table salt"
+      ]
+    },
+    {
+      "label": "Leaving home",
+      "prompt": "Which was the first spacecraft to cross into interstellar space?",
+      "answer": "Voyager 1",
+      "distractors": [
+        "Voyager 2",
+        "Pioneer 10",
+        "New Horizons"
+      ]
+    },
+    {
+      "label": "Rusty world",
+      "prompt": "What gives Mars its reddish colour?",
+      "answer": "Iron oxide in its dust",
+      "distractors": [
+        "Glowing lava on its surface",
+        "Red algae under the ice",
+        "Copper in its rocks"
+      ]
+    }
+  ],
   "ELEMOJI_PUZZLES": [
     {
       "symbol": "H",

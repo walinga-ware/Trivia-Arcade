@@ -16,7 +16,8 @@ const QUIZ_ADDED_DATES = {
   'profitable': '2026-12-27',
   'tickers': '2026-12-28',
   'animalhabitats': '2026-12-28',
-  'lineup': '2026-12-29'
+  'lineup': '2026-12-29',
+  'spacefacts': '2026-12-31'
 };
 const {
   COUNTRIES,
@@ -105,6 +106,7 @@ const {
   LARGEST_ANIMALS_TRIVIA,
   RECORD_PLANTS_TRIVIA,
   FASTEST_ANIMALS_QUIZ,
+  SPACE_FACTS_QUIZ,
   ANIMAL_PUZZLES,
   ANIMAL_HABITATS,
   CONNECTORS_QUIZZES,
@@ -1183,6 +1185,22 @@ const moonsQuiz = new MultipleChoiceQuiz({
   rulesHTML: `
     &middot; A clue about one of Jupiter's moons appears — 10 total<br>
     &middot; Pick the matching moon from 4 options — all four are real moons of Jupiter<br>
+    &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
+    &middot; The round ends when you finish all 10 or time runs out
+  `
+});
+
+const spaceFactsQuiz = new MultipleChoiceQuiz({
+  id: 'spacefacts',
+  pairs: SPACE_FACTS_QUIZ,
+  questionCount: 10,
+  optionCount: 4,
+  duration: 8*60,
+  promptLabel: "cosmic curveballs — which answer?",
+  finalRollLabel: 'Full roll — the 10 questions in this round',
+  rulesHTML: `
+    &middot; 10 questions, picked at random from a pool of ${SPACE_FACTS_QUIZ.length}, on surprising facts about outer space<br>
+    &middot; Pick the correct answer from 4 options<br>
     &middot; No skipping: keep picking until you find the right one, but only first-try answers score<br>
     &middot; The round ends when you finish all 10 or time runs out
   `
