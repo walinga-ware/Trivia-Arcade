@@ -978,10 +978,27 @@ describe('buildShareText', () => {
       expect(buildShareText('Q', { score: 29, total: 50 }, { daily: true })).not.toContain(FIRE);
     });
 
-    test('never shows the score/percent or standard emojis', () => {
-      const text = buildShareText('Q', { score: 50, total: 50 }, { daily: true });
-      expect(text).not.toMatch(/\d+\/\d+/);
+    test('a perfect score gets 💯🎉 in place of the 🔥', () => {
+      expect(buildShareText('Q', { score: 50, total: 50 }, { daily: true }))
+        .toBe(`(\u26A1 Daily Blitz) Q\nCompleted 50 in 5min ${HUNDRED}\n\n${SHARE_URL}`);
+    });
+
+    test('just short of perfect keeps the 🔥, even when it would round to 100%', () => {
+      const text = buildShareText('Q', { score: 199, total: 200 }, { daily: true });
+      expect(text).toContain(`Completed 199 in 5min ${FIRE}`);
       expect(text).not.toContain(HUNDRED);
+    });
+
+    test('perfect points-based and open-ended results get 💯🎉 too', () => {
+      expect(buildShareText('Q', { score: 60, total: 60, dailyText: 'Scored 60 points' }, { daily: true }))
+        .toContain(`Scored 60 points in 5min ${HUNDRED}`);
+      expect(buildShareText('Q', { score: 26, total: null, ratio: 1, dailyText: 'Named 26' }, { daily: true }))
+        .toContain(`Named 26 in 5min ${HUNDRED}`);
+    });
+
+    test('never shows the score/percent', () => {
+      const text = buildShareText('Q', { score: 50, total: 50 }, { daily: true });
+      expect(text).not.toMatch(/\d+\/\d+|\d+%/);
     });
 
     test('strips stars from the title here too', () => {
