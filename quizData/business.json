@@ -307,5 +307,13 @@
   {"prompt": "LOW", "answer": "Lowe's", "aliases": [], "level": "tricky"},
   {"prompt": "ALL", "answer": "Allstate", "aliases": ["All State"], "level": "tricky"},
   {"prompt": "MMM", "answer": "3M", "aliases": ["3M Company", "Three M"], "level": "tricky"}
+ ],
+ "HUMBLE_BEGINNINGS_QUIZ": [
+  {"cat": "Humble beginnings", "prompt": "Which of these companies got started first?", "first": "Oldest", "last": "Newest", "items": [["Colgate", 1806, "1806 · starch, soap and candles"], ["Nintendo", 1889, "1889 · playing cards"], ["Samsung", 1938, "1938 · trading dried fish and groceries"], ["Netflix", 1997, "1997 · DVDs by mail"]]},
+  {"cat": "Humble beginnings", "prompt": "Which of these companies got started first?", "first": "Oldest", "last": "Newest", "items": [["Tiffany & Co.", 1837, "1837 · stationery and fancy goods"], ["Wrigley", 1891, "1891 · selling soap"], ["LEGO", 1932, "1932 · wooden toys"], ["Sony", 1946, "1946 · radio repair"]]},
+  {"cat": "Humble beginnings", "prompt": "Which of these companies got started first?", "first": "Oldest", "last": "Newest", "items": [["Nokia", 1865, "1865 · a paper mill"], ["Suzuki", 1909, "1909 · weaving looms"], ["IKEA", 1943, "1943 · mail-order pens and other small goods"], ["Starbucks", 1971, "1971 · selling coffee beans"]]},
+  {"cat": "Humble beginnings", "prompt": "Which of these companies got started first?", "first": "Oldest", "last": "Newest", "items": [["Peugeot", 1810, "1810 · a steel foundry"], ["3M", 1902, "1902 · a mining venture"], ["Hewlett-Packard", 1939, "1939 · audio test equipment"], ["Nike", 1964, "1964 · importing Japanese running shoes"]]},
+  {"cat": "Humble beginnings", "prompt": "Which of these companies got started first?", "first": "Oldest", "last": "Newest", "items": [["American Express", 1850, "1850 · express delivery"], ["Abercrombie & Fitch", 1892, "1892 · camping and outdoor gear"], ["Marriott", 1927, "1927 · a root beer stand"], ["LG", 1947, "1947 · face cream"], ["Amazon", 1994, "1994 · selling books online"]]},
+  {"cat": "Humble beginnings", "prompt": "Which of these companies got started first?", "first": "Oldest", "last": "Newest", "items": [["Mitsubishi", 1870, "1870 · shipping"], ["Yamaha", 1887, "1887 · reed organs"], ["Hasbro", 1923, "1923 · textile remnants"], ["Mattel", 1945, "1945 · picture frames"], ["Lamborghini", 1948, "1948 · tractors"]]}
  ]
 }

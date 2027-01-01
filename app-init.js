@@ -17,7 +17,8 @@ const QUIZ_ADDED_DATES = {
   'tickers': '2026-12-28',
   'animalhabitats': '2026-12-28',
   'lineup': '2026-12-29',
-  'spacefacts': '2026-12-31'
+  'spacefacts': '2026-12-31',
+  'beginnings': '2026-12-31'
 };
 const {
   COUNTRIES,
@@ -1770,4 +1771,12 @@ const tickerQuiz = new PromptQuiz({
     &middot; Type the company name; common short names are accepted, and Enter forgives a small typo in longer names<br>
     &middot; Use Skip if you're stuck; the round ends when time runs out
   `
+});
+
+// Founding years, with what each company did at the start. Items are stored
+// oldest first; keep years distinct within a question.
+const humbleBeginningsQuiz = new LineUpQuiz({
+  id: 'beginnings',
+  questions: QUIZ_DATA.HUMBLE_BEGINNINGS_QUIZ,
+  roundSize: 5
 });
